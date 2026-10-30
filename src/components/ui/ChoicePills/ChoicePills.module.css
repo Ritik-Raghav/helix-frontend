@@ -1,0 +1,68 @@
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  min-height: 2.75rem;
+  padding: 0 var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-ivory-soft);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out),
+    gap var(--duration-base) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.pill:hover {
+  border-color: var(--color-gold);
+}
+
+.pill:active {
+  transform: scale(0.97);
+}
+
+.pill:has(input:focus-visible) {
+  box-shadow: var(--ring-focus);
+  border-color: var(--color-gold);
+}
+
+/* The tick takes no space until selected, then slides in. */
+.tick {
+  display: inline-flex;
+  width: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: width var(--duration-base) var(--ease-out), opacity var(--duration-base) var(--ease-out);
+}
+
+.pill[data-checked] {
+  gap: var(--space-2);
+  border-color: var(--color-teal);
+  background: var(--color-teal);
+  color: var(--color-text-on-teal);
+  box-shadow: 0 10px 22px -14px rgba(30, 74, 72, 0.7);
+}
+
+.pill[data-checked] .tick {
+  width: 13px;
+  opacity: 1;
+}
+
+.group[aria-invalid='true'] .pill:not([data-checked]) {
+  border-color: rgba(165, 70, 60, 0.45);
+}

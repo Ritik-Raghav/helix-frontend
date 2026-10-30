@@ -1,0 +1,36 @@
+.ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 4rem;
+  height: 4rem;
+}
+
+.ring svg {
+  position: absolute;
+  inset: 0;
+  rotate: -90deg;
+}
+
+.track,
+.bar {
+  fill: none;
+  stroke-width: 4;
+}
+
+.track {
+  stroke: var(--color-border);
+}
+
+.bar {
+  stroke: var(--color-gold);
+  stroke-linecap: round;
+}
+
+.value {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-teal);
+}

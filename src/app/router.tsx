@@ -34,6 +34,27 @@ export const router = createBrowserRouter([
           Component: (await import('@/features/onboarding/steps/consent/ConsentStep')).ConsentStep,
         }),
       },
+      {
+        path: ROUTES.onboarding.assessment,
+        lazy: async () => ({
+          Component: (await import('@/features/onboarding/steps/assessment/layout/AssessmentLayout')).AssessmentLayout,
+        }),
+        children: [
+          {
+            index: true,
+            lazy: async () => ({
+              Component: (await import('@/features/onboarding/steps/assessment/pages/AssessmentIndex/AssessmentIndex'))
+                .AssessmentIndex,
+            }),
+          },
+          {
+            path: ':sectionId',
+            lazy: async () => ({
+              Component: (await import('@/features/onboarding/steps/assessment/pages/SectionPage/SectionPage')).SectionPage,
+            }),
+          },
+        ],
+      },
       // Steps not built yet keep the onboarding shell instead of falling through to 404.
       {
         path: '*',

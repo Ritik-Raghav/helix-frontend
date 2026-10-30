@@ -1,0 +1,26 @@
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-2xs);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.status[data-state='saved'] .icon {
+  color: var(--color-success);
+}
+
+.status[data-state='error'] {
+  color: var(--color-pending);
+}
+
+.status[data-state='saving'] .icon {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
