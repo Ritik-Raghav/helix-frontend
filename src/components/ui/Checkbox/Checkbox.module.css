@@ -1,0 +1,80 @@
+.checkbox {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.input {
+  position: absolute;
+  opacity: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+}
+
+.box {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.1rem;
+  border: 1.5px solid #d9cfbf;
+  border-radius: 6px;
+  background: var(--color-surface);
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.tick {
+  width: 0.85rem;
+  height: 0.85rem;
+  fill: none;
+  stroke: var(--color-text-on-teal);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  transition: stroke-dashoffset 320ms var(--ease-out) 60ms;
+}
+
+.label {
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: var(--color-text);
+}
+
+.checkbox:hover .box {
+  border-color: var(--color-gold);
+}
+
+.checkbox:active .box {
+  transform: scale(0.92);
+}
+
+.input:checked + .box {
+  background: var(--color-teal);
+  border-color: var(--color-teal);
+}
+
+/* The tick draws itself when checked. */
+.input:checked + .box .tick {
+  stroke-dashoffset: 0;
+}
+
+.input:focus-visible + .box {
+  box-shadow: var(--ring-focus);
+  border-color: var(--color-gold);
+}
+
+.input[aria-invalid='true']:not(:checked) + .box {
+  border-color: var(--color-urgent);
+}

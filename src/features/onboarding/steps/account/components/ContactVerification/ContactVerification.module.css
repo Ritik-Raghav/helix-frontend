@@ -1,0 +1,130 @@
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.panels {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-ivory-soft);
+  transition: border-color var(--duration-base) var(--ease-out), box-shadow var(--duration-base) var(--ease-out);
+}
+
+.panel:focus-within {
+  border-color: rgba(184, 155, 110, 0.6);
+  box-shadow: 0 12px 28px -20px rgba(30, 74, 72, 0.4);
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.panelIcon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid rgba(184, 155, 110, 0.5);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-gold);
+}
+
+.panelHeading {
+  min-width: 0;
+}
+
+.panelTitle {
+  font-family: var(--font-sans);
+  font-size: var(--text-2xs);
+  font-weight: 700;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+
+.destination {
+  overflow: hidden;
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.panelFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: var(--text-xs);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-text-secondary);
+}
+
+.status[data-status='sent'] {
+  color: var(--color-success);
+}
+
+.status[data-status='failed'] {
+  color: var(--color-urgent);
+}
+
+.resend {
+  min-height: 2.25rem;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-teal);
+  transition: color var(--duration-base) var(--ease-out), background-color var(--duration-base) var(--ease-out);
+}
+
+.resend:hover:not(:disabled) {
+  background: var(--color-teal-tint);
+}
+
+.resend:disabled {
+  color: var(--color-text-muted);
+  cursor: default;
+}
+
+.note {
+  font-size: var(--text-xs);
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.noteIcon {
+  display: inline-block;
+  margin-right: var(--space-2);
+  vertical-align: -3px;
+  color: var(--color-success);
+}
+
+@media (min-width: 640px) {
+  .panels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

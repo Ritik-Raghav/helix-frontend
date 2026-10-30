@@ -1,0 +1,192 @@
+.hero {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: var(--color-ivory-deep);
+}
+
+/* ---------- Photography ---------- */
+.media {
+  position: absolute;
+  inset: 0;
+}
+
+/* Very slow ambient zoom so the scene feels alive without drawing attention. */
+.drift {
+  position: absolute;
+  inset: 0;
+  animation: drift 38s var(--ease-in-out) infinite alternate;
+}
+
+@keyframes drift {
+  from {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.07) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 35% 30%;
+}
+
+.scrimTop {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 10rem;
+  background: linear-gradient(to bottom, rgba(19, 48, 47, 0.38), transparent);
+}
+
+.scrimBottom {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    var(--color-ivory) 0%,
+    rgba(246, 241, 234, 0.94) 30%,
+    rgba(246, 241, 234, 0.55) 55%,
+    rgba(246, 241, 234, 0) 78%
+  );
+}
+
+/* ---------- Content ---------- */
+.content {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--space-5) var(--space-5) var(--space-6);
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.location {
+  display: none;
+  font-size: var(--text-2xs);
+  font-weight: 500;
+  letter-spacing: var(--tracking-caps-wide);
+  text-transform: uppercase;
+  color: rgba(250, 247, 242, 0.92);
+  text-shadow: 0 1px 12px rgba(19, 48, 47, 0.4);
+}
+
+.story {
+  max-width: 36rem;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-caps-wide);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.wordmark {
+  font-size: clamp(3.75rem, 16vw, 7rem);
+  font-weight: 300;
+  letter-spacing: var(--tracking-wordmark);
+  line-height: 0.95;
+  color: var(--color-teal);
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.tagline {
+  margin-top: var(--space-3);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.375rem, 4.5vw, 2rem);
+  line-height: 1.25;
+  color: var(--color-text);
+}
+
+.rule {
+  display: block;
+  width: 4rem;
+  height: 1px;
+  margin: var(--space-5) 0;
+  background: var(--color-gold);
+  transform-origin: left;
+}
+
+.services {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: var(--space-1);
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-2xs);
+  font-weight: 500;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+/* Separator trails each item so a wrapped line never starts with a dot. */
+.services li:not(:last-child)::after {
+  content: '·';
+  padding: 0 var(--space-3);
+  color: var(--color-gold);
+}
+
+.programmes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+
+@media (min-width: 640px) {
+  .content {
+    padding: var(--space-8) var(--space-10) var(--space-8);
+  }
+
+  .location {
+    display: inline;
+  }
+
+  .services {
+    font-size: var(--text-xs);
+    letter-spacing: 0.18em;
+  }
+}
+
+@media (min-width: 1024px) {
+  .content {
+    padding: clamp(var(--space-10), 4.5vw, var(--space-16));
+  }
+
+  .image {
+    object-position: 30% center;
+  }
+
+  .scrimBottom {
+    background: linear-gradient(
+      to top,
+      var(--color-ivory) 0%,
+      rgba(246, 241, 234, 0.92) 28%,
+      rgba(246, 241, 234, 0.45) 52%,
+      rgba(246, 241, 234, 0) 72%
+    );
+  }
+
+  .wordmark {
+    font-size: clamp(5rem, 7.5vw, 7.5rem);
+  }
+}

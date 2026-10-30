@@ -1,0 +1,36 @@
+.emblem {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--color-gold);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--color-teal);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.emblem svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.wordmark {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: var(--tracking-wordmark);
+  text-transform: uppercase;
+  color: var(--color-teal);
+  line-height: 1;
+}
+
+.sm {
+  font-size: 1.25rem;
+  letter-spacing: 0.24em;
+}
+
+.md {
+  font-size: 1.75rem;
+}

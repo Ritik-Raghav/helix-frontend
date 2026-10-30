@@ -1,0 +1,199 @@
+.wrapper {
+  display: flex;
+}
+
+/* The whole card is the radio's label. Spans are used inside because a
+   <label> may only contain phrasing content. */
+.card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  width: 100%;
+  padding: var(--space-8) var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    border-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-slow) var(--ease-out),
+    background-color var(--duration-slow) var(--ease-out),
+    transform var(--duration-slow) var(--ease-out);
+}
+
+.card:hover {
+  border-color: rgba(184, 155, 110, 0.6);
+  transform: translateY(-2px);
+  box-shadow: 0 28px 48px -24px rgba(30, 74, 72, 0.22), 0 0 0 1px rgba(231, 223, 211, 0.6);
+}
+
+.card:has(input:focus-visible) {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+.card[data-selected] {
+  border-color: var(--color-teal);
+  background: linear-gradient(180deg, rgba(30, 74, 72, 0.035), var(--color-surface) 40%);
+  box-shadow: 0 0 0 1px var(--color-teal), 0 28px 48px -24px rgba(30, 74, 72, 0.3);
+}
+
+/* Teal bar across the top edge, drawn in when selected. */
+.accent {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--color-teal);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.card[data-selected] .accent {
+  transform: scaleX(1);
+}
+
+/* ---------- Top row: radio + eyebrow ---------- */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.radio {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 1.375rem;
+  height: 1.375rem;
+  border: 1.5px solid #d9cfbf;
+  border-radius: 50%;
+  background: var(--color-surface);
+  transition: border-color var(--duration-base) var(--ease-out);
+}
+
+.card:hover .radio {
+  border-color: var(--color-gold);
+}
+
+.card[data-selected] .radio {
+  border-color: var(--color-teal);
+}
+
+.radioDot {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: var(--color-teal);
+}
+
+.eyebrow {
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-ivory-soft);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--color-gold-hover);
+}
+
+/* ---------- Heading ---------- */
+.heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid rgba(184, 155, 110, 0.45);
+  border-radius: 50%;
+  background: var(--color-ivory-soft);
+  color: var(--color-teal);
+  transition: background-color var(--duration-slow) var(--ease-out), color var(--duration-slow) var(--ease-out);
+}
+
+.card[data-selected] .icon {
+  background: var(--color-teal);
+  border-color: var(--color-teal);
+  color: var(--color-text-on-teal);
+}
+
+.title {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: clamp(1.625rem, 5vw, 1.875rem);
+  line-height: 1.1;
+  color: var(--color-teal);
+}
+
+.tagline {
+  display: block;
+  margin-top: var(--space-1);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.description {
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--color-border-soft);
+  font-size: var(--text-md);
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+/* ---------- Inclusions ---------- */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  flex: 1;
+}
+
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+.check {
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+  color: var(--color-teal);
+}
+
+.footnote {
+  font-size: var(--text-xs);
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 640px) {
+  .card {
+    padding: var(--space-10) var(--space-8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card:hover {
+    transform: none;
+  }
+}

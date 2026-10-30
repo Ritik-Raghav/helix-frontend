@@ -1,0 +1,168 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.button:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+}
+
+.button:disabled:not([data-loading]) {
+  opacity: 0.55;
+}
+
+.content {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  transition: opacity var(--duration-fast) var(--ease-out), transform var(--duration-base) var(--ease-out);
+}
+
+[data-loading] .content {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.iconEnd {
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.button:hover:not(:disabled) .iconEnd {
+  transform: translateX(3px);
+}
+
+.loader {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  animation: loader-in var(--duration-base) var(--ease-out);
+}
+
+.spinner {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes loader-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+/* ---------- Sizes ---------- */
+.md {
+  min-height: 3.25rem;
+  padding: 0 var(--space-6);
+  font-size: var(--text-sm);
+}
+
+.sm {
+  min-height: 2.75rem;
+  padding: 0 var(--space-5);
+  font-size: var(--text-xs);
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+/* ---------- Variants ---------- */
+.primary {
+  background: var(--color-teal);
+  color: var(--color-text-on-teal);
+  box-shadow: 0 1px 2px rgba(19, 48, 47, 0.2);
+}
+
+/* A slow champagne sheen sweeping across on hover. */
+.primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgba(212, 188, 146, 0.28) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 900ms var(--ease-out);
+  pointer-events: none;
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--color-teal-hover);
+  box-shadow: var(--shadow-button);
+}
+
+.primary:hover:not(:disabled)::after {
+  transform: translateX(120%);
+}
+
+.primary:active:not(:disabled) {
+  background: var(--color-teal-pressed);
+}
+
+.secondary {
+  background: var(--color-ivory);
+  border-color: rgba(184, 155, 110, 0.5);
+  color: var(--color-teal);
+}
+
+.secondary .icon {
+  color: var(--color-gold);
+}
+
+.secondary:hover:not(:disabled) {
+  background: var(--color-ivory-soft);
+  border-color: var(--color-gold);
+  box-shadow: 0 8px 20px -12px rgba(184, 155, 110, 0.6);
+}
+
+.outline {
+  background: transparent;
+  border-color: var(--color-gold);
+  color: var(--color-teal);
+}
+
+.outline:hover:not(:disabled) {
+  background: var(--color-gold-tint);
+}
+
+/* Quiet tertiary action, e.g. "Back" or "Edit details". */
+.ghost {
+  background: transparent;
+  color: var(--color-teal);
+  padding-left: var(--space-3);
+  padding-right: var(--space-3);
+}
+
+.ghost:hover:not(:disabled) {
+  background: var(--color-teal-tint);
+}

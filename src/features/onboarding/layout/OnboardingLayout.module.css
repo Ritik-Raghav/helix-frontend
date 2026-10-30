@@ -1,0 +1,43 @@
+.layout {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse 80% 40% at 50% 0%, rgba(255, 255, 255, 0.55), transparent 70%),
+    var(--color-ivory);
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: 47rem;
+  margin: 0 auto;
+  padding: var(--space-10) var(--space-5) var(--space-12);
+}
+
+.footer {
+  width: 100%;
+  max-width: 47rem;
+  margin: 0 auto;
+  padding-left: var(--space-5);
+  padding-right: var(--space-5);
+  padding-bottom: var(--space-8);
+}
+
+@media (min-width: 640px) {
+  .main {
+    padding: var(--space-12) var(--space-10) var(--space-16);
+  }
+
+  .footer {
+    padding-left: var(--space-10);
+    padding-right: var(--space-10);
+  }
+}
+
+/* Steps with side-by-side choices (e.g. Route) opt into a wider column by
+   rendering `data-width="wide"` on their root. */
+.layout:has([data-width='wide']) .main,
+.layout:has([data-width='wide']) .footer {
+  max-width: 62rem;
+}

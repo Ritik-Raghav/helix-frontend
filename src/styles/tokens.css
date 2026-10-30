@@ -1,0 +1,95 @@
+/*
+ * HELIX design tokens.
+ * Single source of truth for colour, type, spacing, shape, depth and motion.
+ * Components must reference these variables rather than raw values.
+ */
+:root {
+  /* ---------- Colour: foundation ---------- */
+  --color-ivory: #f6f1ea;
+  --color-ivory-soft: #faf7f2;
+  --color-ivory-deep: #efe8dc;
+  --color-surface: #ffffff;
+  --color-border: #e7dfd3;
+  --color-border-soft: #f2ece1;
+
+  /* ---------- Colour: brand ---------- */
+  --color-teal: #1e4a48;
+  --color-teal-hover: #163836;
+  --color-teal-pressed: #13302f;
+  --color-teal-tint: rgba(30, 74, 72, 0.06);
+  --color-gold: #b89b6e;
+  --color-gold-light: #d4bc92;
+  --color-gold-hover: #a3875b;
+  --color-gold-tint: rgba(184, 155, 110, 0.1);
+
+  /* ---------- Colour: text ---------- */
+  --color-text: #2e2b28;
+  --color-text-secondary: #6e6862;
+  --color-text-muted: #968e85;
+  --color-text-on-teal: #faf7f2;
+
+  /* ---------- Colour: programmes ---------- */
+  --color-sage: #7e8c6e;
+  --color-sage-bg: #eef0e8;
+  --color-sage-ink: #556345;
+  --color-sage-border: #dee3d7;
+  --color-rose: #c2877a;
+  --color-rose-bg: #f7ece8;
+  --color-rose-ink: #8c554a;
+  --color-rose-border: #ecd9d4;
+
+  /* ---------- Colour: status ---------- */
+  --color-success: #4e7d5e;
+  --color-success-bg: #e6f0e8;
+  --color-pending: #a87a35;
+  --color-pending-bg: #f6ecda;
+  --color-urgent: #a5463c;
+  --color-urgent-bg: #f6e2de;
+  --color-neutral-bg: #e4eeec;
+
+  /* ---------- Typography ---------- */
+  --font-serif: 'Cormorant Garamond', 'EB Garamond', Georgia, serif;
+  --font-sans: 'Manrope Variable', Manrope, system-ui, sans-serif;
+
+  --text-2xs: 0.6875rem; /* 11px */
+  --text-xs: 0.75rem; /* 12px */
+  --text-sm: 0.875rem; /* 14px */
+  --text-md: 0.9375rem; /* 15px */
+  --text-lg: 1.125rem; /* 18px */
+
+  --tracking-caps: 0.16em;
+  --tracking-caps-wide: 0.26em;
+  --tracking-wordmark: 0.14em;
+
+  /* ---------- Spacing ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* ---------- Shape ---------- */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-pill: 9999px;
+
+  /* ---------- Depth ---------- */
+  --shadow-card: 0 20px 40px -15px rgba(30, 74, 72, 0.08), 0 0 0 1px rgba(231, 223, 211, 0.6);
+  --shadow-float: 0 20px 48px rgba(30, 74, 72, 0.1);
+  --shadow-button: 0 12px 24px -8px rgba(30, 74, 72, 0.35);
+  --ring-focus: 0 0 0 3px rgba(184, 155, 110, 0.28);
+
+  /* ---------- Motion ---------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 160ms;
+  --duration-base: 260ms;
+  --duration-slow: 600ms;
+}

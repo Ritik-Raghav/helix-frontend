@@ -1,0 +1,29 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.fieldIcon {
+  margin-right: var(--space-3);
+}
+
+.forgot {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-teal);
+  transition: color var(--duration-base) var(--ease-out);
+}
+
+.forgot:hover {
+  color: var(--color-gold-hover);
+}
+
+.actions {
+  margin-top: var(--space-1);
+}
+
+/* Spacing lives inside the collapsing element so it animates with it. */
+.serverError {
+  margin-bottom: var(--space-4);
+}

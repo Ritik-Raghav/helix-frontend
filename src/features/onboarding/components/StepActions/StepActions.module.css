@@ -1,0 +1,47 @@
+.actions {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--space-5);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border-soft);
+}
+
+.start {
+  display: flex;
+  justify-content: center;
+}
+
+.end {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.note {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+.note svg {
+  color: var(--color-teal);
+}
+
+@media (min-width: 640px) {
+  .actions {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .end {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .end > * {
+    min-width: 11rem;
+  }
+}

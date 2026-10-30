@@ -1,0 +1,66 @@
+.switch {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.input:disabled {
+  cursor: not-allowed;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  width: 2.75rem;
+  height: 1.5rem;
+  padding: 0.1875rem;
+  border: 1px solid #d9cfbf;
+  border-radius: var(--radius-pill);
+  background: var(--color-ivory-deep);
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+.thumb {
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 50%;
+  background: var(--color-surface);
+  box-shadow: 0 1px 3px rgba(46, 43, 40, 0.25);
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.input:hover + .track {
+  border-color: var(--color-gold);
+}
+
+.input:checked + .track {
+  background: var(--color-teal);
+  border-color: var(--color-teal);
+}
+
+.input:checked + .track .thumb {
+  transform: translateX(1.25rem);
+}
+
+.input:focus-visible + .track {
+  box-shadow: var(--ring-focus);
+  border-color: var(--color-gold);
+}
+
+.input:disabled + .track {
+  opacity: 0.55;
+}

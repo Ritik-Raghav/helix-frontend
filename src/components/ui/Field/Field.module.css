@@ -1,0 +1,101 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.labelRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+}
+
+.label {
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+
+.message {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding-top: var(--space-2);
+  font-size: var(--text-xs);
+}
+
+.error {
+  color: var(--color-urgent);
+}
+
+.success {
+  color: var(--color-success);
+}
+
+/* ---------- Shared control style (input, select) ---------- */
+.control {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: rgba(250, 247, 242, 0.7);
+  color: var(--color-text);
+  /* 16px minimum prevents iOS Safari from zooming on focus. */
+  font-size: 1rem;
+  transition:
+    border-color var(--duration-base) var(--ease-out),
+    background-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+@media (min-width: 640px) {
+  .control {
+    font-size: var(--text-sm);
+  }
+}
+
+.control::placeholder {
+  color: var(--color-text-muted);
+}
+
+.control:hover {
+  border-color: #d9cfbf;
+}
+
+.control:focus {
+  outline: none;
+  background: var(--color-surface);
+  border-color: var(--color-gold);
+  box-shadow: var(--ring-focus);
+}
+
+.control[aria-invalid='true'] {
+  border-color: var(--color-urgent);
+}
+
+.control[aria-invalid='true']:focus {
+  box-shadow: 0 0 0 3px rgba(165, 70, 60, 0.16);
+}
+
+/* Keep browser autofill on-brand instead of the default yellow/blue. */
+.control:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 100px var(--color-ivory-soft) inset;
+  -webkit-text-fill-color: var(--color-text);
+  caret-color: var(--color-text);
+}
+
+/* Native date picker: keep the calendar glyph subtle and on-brand. */
+.control::-webkit-calendar-picker-indicator {
+  opacity: 0.55;
+  cursor: pointer;
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.control::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}

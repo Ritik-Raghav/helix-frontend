@@ -1,0 +1,44 @@
+.wrapper {
+  position: relative;
+}
+
+.select {
+  appearance: none;
+  padding-right: 2.75rem;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+
+/* Placeholder state: the empty option is selected. */
+.select:has(option[value='']:checked) {
+  color: var(--color-text-muted);
+}
+
+.chevron {
+  position: absolute;
+  top: 50%;
+  right: var(--space-4);
+  translate: 0 -50%;
+  color: var(--color-text-secondary);
+  pointer-events: none;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.wrapper:focus-within .chevron {
+  color: var(--color-gold);
+}
+
+/* ---------- Phone: dialling code + number ---------- */
+.phone {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 40%) 1fr;
+  gap: var(--space-2);
+}
+
+.dialCode .select {
+  padding-right: 2.25rem;
+}
+
+.dialCode .chevron {
+  right: var(--space-3);
+}

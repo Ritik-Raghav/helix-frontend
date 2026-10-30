@@ -1,0 +1,31 @@
+.card {
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-8) var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+}
+
+.surface {
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.ivory {
+  background: var(--color-ivory-soft);
+}
+
+.accent {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--color-gold) 50%, transparent);
+  opacity: 0.75;
+  transform-origin: center;
+}
+
+@media (min-width: 640px) {
+  .card {
+    padding: var(--space-10);
+  }
+}

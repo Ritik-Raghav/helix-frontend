@@ -1,0 +1,121 @@
+.layout {
+  --panel-width: 30rem;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-ivory);
+}
+
+.hero {
+  position: relative;
+  height: clamp(30rem, 68svh, 40rem);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--space-5) var(--space-8);
+}
+
+.header {
+  display: none;
+}
+
+.main {
+  width: 100%;
+  max-width: var(--panel-width);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.footer {
+  width: 100%;
+  max-width: var(--panel-width);
+  margin: var(--space-10) auto 0;
+}
+
+/* ---------- Tablet ---------- */
+@media (min-width: 640px) {
+  .panel {
+    padding: 0 var(--space-10) var(--space-10);
+  }
+}
+
+/* ---------- Desktop: 55 / 45 split ---------- */
+@media (min-width: 1024px) {
+  .layout {
+    display: grid;
+    grid-template-columns: 55fr 45fr;
+  }
+
+  .hero {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+
+  .panel {
+    min-height: 100svh;
+    padding: var(--space-10) clamp(var(--space-10), 5vw, var(--space-16));
+  }
+
+  .header {
+    width: 100%;
+    max-width: var(--panel-width);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: var(--space-8);
+  }
+
+  .main {
+    flex: 1;
+    justify-content: center;
+    padding: var(--space-4) 0;
+  }
+
+  .footer {
+    margin-top: var(--space-10);
+  }
+}
+
+.secure {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.secure svg {
+  color: var(--color-success);
+}
+
+.concierge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--color-teal);
+  transition: color var(--duration-base) var(--ease-out);
+}
+
+.concierge svg {
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.concierge:hover {
+  color: var(--color-gold-hover);
+}
+
+.concierge:hover svg {
+  transform: translateX(2px);
+}

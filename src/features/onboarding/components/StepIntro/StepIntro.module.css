@@ -1,0 +1,32 @@
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  text-align: center;
+}
+
+.title {
+  font-size: clamp(2.25rem, 8vw, 3rem);
+  letter-spacing: -0.01em;
+  color: var(--color-teal);
+}
+
+.description {
+  max-width: 32rem;
+  font-size: var(--text-md);
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--color-text-secondary);
+}
+
+/* Phones already show the step in the compact stepper. */
+.chip {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .chip {
+    display: block;
+  }
+}
