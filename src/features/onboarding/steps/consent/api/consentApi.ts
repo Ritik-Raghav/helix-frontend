@@ -1,3 +1,4 @@
+import { env } from '@/config/env'
 import { apiClient } from '@/lib/api/client'
 import type { ProgressResponse } from '../../../api/onboardingApi'
 import type { ConsentSet, NotificationPreferences } from '../model/types'
@@ -22,7 +23,7 @@ export async function submitConsents(body: SubmitConsentsRequest): Promise<Progr
   return data
 }
 
-/** Same-origin link for the downloadable PDF copy of a version. */
+/** Link to the downloadable PDF copy of a version (sent with the session cookie). */
 export function consentDocumentUrl(version: string): string {
-  return `/api/onboarding/consents/document?version=${encodeURIComponent(version)}`
+  return `${env.apiBaseUrl}/onboarding/consents/document?version=${encodeURIComponent(version)}`
 }
