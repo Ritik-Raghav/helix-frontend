@@ -13,7 +13,10 @@ export function AssessmentSidebar() {
   const { template, completedSections, currentSection } = useAssessment()
   const [open, setOpen] = useState(false)
   const sections = template.sections
-  const currentIndex = Math.max(0, sections.findIndex((s) => s.id === currentSection))
+  const currentIndex = Math.max(
+    0,
+    sections.findIndex((s) => s.id === currentSection),
+  )
   const progress = completedSections.size / answerableSections(template).length
 
   return (

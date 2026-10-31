@@ -57,7 +57,14 @@ interface MeasurementInputProps {
 }
 
 /** Height or weight with a metric / imperial switch. Stores cm or kg. */
-export function MeasurementInput({ measure, value, onChange, labelledBy, describedBy, invalid }: MeasurementInputProps) {
+export function MeasurementInput({
+  measure,
+  value,
+  onChange,
+  labelledBy,
+  describedBy,
+  invalid,
+}: MeasurementInputProps) {
   const [system, setSystem] = useState<System>('metric')
   const [parts, setParts] = useState(() => toParts(measure, 'metric', value))
   const units = UNITS[measure][system]

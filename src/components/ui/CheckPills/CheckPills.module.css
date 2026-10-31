@@ -1,0 +1,86 @@
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* "None of these" / "I don't know" sit apart from the real options. */
+.exclusive {
+  padding-top: var(--space-3);
+  border-top: 1px dashed var(--color-border);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  padding: 0 var(--space-4) 0 var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-ivory-soft);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.pill:hover {
+  border-color: var(--color-gold);
+}
+
+.pill:active {
+  transform: scale(0.97);
+}
+
+.pill:has(input:focus-visible) {
+  box-shadow: var(--ring-focus);
+  border-color: var(--color-gold);
+}
+
+.box {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 1.5px solid #d9cfbf;
+  border-radius: 5px;
+  background: var(--color-surface);
+  color: transparent;
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out);
+}
+
+.pill[data-checked] {
+  border-color: var(--color-teal);
+  background: var(--color-teal);
+  color: var(--color-text-on-teal);
+  box-shadow: 0 10px 22px -14px rgba(30, 74, 72, 0.7);
+}
+
+.pill[data-checked] .box {
+  border-color: var(--color-text-on-teal);
+  background: var(--color-text-on-teal);
+  color: var(--color-teal);
+}
+
+.group[data-invalid] .pill:not([data-checked]) {
+  border-color: rgba(165, 70, 60, 0.45);
+}

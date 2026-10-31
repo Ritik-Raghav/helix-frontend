@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useOnboardingProgress } from '../../../progress/useOnboardingProgress'
-import { saveAssessment, type AssessmentData } from '../api/assessmentApi'
+import { saveAssessment, type AssessmentData, type AssessmentDocument } from '../api/assessmentApi'
 import { pruneHiddenAnswers } from '../model/evaluate'
 import { answerableSections } from '../model/sections'
 import type { AnswerValue, Answers } from '../model/types'
@@ -15,18 +15,29 @@ export function AssessmentProvider({ initial, children }: { initial: AssessmentD
   const { template } = initial
   const { setStepProgress } = useOnboardingProgress()
   const [answers, setAnswers] = useState<Answers>(initial.draft.answers)
-  const [completedSections, setCompleted] = useState<ReadonlySet<string>>(() => new Set(initial.draft.completedSections))
+  const [completedSections, setCompleted] = useState<ReadonlySet<string>>(
+    () => new Set(initial.draft.completedSections),
+  )
   const [currentSection, setCurrentSection] = useState<string | null>(initial.draft.currentSection)
-  const [save, setSave] = useState<{ state: SaveState; savedAt: Date | null }>({ state: 'idle', savedAt: null })
+  const [save, setSave] = useState<{ state: SaveState; savedAt: Date | null }>({
+    state: 'idle',
+    savedAt: null,
+  })
+  const [documents, setDocuments] = useState<readonly AssessmentDocument[]>(initial.draft.documents)
+  const [submitted, setSubmitted] = useState(initial.draft.submitted)
+  const [submittedAt, setSubmittedAt] = useState(() =>
+    initial.draft.submittedAt ? new Date(initial.draft.submittedAt) : null,
+  )
   const dirty = useRef(false)
   const visited = useRef(initial.draft.currentSection)
 
   useEffect(() => {
+    if (submitted) return
     setStepProgress('assessment', (completedSections.size / answerableSections(template).length) * 0.95)
-  }, [completedSections, setStepProgress, template])
+  }, [completedSections, setStepProgress, submitted, template])
 
   useEffect(() => {
-    if (!dirty.current) return
+    if (!dirty.current || submitted) return
     const timer = window.setTimeout(() => {
       setSave((prev) => ({ ...prev, state: 'saving' }))
       saveAssessment({
@@ -44,7 +55,7 @@ export function AssessmentProvider({ initial, children }: { initial: AssessmentD
         .catch(() => setSave((prev) => ({ ...prev, state: 'error' })))
     }, AUTOSAVE_DELAY_MS)
     return () => window.clearTimeout(timer)
-  }, [answers, completedSections, currentSection, template])
+  }, [answers, completedSections, currentSection, submitted, template])
 
   const setAnswer = useCallback((questionId: string, value: AnswerValue) => {
     dirty.current = true
@@ -63,6 +74,12 @@ export function AssessmentProvider({ initial, children }: { initial: AssessmentD
     setCurrentSection(sectionId)
   }, [])
 
+  const markSubmitted = useCallback(() => {
+    dirty.current = false
+    setSubmitted(true)
+    setSubmittedAt((prev) => prev ?? new Date())
+  }, [])
+
   const value = useMemo<AssessmentState>(
     () => ({
       template,
@@ -73,8 +90,26 @@ export function AssessmentProvider({ initial, children }: { initial: AssessmentD
       currentSection,
       setCurrentSection: visitSection,
       save,
+      submitted,
+      submittedAt,
+      markSubmitted,
+      documents,
+      setDocuments,
     }),
-    [template, answers, setAnswer, completedSections, completeSection, currentSection, visitSection, save],
+    [
+      template,
+      answers,
+      setAnswer,
+      completedSections,
+      completeSection,
+      currentSection,
+      visitSection,
+      save,
+      submitted,
+      submittedAt,
+      markSubmitted,
+      documents,
+    ],
   )
 
   return <AssessmentContext value={value}>{children}</AssessmentContext>

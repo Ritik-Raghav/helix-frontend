@@ -8,7 +8,10 @@ function timeAgo(date: Date, now: number): string {
   if (minutes < 1) return 'just now'
   if (minutes === 1) return '1 min ago'
   if (minutes < 60) return `${minutes} min ago`
-  return date.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
+  return date.toLocaleTimeString('en-GB', {
+    hour: '2-digit',
+    minute: '2-digit',
+  })
 }
 
 /** "Saved 2 min ago", "Saving…", or a calm warning when the server is unreachable. */
@@ -24,7 +27,10 @@ export function AutosaveStatus() {
   const content = {
     idle: { Icon: ShieldCheck, text: 'Answers save automatically' },
     saving: { Icon: LoaderCircle, text: 'Saving…' },
-    saved: { Icon: CloudCheck, text: `Saved ${save.savedAt ? timeAgo(save.savedAt, now) : ''}` },
+    saved: {
+      Icon: CloudCheck,
+      text: `Saved ${save.savedAt ? timeAgo(save.savedAt, now) : ''}`,
+    },
     error: { Icon: CloudAlert, text: "Not saved yet. We'll keep trying." },
   }[save.state]
 

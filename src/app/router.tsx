@@ -6,7 +6,9 @@ export const router = createBrowserRouter([
   { path: ROUTES.root, element: <Navigate to={ROUTES.signIn} replace /> },
   {
     path: ROUTES.signIn,
-    lazy: async () => ({ Component: (await import('@/features/auth/pages/SignInPage/SignInPage')).SignInPage }),
+    lazy: async () => ({
+      Component: (await import('@/features/auth/pages/SignInPage/SignInPage')).SignInPage,
+    }),
   },
   {
     // Persistent layout so the stepper animates between steps.
@@ -15,7 +17,10 @@ export const router = createBrowserRouter([
       Component: (await import('@/features/onboarding/layout/OnboardingLayout')).OnboardingLayout,
     }),
     children: [
-      { index: true, element: <Navigate to={ROUTES.onboarding.account} replace /> },
+      {
+        index: true,
+        element: <Navigate to={ROUTES.onboarding.account} replace />,
+      },
       {
         path: ROUTES.onboarding.account,
         lazy: async () => ({
@@ -48,9 +53,24 @@ export const router = createBrowserRouter([
             }),
           },
           {
+            path: 'review',
+            lazy: async () => ({
+              Component: (await import('@/features/onboarding/steps/assessment/pages/ReviewPage/ReviewPage'))
+                .ReviewPage,
+            }),
+          },
+          {
+            path: 'submitted',
+            lazy: async () => ({
+              Component: (await import('@/features/onboarding/steps/assessment/pages/SubmittedPage/SubmittedPage'))
+                .SubmittedPage,
+            }),
+          },
+          {
             path: ':sectionId',
             lazy: async () => ({
-              Component: (await import('@/features/onboarding/steps/assessment/pages/SectionPage/SectionPage')).SectionPage,
+              Component: (await import('@/features/onboarding/steps/assessment/pages/SectionPage/SectionPage'))
+                .SectionPage,
             }),
           },
         ],
@@ -66,6 +86,8 @@ export const router = createBrowserRouter([
   },
   {
     path: '*',
-    lazy: async () => ({ Component: (await import('@/pages/NotFoundPage/NotFoundPage')).NotFoundPage }),
+    lazy: async () => ({
+      Component: (await import('@/pages/NotFoundPage/NotFoundPage')).NotFoundPage,
+    }),
   },
 ])

@@ -2,7 +2,8 @@ import { useCallback, useEffect, useState } from 'react'
 import { toApiError } from '@/lib/api/errors'
 import { getAssessment, type AssessmentData } from '../api/assessmentApi'
 
-type LoaderState = { status: 'loading' } | { status: 'error'; message: string } | { status: 'ready'; data: AssessmentData }
+type LoaderState =
+  { status: 'loading' } | { status: 'error'; message: string } | { status: 'ready'; data: AssessmentData }
 
 /** Loads the questionnaire template and the guest's saved draft from the server. */
 export function useAssessmentLoader() {

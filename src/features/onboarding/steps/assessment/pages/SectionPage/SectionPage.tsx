@@ -8,10 +8,12 @@ import { ROUTES } from '@/config/routes'
 import { EASE_OUT, stagger } from '@/lib/motion'
 import { QuestionRenderer } from '../../components/QuestionRenderer/QuestionRenderer'
 import { SectionActions } from '../../components/SectionActions/SectionActions'
+import { UrgentSafetyNotice } from '../../components/UrgentSafetyNotice/UrgentSafetyNotice'
 import { useAssessment } from '../../hooks/useAssessment'
 import { isVisible, missingRequired } from '../../model/evaluate'
 import { questionIds } from '../../model/questionIds'
-import { sectionNeighbours, sectionPath } from '../../model/sections'
+import { sectionSafetyRules } from '../../model/safety'
+import { REVIEW_SECTION_ID, sectionNeighbours, sectionPath } from '../../model/sections'
 import type { AssessmentSection } from '../../model/types'
 import styles from './SectionPage.module.css'
 
@@ -20,13 +22,14 @@ const SCROLL_AFTER_MEASURE_MS = 80
 /** Route for /onboarding/assessment/:sectionId. Each section gets fresh local state via its key. */
 export function SectionPage() {
   const { sectionId = '' } = useParams()
-  const { template, setCurrentSection } = useAssessment()
+  const { template, setCurrentSection, submitted } = useAssessment()
   const section = template.sections.find((s) => s.id === sectionId)
 
   useEffect(() => {
-    if (section) setCurrentSection(section.id)
-  }, [section, setCurrentSection])
+    if (section && !submitted) setCurrentSection(section.id)
+  }, [section, setCurrentSection, submitted])
 
+  if (submitted) return <Navigate to={ROUTES.onboarding.assessmentSubmitted} replace />
   if (!section) return <Navigate to={sectionPath(template.sections[0].id)} replace />
 
   return (
@@ -44,6 +47,7 @@ function SectionView({ section }: { section: AssessmentSection }) {
   const { index, previous, next } = sectionNeighbours(template, section.id)
   const missing = attempted ? missingRequired(section, answers) : []
   const visibleQuestions = section.questions.filter((q) => isVisible(q, answers))
+  const urgentRules = sectionSafetyRules(template, section, answers)
 
   const goBack = () => navigate(previous ? sectionPath(previous.id) : ROUTES.onboarding.consent)
 
@@ -55,7 +59,7 @@ function SectionView({ section }: { section: AssessmentSection }) {
       // height animation, which would cancel a scroll started now.
       window.setTimeout(() => {
         const first = document.getElementById(questionIds(stillMissing[0]).card)
-        first?.querySelector<HTMLElement>('input')?.focus({ preventScroll: true })
+        first?.querySelector<HTMLElement>('input, textarea')?.focus({ preventScroll: true })
         first?.scrollIntoView({ behavior: 'smooth', block: 'start' })
       }, SCROLL_AFTER_MEASURE_MS)
       return
@@ -70,7 +74,11 @@ function SectionView({ section }: { section: AssessmentSection }) {
       variants={stagger(0.06)}
       initial="hidden"
       animate="visible"
-      exit={{ opacity: 0, y: -8, transition: { duration: 0.25, ease: EASE_OUT } }}
+      exit={{
+        opacity: 0,
+        y: -8,
+        transition: { duration: 0.25, ease: EASE_OUT },
+      }}
     >
       <title>{`${section.title} · Your health assessment · HELIX`}</title>
 
@@ -84,11 +92,13 @@ function SectionView({ section }: { section: AssessmentSection }) {
         <Reveal className={styles.privacy}>
           <Lock size={15} strokeWidth={1.8} aria-hidden />
           <p>
-            These questions are confidential and seen only by your authorised HELIX professionals. Every question
-            offers “Prefer not to answer”.
+            These questions are confidential and seen only by your authorised HELIX professionals. Every question offers
+            “Prefer not to answer”.
           </p>
         </Reveal>
       )}
+
+      <UrgentSafetyNotice rules={urgentRules} />
 
       {visibleQuestions.length ? (
         visibleQuestions.map((question) => (
@@ -105,7 +115,7 @@ function SectionView({ section }: { section: AssessmentSection }) {
         onBack={goBack}
         onContinue={goNext}
         missing={missing.length}
-        continueLabel={next ? 'Continue' : 'Review'}
+        continueLabel={next && next.id !== REVIEW_SECTION_ID ? 'Continue' : 'Review answers'}
       />
 
       <p className={styles.safety}>This questionnaire does not provide a diagnosis or emergency monitoring.</p>

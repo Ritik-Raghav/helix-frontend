@@ -13,6 +13,8 @@ export const ROUTES = {
     route: '/onboarding/route',
     consent: '/onboarding/consent',
     assessment: '/onboarding/assessment',
+    assessmentReview: '/onboarding/assessment/review',
+    assessmentSubmitted: '/onboarding/assessment/submitted',
     diagnostics: '/onboarding/diagnostics',
     payment: '/onboarding/payment',
   },

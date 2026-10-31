@@ -22,8 +22,8 @@ export function RegistrationSummary() {
         </div>
       </dl>
       <p className={styles.note}>
-        <Lock size={12} strokeWidth={2} aria-hidden /> Your date of birth and country are already on file. To change
-        any of these, contact the Concierge Desk.
+        <Lock size={12} strokeWidth={2} aria-hidden /> Your date of birth and country are already on file. To change any
+        of these, contact the Concierge Desk.
       </p>
     </Card>
   )
