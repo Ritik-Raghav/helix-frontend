@@ -75,6 +75,27 @@ export const router = createBrowserRouter([
           },
         ],
       },
+      {
+        path: ROUTES.onboarding.diagnostics,
+        children: [
+          { index: true, element: <Navigate to={ROUTES.onboarding.diagnosticsBloodTest} replace /> },
+          {
+            path: 'blood-test',
+            lazy: async () => ({
+              Component: (await import('@/features/onboarding/steps/diagnostics/pages/BloodTestPage/BloodTestPage'))
+                .BloodTestPage,
+            }),
+          },
+          {
+            path: '*',
+            lazy: async () => ({
+              Component: (
+                await import('@/features/onboarding/steps/diagnostics/pages/DiagnosticsPlaceholder/DiagnosticsPlaceholder')
+              ).DiagnosticsPlaceholder,
+            }),
+          },
+        ],
+      },
       // Steps not built yet keep the onboarding shell instead of falling through to 404.
       {
         path: '*',

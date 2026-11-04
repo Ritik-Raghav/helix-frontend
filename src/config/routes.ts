@@ -16,6 +16,10 @@ export const ROUTES = {
     assessmentReview: '/onboarding/assessment/review',
     assessmentSubmitted: '/onboarding/assessment/submitted',
     diagnostics: '/onboarding/diagnostics',
+    diagnosticsBloodTest: '/onboarding/diagnostics/blood-test',
+    diagnosticsScan: '/onboarding/diagnostics/scan',
+    diagnosticsRing: '/onboarding/diagnostics/ring',
+    diagnosticsSummary: '/onboarding/diagnostics/summary',
     payment: '/onboarding/payment',
   },
 } as const
