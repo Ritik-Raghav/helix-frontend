@@ -38,6 +38,9 @@ export interface CollectionAddress {
 export interface BloodTestRequest {
   reference: string
   status: string
+  panelName: string
+  /** Hurdle order number, once the order has been sent to the laboratory. */
+  labOrderNumber: string | null
   address: CollectionAddress | null
   preferredWindow: { from: string; to: string } | null
   preferredTimeSlot: TimeSlot | null
@@ -48,4 +51,22 @@ export interface BloodTestSetup {
   test: BloodTestPanel
   request: BloodTestRequest | null
   defaults: { countryCode: string }
+}
+
+/** The guest's ring order; the HELIX team dispatches it after payment. */
+export interface RingOrder {
+  reference: string
+  status: string
+  /** Null while a sizing kit is requested. */
+  size: number | null
+  sizingKit: boolean
+  address: CollectionAddress | null
+  savedAt: string
+}
+
+export interface RingSetup {
+  sizes: number[]
+  order: RingOrder | null
+  /** `address` is the blood test address, offered when no ring order exists yet. */
+  defaults: { countryCode: string; address: CollectionAddress | null }
 }

@@ -1,0 +1,83 @@
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  height: 4.5rem;
+  padding: 0 var(--space-5);
+  border-bottom: 1px solid transparent;
+  background: rgba(246, 241, 234, 0.84);
+  backdrop-filter: blur(16px) saturate(1.1);
+  -webkit-backdrop-filter: blur(16px) saturate(1.1);
+  transition:
+    border-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-slow) var(--ease-out);
+}
+
+/* Visual only: a sticky bar must never change size on scroll. */
+.bar[data-scrolled] {
+  border-bottom-color: var(--color-border);
+  box-shadow: 0 12px 32px -24px rgba(30, 74, 72, 0.35);
+}
+
+.lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.title {
+  display: none;
+  font-family: var(--font-serif);
+  font-size: 1.625rem;
+  color: var(--color-teal);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
+.badge {
+  display: none;
+  margin-right: var(--space-2);
+}
+
+.iconButton {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  color: var(--color-teal);
+  transition: background-color var(--duration-base) var(--ease-out);
+}
+
+.iconButton:hover {
+  background: var(--color-surface);
+}
+
+@media (min-width: 640px) {
+  .bar {
+    padding: 0 var(--space-10);
+  }
+
+  .badge {
+    display: inline-flex;
+  }
+}
+
+/* Desktop: the sidebar carries the lock-up, so the bar shows the section title. */
+@media (min-width: 1024px) {
+  .lockup {
+    display: none;
+  }
+
+  .title {
+    display: block;
+  }
+}

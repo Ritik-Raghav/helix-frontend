@@ -87,6 +87,12 @@ export const router = createBrowserRouter([
             }),
           },
           {
+            path: 'ring',
+            lazy: async () => ({
+              Component: (await import('@/features/onboarding/steps/diagnostics/pages/RingPage/RingPage')).RingPage,
+            }),
+          },
+          {
             path: '*',
             lazy: async () => ({
               Component: (
@@ -96,6 +102,12 @@ export const router = createBrowserRouter([
           },
         ],
       },
+      {
+        path: ROUTES.onboarding.payment,
+        lazy: async () => ({
+          Component: (await import('@/features/onboarding/steps/payment/PaymentStep')).PaymentStep,
+        }),
+      },
       // Steps not built yet keep the onboarding shell instead of falling through to 404.
       {
         path: '*',
@@ -103,6 +115,53 @@ export const router = createBrowserRouter([
           Component: (await import('@/features/onboarding/steps/placeholder/StepPlaceholder')).StepPlaceholder,
         }),
       },
+    ],
+  },
+  {
+    // Signed-in app (G13+). The shell checks the session and that registration is complete.
+    lazy: async () => ({
+      Component: (await import('@/features/app/layout/AppShell')).AppShell,
+    }),
+    children: [
+      {
+        path: ROUTES.dashboard,
+        lazy: async () => ({
+          Component: (await import('@/features/dashboard/pages/DashboardPage')).DashboardPage,
+        }),
+      },
+      {
+        path: ROUTES.bloodTestTracking,
+        lazy: async () => ({
+          Component: (await import('@/features/orders/pages/BloodTestTrackingPage/BloodTestTrackingPage'))
+            .BloodTestTrackingPage,
+        }),
+      },
+      {
+        path: ROUTES.results,
+        lazy: async () => ({
+          Component: (await import('@/features/results/pages/ResultsHubPage/ResultsHubPage')).ResultsHubPage,
+        }),
+      },
+      {
+        path: ROUTES.report,
+        lazy: async () => ({
+          Component: (await import('@/features/results/pages/ReportViewerPage/ReportViewerPage')).ReportViewerPage,
+        }),
+      },
+      ...[
+        ROUTES.schedule,
+        ROUTES.programmes,
+        ROUTES.orders,
+        ROUTES.consultations,
+        ROUTES.ring,
+        ROUTES.messages,
+        ROUTES.profile,
+      ].map((path) => ({
+        path,
+        lazy: async () => ({
+          Component: (await import('@/features/app/pages/SectionPlaceholder')).SectionPlaceholder,
+        }),
+      })),
     ],
   },
   {

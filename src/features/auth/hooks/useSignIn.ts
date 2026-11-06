@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { ROUTES } from '@/config/routes'
 import { toApiError, type ApiError } from '@/lib/api/errors'
 import { signIn as signInRequest } from '../api/authApi'
+import { landingPathFor } from '../model/landing'
 import type { SignInValues } from '../model/signInSchema'
 
 function describeSignInError(error: ApiError): string {
@@ -35,8 +36,11 @@ export function useSignIn() {
     async (values: SignInValues) => {
       setError(null)
       try {
-        await signInRequest(values)
-        const redirectTo = (location.state as LocationState | null)?.from ?? ROUTES.dashboard
+        const { onboarding } = await signInRequest(values)
+        const landing = landingPathFor(onboarding)
+        // Only honour a deep link once registration is complete.
+        const redirectTo =
+          landing === ROUTES.dashboard ? ((location.state as LocationState | null)?.from ?? landing) : landing
         navigate(redirectTo, { replace: true })
       } catch (err) {
         setError(describeSignInError(toApiError(err)))

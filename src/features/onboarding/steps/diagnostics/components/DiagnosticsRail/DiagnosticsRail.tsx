@@ -4,7 +4,7 @@ import { fadeUp, transitions } from '@/lib/motion'
 import { DIAGNOSTIC_STEPS, type DiagnosticStepId } from '../../config/subSteps'
 import styles from './DiagnosticsRail.module.css'
 
-/** Secondary pill rail for the Diagnostics sub-steps (Blood test / Scan / Ring / Summary). */
+/** Secondary pill rail for the Diagnostics sub-steps (Blood test / Ring / Summary). */
 export function DiagnosticsRail({ current }: { current: DiagnosticStepId }) {
   return (
     <motion.nav className={styles.wrap} variants={fadeUp} aria-label="Diagnostics">

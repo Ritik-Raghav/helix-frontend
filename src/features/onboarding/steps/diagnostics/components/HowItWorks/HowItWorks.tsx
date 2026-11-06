@@ -1,18 +1,17 @@
 import { motion } from 'motion/react'
 import { fadeUp, stagger } from '@/lib/motion'
-import { JOURNEY } from '../../model/content'
-import type { CollectionMethod } from '../../model/types'
+import type { JourneyStep } from '../../model/content'
 import styles from './HowItWorks.module.css'
 
-/** Five-step journey from kit to reviewed results. */
-export function HowItWorks({ collection }: { collection: CollectionMethod }) {
+/** Numbered journey, e.g. from kit to reviewed results. */
+export function HowItWorks({ steps }: { steps: readonly JourneyStep[] }) {
   return (
     <motion.section className={styles.section} variants={fadeUp} aria-labelledby="how-it-works-title">
       <h2 id="how-it-works-title" className={styles.title}>
         How it works
       </h2>
       <motion.ol className={styles.steps} variants={stagger(0.06)}>
-        {JOURNEY[collection].map(({ icon: Icon, title, text }, index) => (
+        {steps.map(({ icon: Icon, title, text }, index) => (
           <motion.li key={title} className={styles.step} variants={fadeUp}>
             <span className={styles.icon} aria-hidden>
               <Icon size={17} strokeWidth={1.6} />

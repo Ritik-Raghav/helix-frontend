@@ -1,0 +1,87 @@
+.root {
+  position: relative;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--color-gold-light);
+  border-radius: 50%;
+  background: var(--color-surface);
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  letter-spacing: 0.04em;
+  color: var(--color-teal);
+  cursor: pointer;
+  transition:
+    border-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+.avatar:hover,
+.avatar[aria-expanded='true'] {
+  border-color: var(--color-gold);
+  box-shadow: var(--ring-focus);
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  right: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  min-width: 15rem;
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-float);
+  transform-origin: top right;
+}
+
+.identity {
+  padding: var(--space-3) var(--space-3) var(--space-3);
+  margin-bottom: var(--space-1);
+  border-bottom: 1px solid var(--color-border-soft);
+}
+
+.name {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--color-teal);
+}
+
+.email {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  font: inherit;
+  font-size: var(--text-sm);
+  text-align: left;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.item:hover {
+  background: var(--color-ivory-soft);
+  color: var(--color-teal);
+}
+
+.item svg {
+  color: var(--color-gold);
+}

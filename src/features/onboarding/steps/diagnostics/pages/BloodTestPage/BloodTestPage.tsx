@@ -7,7 +7,7 @@ import { stagger } from '@/lib/motion'
 import { StepIntro } from '../../../../components/StepIntro/StepIntro'
 import { useOnboardingProgress } from '../../../../progress/useOnboardingProgress'
 import { BloodTestForm } from '../../components/BloodTestForm/BloodTestForm'
-import { BloodTestSkeleton } from '../../components/BloodTestSkeleton/BloodTestSkeleton'
+import { SetupSkeleton } from '../../components/SetupSkeleton/SetupSkeleton'
 import { DiagnosticsRail } from '../../components/DiagnosticsRail/DiagnosticsRail'
 import { useBloodTestSetup } from '../../hooks/useBloodTestSetup'
 import { COLLECTION_COPY } from '../../model/content'
@@ -36,7 +36,7 @@ export function BloodTestPage() {
       <StepIntro stepId="diagnostics" title="Your blood test" description={description} />
       <DiagnosticsRail current="blood-test" />
 
-      {state.status === 'loading' && <BloodTestSkeleton />}
+      {state.status === 'loading' && <SetupSkeleton />}
 
       {state.status === 'error' && (
         <Reveal className={styles.error}>

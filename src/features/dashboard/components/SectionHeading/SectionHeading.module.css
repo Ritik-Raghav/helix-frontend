@@ -1,0 +1,30 @@
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.title {
+  flex-shrink: 0;
+  font-size: clamp(1.5rem, 5vw, 1.875rem);
+  color: var(--color-teal);
+}
+
+.rule {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, var(--color-gold-light), transparent);
+  transform-origin: left;
+}
+
+.hint {
+  font-size: var(--text-sm);
+  font-weight: 300;
+  color: var(--color-text-secondary);
+}

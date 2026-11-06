@@ -63,10 +63,11 @@
   color: var(--color-text-secondary);
 }
 
-/* Wide containers: five equal tiles in a row. */
+/* Wide containers: equal tiles in a row. */
 @container (min-width: 40rem) {
   .steps {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
   }
 
   .step {

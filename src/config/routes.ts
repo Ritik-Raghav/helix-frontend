@@ -3,6 +3,16 @@ export const ROUTES = {
   signIn: '/sign-in',
   forgotPassword: '/forgot-password',
   dashboard: '/dashboard',
+  schedule: '/schedule',
+  results: '/results',
+  report: '/results/:reportId',
+  programmes: '/programmes',
+  orders: '/orders',
+  bloodTestTracking: '/orders/blood-test/:orderId',
+  consultations: '/consultations',
+  ring: '/ring',
+  messages: '/messages',
+  profile: '/profile',
   privacy: '/privacy',
   terms: '/terms',
   support: '/support',
@@ -17,9 +27,14 @@ export const ROUTES = {
     assessmentSubmitted: '/onboarding/assessment/submitted',
     diagnostics: '/onboarding/diagnostics',
     diagnosticsBloodTest: '/onboarding/diagnostics/blood-test',
-    diagnosticsScan: '/onboarding/diagnostics/scan',
     diagnosticsRing: '/onboarding/diagnostics/ring',
     diagnosticsSummary: '/onboarding/diagnostics/summary',
     payment: '/onboarding/payment',
   },
 } as const
+
+/** G16: tracking page for one blood test order. */
+export const bloodTestTrackingPath = (orderId: string) => `/orders/blood-test/${encodeURIComponent(orderId)}`
+
+/** G23: one report in the viewer. */
+export const reportPath = (reportId: string) => `/results/${encodeURIComponent(reportId)}`

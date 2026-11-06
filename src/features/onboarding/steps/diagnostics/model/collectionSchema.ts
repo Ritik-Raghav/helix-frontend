@@ -1,11 +1,11 @@
 import { z } from 'zod'
 import type { SaveBloodTestRequest } from '../api/bloodTestApi'
+import { addressFormShape, initialAddressValues, toAddressPayload } from './addressForm'
 import type { BloodTestRequest, CollectionMethod, TimeSlot } from './types'
 
 /** The phlebotomist needs a few days' notice; the window keeps planning realistic. */
 export const EARLIEST_VISIT_DAYS = 3
 export const LONGEST_WINDOW_DAYS = 14
-export const ACCESS_NOTES_MAX = 300
 
 const DAY_MS = 24 * 60 * 60 * 1000
 
@@ -16,25 +16,12 @@ export function isoDateFromToday(days: number): string {
   return [date.getFullYear(), date.getMonth() + 1, date.getDate()].map((n) => String(n).padStart(2, '0')).join('-')
 }
 
-const optionalText = (max: number) => z.string().trim().max(max, `Please use ${max} characters or fewer.`)
-
 const timeSlots = ['morning', 'midday', 'afternoon'] as const satisfies readonly TimeSlot[]
 
 export function collectionSchema(collection: CollectionMethod) {
   return z
     .object({
-      line1: z.string().trim().min(1, 'Please enter the first line of the address.').max(120),
-      line2: optionalText(120),
-      city: z.string().trim().min(1, 'Please enter the town or city.').max(80),
-      region: optionalText(80),
-      postcode: z
-        .string()
-        .trim()
-        .min(2, 'Please enter the postcode.')
-        .max(12, 'Please enter a valid postcode.')
-        .regex(/^[A-Za-z0-9][A-Za-z0-9 -]*$/, 'Please enter a valid postcode.'),
-      countryCode: z.string().length(2, 'Please choose a country.'),
-      accessNotes: optionalText(ACCESS_NOTES_MAX),
+      ...addressFormShape,
       preferredFrom: z.string(),
       preferredTo: z.string(),
       preferredTimeSlot: z.enum(timeSlots).nullable(),
@@ -81,35 +68,18 @@ export function initialCollectionValues(
   defaultCountry: string,
   countries: readonly string[],
 ): CollectionFormValues {
-  const address = request?.address
   return {
-    line1: address?.line1 ?? '',
-    line2: address?.line2 ?? '',
-    city: address?.city ?? '',
-    region: address?.region ?? '',
-    postcode: address?.postcode ?? '',
-    countryCode: address?.countryCode ?? (countries.includes(defaultCountry) ? defaultCountry : (countries[0] ?? '')),
-    accessNotes: address?.accessNotes ?? '',
+    ...initialAddressValues(request?.address, defaultCountry, countries),
     preferredFrom: request?.preferredWindow?.from ?? '',
     preferredTo: request?.preferredWindow?.to ?? '',
     preferredTimeSlot: request?.preferredTimeSlot ?? null,
   }
 }
 
-const orNull = (value: string) => value.trim() || null
-
 export function toSaveRequest(values: CollectionFormValues, collection: CollectionMethod): SaveBloodTestRequest {
   const homeVisit = collection === 'home_visit'
   return {
-    address: {
-      line1: values.line1.trim(),
-      line2: orNull(values.line2),
-      city: values.city.trim(),
-      region: orNull(values.region),
-      postcode: values.postcode.trim().toUpperCase(),
-      countryCode: values.countryCode,
-      accessNotes: orNull(values.accessNotes),
-    },
+    address: toAddressPayload(values),
     preferredWindow: homeVisit ? { from: values.preferredFrom, to: values.preferredTo } : null,
     preferredTimeSlot: homeVisit ? values.preferredTimeSlot : null,
   }

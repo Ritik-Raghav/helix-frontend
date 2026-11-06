@@ -6,6 +6,7 @@ import { ApiError, toApiError } from '@/lib/api/errors'
 import { useOnboardingProgress } from '../../../progress/useOnboardingProgress'
 import { saveBloodTestRequest } from '../api/bloodTestApi'
 import { getNextDiagnosticStep } from '../config/subSteps'
+import { SERVER_ADDRESS_FIELDS } from '../model/addressForm'
 import {
   collectionSchema,
   initialCollectionValues,
@@ -14,17 +15,11 @@ import {
 } from '../model/collectionSchema'
 import type { BloodTestRequest, BloodTestSetup } from '../model/types'
 
-/** Share of the Diagnostics step done once the blood test is saved (1 of 4 sub-steps). */
-const BLOOD_TEST_SHARE = 0.25
+/** Share of the Diagnostics step done once the blood test is saved (1 of 3 sub-steps). */
+const BLOOD_TEST_SHARE = 1 / 3
 
 const SERVER_FIELDS: Record<string, FieldPath<CollectionFormValues>> = {
-  'address.line1': 'line1',
-  'address.line2': 'line2',
-  'address.city': 'city',
-  'address.region': 'region',
-  'address.postcode': 'postcode',
-  'address.countryCode': 'countryCode',
-  'address.accessNotes': 'accessNotes',
+  ...SERVER_ADDRESS_FIELDS,
   preferredWindow: 'preferredFrom',
   'preferredWindow.from': 'preferredFrom',
   'preferredWindow.to': 'preferredTo',

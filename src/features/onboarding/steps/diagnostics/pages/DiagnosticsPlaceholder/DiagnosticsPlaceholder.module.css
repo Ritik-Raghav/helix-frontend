@@ -16,3 +16,8 @@
 .icon {
   color: var(--color-gold);
 }
+
+.actions {
+  display: flex;
+  justify-content: center;
+}

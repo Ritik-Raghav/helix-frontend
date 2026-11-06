@@ -2,7 +2,8 @@ import type { ReactNode } from 'react'
 import { cx } from '@/lib/cx'
 import styles from './Chip.module.css'
 
-export type ChipTone = 'sage' | 'rose' | 'glass' | 'gold'
+/** Brand tones, plus status tones (`pending`, `success`, `urgent`, `neutral`) for progress chips. */
+export type ChipTone = 'sage' | 'rose' | 'glass' | 'gold' | 'pending' | 'success' | 'urgent' | 'neutral'
 
 interface ChipProps {
   tone?: ChipTone

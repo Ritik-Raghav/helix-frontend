@@ -1,6 +1,9 @@
 import { motion } from 'motion/react'
 import { useLocation } from 'react-router-dom'
-import { Hourglass } from 'lucide-react'
+import { ArrowRight, Hourglass } from 'lucide-react'
+import { Reveal } from '@/components/motion/Reveal'
+import { ButtonLink } from '@/components/ui/Button/Button'
+import { ROUTES } from '@/config/routes'
 import { Card } from '@/components/ui/Card/Card'
 import { stagger } from '@/lib/motion'
 import { StepIntro } from '../../../../components/StepIntro/StepIntro'
@@ -8,10 +11,10 @@ import { DiagnosticsRail } from '../../components/DiagnosticsRail/DiagnosticsRai
 import { DIAGNOSTIC_STEPS } from '../../config/subSteps'
 import styles from './DiagnosticsPlaceholder.module.css'
 
-/** Temporary stand-in for Diagnostics sub-steps not built yet (scan, ring, summary). */
+/** Temporary stand-in for Diagnostics sub-steps not built yet (summary). */
 export function DiagnosticsPlaceholder() {
   const { pathname } = useLocation()
-  const step = DIAGNOSTIC_STEPS.find((s) => pathname.startsWith(s.path)) ?? DIAGNOSTIC_STEPS[1]
+  const step = DIAGNOSTIC_STEPS.find((s) => pathname.startsWith(s.path)) ?? DIAGNOSTIC_STEPS[DIAGNOSTIC_STEPS.length - 1]
 
   return (
     <motion.div
@@ -28,6 +31,13 @@ export function DiagnosticsPlaceholder() {
         <Hourglass size={20} strokeWidth={1.5} className={styles.icon} aria-hidden />
         <p>We're putting the finishing touches to this part of your journey.</p>
       </Card>
+      {step.id === 'summary' && (
+        <Reveal className={styles.actions}>
+          <ButtonLink to={ROUTES.onboarding.payment} iconEnd={<ArrowRight size={16} aria-hidden />}>
+            Continue to payment
+          </ButtonLink>
+        </Reveal>
+      )}
     </motion.div>
   )
 }

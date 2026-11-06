@@ -18,19 +18,19 @@ interface NextStep {
 
 const NEXT_STEPS: readonly NextStep[] = [
   {
-    title: 'Blood-test kit and phlebotomist',
-    text: 'We send your blood-test kit and help you book a phlebotomist visit at a time that suits you.',
+    title: 'Blood-test kit',
+    text: 'The laboratory sends your blood-test kit to your door, and your results come to your HELIX record.',
     icon: Droplet,
-  },
-  {
-    title: 'Scan appointment',
-    text: 'You choose a scan appointment at a partner clinic convenient for you.',
-    icon: ScanLine,
   },
   {
     title: 'Ring delivery and connection',
     text: 'Your health-monitoring ring arrives with simple steps to connect it to HELIX.',
     icon: Watch,
+  },
+  {
+    title: 'Scan appointment',
+    text: 'Once your registration is complete, you choose a scan appointment at a partner clinic convenient for you.',
+    icon: ScanLine,
   },
   {
     title: 'HELIX professional review',

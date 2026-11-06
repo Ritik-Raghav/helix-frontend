@@ -6,10 +6,12 @@ import { Button, ButtonLink } from '@/components/ui/Button/Button'
 import { ROUTES } from '@/config/routes'
 import { StepActions } from '../../../../components/StepActions/StepActions'
 import { useBloodTestForm } from '../../hooks/useBloodTestForm'
+import { JOURNEY } from '../../model/content'
 import type { BloodTestSetup } from '../../model/types'
 import { CollectionForm } from '../CollectionForm/CollectionForm'
 import { HowItWorks } from '../HowItWorks/HowItWorks'
 import { PreparationNotes } from '../PreparationNotes/PreparationNotes'
+import { SetupLayout } from '../SetupLayout/SetupLayout'
 import { TestOverview } from '../TestOverview/TestOverview'
 import styles from './BloodTestForm.module.css'
 
@@ -33,20 +35,18 @@ export function BloodTestForm({ setup, inclusion }: BloodTestFormProps) {
         void submit()
       }}
     >
-      <div className={styles.layout}>
-        <div className={styles.overview}>
-          <TestOverview test={test} inclusion={inclusion} />
-        </div>
-        <div className={styles.main}>
-          <HowItWorks collection={test.collection} />
-          <PreparationNotes notes={test.preparation} medicalGuidance={test.medicalGuidance} />
-        </div>
-
-        <fieldset className={styles.aside} disabled={locked}>
-          <legend className="sr-only">Where to send your kit</legend>
-          <CollectionForm form={form} test={test} outsideCoverage={outsideCoverage} />
-        </fieldset>
-      </div>
+      <SetupLayout
+        overview={<TestOverview test={test} inclusion={inclusion} />}
+        main={
+          <>
+            <HowItWorks steps={JOURNEY[test.collection]} />
+            <PreparationNotes notes={test.preparation} medicalGuidance={test.medicalGuidance} />
+          </>
+        }
+        aside={<CollectionForm form={form} test={test} outsideCoverage={outsideCoverage} />}
+        asideLabel="Where to send your kit"
+        locked={locked}
+      />
 
       <Collapse show={locked}>
         <Alert tone="info">

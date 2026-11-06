@@ -1,6 +1,6 @@
 import { apiClient } from '@/lib/api/client'
 import type { SignInValues } from '../model/signInSchema'
-import type { SignInResponse } from '../model/types'
+import type { MeResponse, SignInResponse } from '../model/types'
 
 /**
  * POST /api/auth/sign-in
@@ -9,4 +9,15 @@ import type { SignInResponse } from '../model/types'
 export async function signIn(credentials: SignInValues): Promise<SignInResponse> {
   const { data } = await apiClient.post<SignInResponse>('/auth/sign-in', credentials)
   return data
+}
+
+/** GET /api/auth/me: the signed-in guest and their onboarding state (401 when signed out). */
+export async function getMe(): Promise<MeResponse> {
+  const { data } = await apiClient.get<MeResponse>('/auth/me')
+  return data
+}
+
+/** POST /api/auth/sign-out: revokes the session and clears the cookie. */
+export async function signOut(): Promise<void> {
+  await apiClient.post('/auth/sign-out')
 }

@@ -1,0 +1,131 @@
+.timeline {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  column-gap: var(--space-4);
+  padding-bottom: var(--space-6);
+}
+
+.step:last-child {
+  padding-bottom: 0;
+}
+
+/* The connecting line runs from this marker to the next. */
+.step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 2.5rem;
+  bottom: 0.25rem;
+  left: calc(1.125rem - 0.5px);
+  width: 1px;
+  background: var(--color-border);
+}
+
+.step[data-state='done']:not(:last-child)::before {
+  background: var(--color-teal);
+}
+
+.marker {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface);
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  color: var(--color-text-muted);
+}
+
+.step[data-state='done'] .marker {
+  border-color: var(--color-teal);
+  background: var(--color-teal);
+  color: var(--color-text-on-teal);
+}
+
+.step[data-state='current'] .marker {
+  border-color: var(--color-gold);
+  color: var(--color-teal);
+  box-shadow: var(--ring-focus);
+}
+
+.step[data-state='current'] .marker::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border: 1px solid var(--color-gold-light);
+  border-radius: 50%;
+  animation: halo 2.4s var(--ease-out) infinite;
+}
+
+@keyframes halo {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step[data-state='current'] .marker::after {
+    animation: none;
+  }
+}
+
+.body {
+  padding-top: 0.35rem;
+  min-width: 0;
+}
+
+.label {
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.step[data-state='upcoming'] .label {
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.step[data-state='current'] .label {
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  font-weight: 400;
+  color: var(--color-teal);
+}
+
+.meta {
+  margin-top: 0.15rem;
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.step[data-state='current'] .meta {
+  color: var(--color-gold);
+}
+
+.text {
+  max-width: 32rem;
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--color-text-secondary);
+}

@@ -1,10 +1,10 @@
 import { Skeleton } from '@/components/ui/Skeleton/Skeleton'
-import styles from './BloodTestSkeleton.module.css'
+import styles from './SetupSkeleton.module.css'
 
-/** Shaped like the test card and the address form while the laboratory details load. */
-export function BloodTestSkeleton() {
+/** Shaped like the overview card and the form panel while a sub-step loads. */
+export function SetupSkeleton() {
   return (
-    <div className={styles.layout} aria-busy="true" aria-label="Loading your blood test">
+    <div className={styles.layout} aria-busy="true" aria-label="Loading">
       <div className={styles.card}>
         <Skeleton width="40%" height="0.75rem" />
         <Skeleton width="70%" height="2rem" />

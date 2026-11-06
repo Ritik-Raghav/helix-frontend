@@ -74,3 +74,36 @@
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
+
+/* Status tones: always paired with text, never colour alone. */
+.pending {
+  --chip-accent: var(--color-pending);
+  background: var(--color-pending-bg);
+  border-color: transparent;
+  color: var(--color-pending);
+  font-weight: 600;
+}
+
+.success {
+  --chip-accent: var(--color-success);
+  background: var(--color-success-bg);
+  border-color: transparent;
+  color: var(--color-success);
+  font-weight: 600;
+}
+
+.urgent {
+  --chip-accent: var(--color-urgent);
+  background: var(--color-urgent-bg);
+  border-color: transparent;
+  color: var(--color-urgent);
+  font-weight: 600;
+}
+
+.neutral {
+  --chip-accent: var(--color-teal);
+  background: var(--color-neutral-bg);
+  border-color: transparent;
+  color: var(--color-teal);
+  font-weight: 600;
+}

@@ -1,0 +1,114 @@
+.sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  height: 100svh;
+  padding: var(--space-8) var(--space-5) var(--space-6);
+  overflow-y: auto;
+  border-right: 1px solid var(--color-border);
+  background: var(--color-ivory-deep);
+}
+
+.lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0 var(--space-3);
+}
+
+.nav {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.groupLabel {
+  margin-top: var(--space-6);
+  padding: 0 var(--space-4) var(--space-2);
+  font-size: var(--text-2xs);
+  font-weight: 700;
+  letter-spacing: var(--tracking-caps-wide);
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 2.75rem;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  transition:
+    color var(--duration-base) var(--ease-out),
+    background-color var(--duration-base) var(--ease-out);
+}
+
+.link:hover {
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--color-teal);
+}
+
+.link:global(.active) {
+  color: var(--color-text-on-teal);
+}
+
+.pill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--color-teal);
+  box-shadow: var(--shadow-button);
+}
+
+.icon,
+.label {
+  position: relative;
+}
+
+.link:global(.active) .icon {
+  color: var(--color-gold-light);
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-3) 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.support {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-teal);
+}
+
+.support svg {
+  color: var(--color-gold);
+}
+
+.note {
+  font-size: var(--text-2xs);
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}

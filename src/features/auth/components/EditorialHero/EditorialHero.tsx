@@ -3,7 +3,7 @@ import { motion } from 'motion/react'
 import { HelixEmblem } from '@/components/brand/HelixEmblem'
 import { Chip } from '@/components/ui/Chip/Chip'
 import { drawLine, EASE_OUT, fadeIn, fadeUp, stagger } from '@/lib/motion'
-import heroImage from '@/assets/images/voyage-suite.webp'
+import heroImage from '@/assets/images/voyage-ship.webp'
 import styles from './EditorialHero.module.css'
 
 const SERVICES = ['Diagnostics', 'Programmes', 'Monitoring', 'Continuing Care'] as const
@@ -49,7 +49,7 @@ export function EditorialHero() {
           <Chip tone="gold" dot pulse>
             The Longevity Voyage
           </Chip>
-          <span className={styles.location}>Rhine &amp; Moselle</span>
+          <span className={styles.location}>At Sea</span>
         </motion.div>
 
         <div className={styles.story}>
