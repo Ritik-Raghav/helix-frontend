@@ -10,7 +10,7 @@ export function ProgrammeBanner() {
       </span>
       <div>
         <p className={styles.title}>One confidential assessment for Cellular Advantage™ and Sacred Vitality™.</p>
-        <p className={styles.text}>Your answers are seen only by your authorised HELIX professionals.</p>
+        <p className={styles.text}>Your answers are seen only by your authorised HELIXA professionals.</p>
       </div>
     </div>
   )

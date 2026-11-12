@@ -6,6 +6,7 @@ import { useAssessment } from '../../hooks/useAssessment'
 import { isStringList } from '../../model/evaluate'
 import { questionIds } from '../../model/questionIds'
 import type { Question, RepeatItem } from '../../model/types'
+import { BlockHeading } from '../BlockHeading/BlockHeading'
 import { DocumentUploader } from '../DocumentUploader/DocumentUploader'
 import { LongTextInput } from '../LongTextInput/LongTextInput'
 import { MeasurementInput } from '../MeasurementInput/MeasurementInput'
@@ -40,6 +41,7 @@ export function QuestionRenderer({ question, showError }: QuestionRendererProps)
   const { answers, setAnswer } = useAssessment()
 
   if (question.type === 'registrationSummary') return <RegistrationSummary />
+  if (question.type === 'heading') return <BlockHeading label={question.label} hint={question.hint} />
 
   const ids = questionIds(question.id)
 

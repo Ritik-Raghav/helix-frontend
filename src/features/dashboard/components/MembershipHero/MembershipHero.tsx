@@ -25,7 +25,7 @@ export function MembershipHero() {
           Care that continues at home
         </motion.h2>
         <motion.p className={styles.text} variants={fadeUp}>
-          Your membership brings your diagnostics, both programmes and your HELIX professionals together in one place.
+          Your membership brings your diagnostics, both programmes and your HELIXA professionals together in one place.
           Billing details will appear here once your membership is set up.
         </motion.p>
         <motion.ul className={styles.included} variants={fadeUp}>

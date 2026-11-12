@@ -27,12 +27,12 @@ export function PaymentStep() {
 
   return (
     <motion.div className={styles.step} variants={stagger(0.12, 0.1)} initial="hidden" animate="visible">
-      <title>Review and confirm · HELIX</title>
+      <title>Review and confirm · HELIXA</title>
 
       <StepIntro
         stepId="payment"
         title="Review and confirm"
-        description={`Everything below is part of your HELIX ${inclusion}. Check the details, then confirm to place your orders.`}
+        description={`Everything below is part of your HELIXA ${inclusion}. Check the details, then confirm to place your orders.`}
       />
 
       {state.status === 'loading' && (

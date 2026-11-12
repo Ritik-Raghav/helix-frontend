@@ -29,7 +29,7 @@ export function RingOverview({ inclusion }: { inclusion: 'package' | 'membership
 
         <Reveal>
           <p className={styles.summary}>
-            Worn day and night, the ring quietly follows how you sleep, move and recover. Your HELIX professionals see
+            Worn day and night, the ring quietly follows how you sleep, move and recover. Your HELIXA professionals see
             these trends alongside your results, so your plan keeps pace with you between consultations.
           </p>
         </Reveal>

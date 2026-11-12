@@ -14,7 +14,7 @@ export function StepPlaceholder() {
 
   return (
     <motion.div className={styles.step} variants={stagger(0.12, 0.1)} initial="hidden" animate="visible">
-      <title>{`${step.label} · HELIX`}</title>
+      <title>{`${step.label} · HELIXA`}</title>
       <StepIntro stepId={step.id} title={step.label} description="This step is being prepared." />
       <Card tone="ivory" className={styles.card}>
         <Hourglass size={20} strokeWidth={1.5} className={styles.icon} aria-hidden />

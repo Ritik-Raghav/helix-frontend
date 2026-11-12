@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { onBeforeExit } from '../../../progress/exitTasks'
 import { useOnboardingProgress } from '../../../progress/useOnboardingProgress'
 import { saveAssessment, type AssessmentData, type AssessmentDocument } from '../api/assessmentApi'
-import { pruneHiddenAnswers } from '../model/evaluate'
+import { pruneHiddenAnswers, settleAnswers } from '../model/evaluate'
 import { answerableSections } from '../model/sections'
 import type { AnswerValue, Answers } from '../model/types'
 import { AssessmentContext, type AssessmentState, type SaveState } from './AssessmentContext'
@@ -36,16 +37,21 @@ export function AssessmentProvider({ initial, children }: { initial: AssessmentD
     setStepProgress('assessment', (completedSections.size / answerableSections(template).length) * 0.95)
   }, [completedSections, setStepProgress, submitted, template])
 
+  const payload = useCallback(
+    () => ({
+      templateVersion: template.version,
+      answers: pruneHiddenAnswers(template.sections, answers),
+      completedSections: [...completedSections],
+      currentSection,
+    }),
+    [answers, completedSections, currentSection, template],
+  )
+
   useEffect(() => {
     if (!dirty.current || submitted) return
     const timer = window.setTimeout(() => {
       setSave((prev) => ({ ...prev, state: 'saving' }))
-      saveAssessment({
-        templateVersion: template.version,
-        answers: pruneHiddenAnswers(template.sections, answers),
-        completedSections: [...completedSections],
-        currentSection,
-      })
+      saveAssessment(payload())
         .then((result) => {
           dirty.current = false
           setSave({ state: 'saved', savedAt: new Date(result.savedAt) })
@@ -55,7 +61,18 @@ export function AssessmentProvider({ initial, children }: { initial: AssessmentD
         .catch(() => setSave((prev) => ({ ...prev, state: 'error' })))
     }, AUTOSAVE_DELAY_MS)
     return () => window.clearTimeout(timer)
-  }, [answers, completedSections, currentSection, submitted, template])
+  }, [completedSections, payload, submitted])
+
+  // "Save & exit" waits for anything not yet autosaved.
+  useEffect(
+    () =>
+      onBeforeExit(async () => {
+        if (!dirty.current || submitted) return
+        await saveAssessment(payload())
+        dirty.current = false
+      }),
+    [payload, submitted],
+  )
 
   const setAnswer = useCallback((questionId: string, value: AnswerValue) => {
     dirty.current = true
@@ -80,10 +97,14 @@ export function AssessmentProvider({ initial, children }: { initial: AssessmentD
     setSubmittedAt((prev) => prev ?? new Date())
   }, [])
 
+  // Raw answers keep hidden follow-ups so re-ticking a parent restores them;
+  // everything else reads the settled answers.
+  const visibleAnswers = useMemo(() => settleAnswers(template.sections, answers), [answers, template])
+
   const value = useMemo<AssessmentState>(
     () => ({
       template,
-      answers,
+      answers: visibleAnswers,
       setAnswer,
       completedSections,
       completeSection,
@@ -98,7 +119,7 @@ export function AssessmentProvider({ initial, children }: { initial: AssessmentD
     }),
     [
       template,
-      answers,
+      visibleAnswers,
       setAnswer,
       completedSections,
       completeSection,

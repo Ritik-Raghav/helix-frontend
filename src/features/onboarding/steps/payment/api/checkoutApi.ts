@@ -17,7 +17,7 @@ export async function getCheckout(): Promise<Checkout> {
 
 /**
  * POST /api/onboarding/checkout: places the blood test with the laboratory (Hurdle) and the ring
- * order with the HELIX team, then completes onboarding. No payment is taken yet.
+ * order with the HELIXA team, then completes onboarding. No payment is taken yet.
  */
 export async function completeCheckout(): Promise<ProgressResponse & { checkout: Checkout }> {
   const { data } = await apiClient.post<ProgressResponse & { checkout: Checkout }>('/onboarding/checkout', undefined, {

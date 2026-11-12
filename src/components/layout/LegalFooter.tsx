@@ -15,7 +15,7 @@ export function LegalFooter({ className }: { className?: string }) {
   return (
     <footer className={cx(styles.footer, className)}>
       <div className={styles.row}>
-        <p>© {CURRENT_YEAR} HELIX Longevity Ltd.</p>
+        <p>© {CURRENT_YEAR} HELIXA Longevity Ltd.</p>
         <nav aria-label="Legal" className={styles.links}>
           {LINKS.map((link) => (
             <Link key={link.to} to={link.to} className={styles.link}>
@@ -25,7 +25,7 @@ export function LegalFooter({ className }: { className?: string }) {
         </nav>
       </div>
       <p className={styles.disclaimer}>
-        HELIX does not provide emergency care. In an emergency, call your local emergency number.
+        HELIXA does not provide emergency care. In an emergency, call your local emergency number.
       </p>
     </footer>
   )

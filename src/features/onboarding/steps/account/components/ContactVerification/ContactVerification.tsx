@@ -74,7 +74,7 @@ export function ContactVerification({ targets, onVerify, onResend, onEditDetails
           <Reveal>
             <p className={styles.note}>
               <ShieldCheck size={14} strokeWidth={1.8} className={styles.noteIcon} aria-hidden />
-              Codes expire after 10 minutes. HELIX will never ask for them by phone or email.
+              Codes expire after 10 minutes. HELIXA will never ask for them by phone or email.
             </p>
           </Reveal>
 

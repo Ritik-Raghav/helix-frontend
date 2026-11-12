@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from 'react'
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
 import { RotateCcw } from 'lucide-react'
-import { HelixEmblem } from '@/components/brand/HelixEmblem'
+import { HelixaEmblem } from '@/components/brand/HelixaEmblem'
 import { LegalFooter } from '@/components/layout/LegalFooter'
 import { Alert } from '@/components/ui/Alert/Alert'
 import { Button } from '@/components/ui/Button/Button'
@@ -29,8 +29,8 @@ export function AppShell() {
 
   if (state.status === 'checking') {
     return (
-      <div className={styles.splash} aria-busy="true" aria-label="Loading HELIX">
-        <HelixEmblem />
+      <div className={styles.splash} aria-busy="true" aria-label="Loading HELIXA">
+        <HelixaEmblem />
       </div>
     )
   }
@@ -39,7 +39,7 @@ export function AppShell() {
     return (
       <div className={styles.splash}>
         <div className={styles.splashError}>
-          <Alert tone="error">We couldn't reach HELIX. Please check your connection.</Alert>
+          <Alert tone="error">We couldn't reach HELIXA. Please check your connection.</Alert>
           <Button variant="secondary" size="sm" onClick={retry} iconStart={<RotateCcw size={15} aria-hidden />}>
             Try again
           </Button>

@@ -1,7 +1,7 @@
 import type { ApiError } from '@/lib/api/errors'
 import type { AccountFormValues } from './accountSchema'
 
-const CONNECTION_MESSAGE = "We couldn't reach HELIX. Please check your connection and try again."
+const CONNECTION_MESSAGE = "We couldn't reach HELIXA. Please check your connection and try again."
 
 export interface SignUpFailure {
   /** When set, the message belongs beside this field rather than in a banner. */
@@ -18,9 +18,9 @@ export function describeSignUpError(error: ApiError): SignUpFailure {
     case 'PHONE_INVALID':
       return { field: 'phoneNumber', message: 'Please check your phone number and dialling code.' }
     case 'COUNTRY_NOT_SUPPORTED':
-      return { field: 'country', message: 'HELIX is not yet available in this country.' }
+      return { field: 'country', message: 'HELIXA is not yet available in this country.' }
     case 'UNDERAGE':
-      return { field: 'dateOfBirth', message: 'You must be 18 or older to join HELIX.' }
+      return { field: 'dateOfBirth', message: 'You must be 18 or older to join HELIXA.' }
     case 'INVALID_DATE_OF_BIRTH':
       return { field: 'dateOfBirth', message: 'Please enter a valid date of birth.' }
     case 'PASSWORD_TOO_WEAK':

@@ -24,7 +24,7 @@ export function AccountStep() {
 
   return (
     <>
-      <title>{`${copy.title} · HELIX`}</title>
+      <title>{`${copy.title} · HELIXA`}</title>
 
       <AnimatePresence mode="wait" initial={false}>
         <motion.div

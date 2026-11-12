@@ -21,7 +21,7 @@ export function useBloodTestSetup() {
           status: 'error',
           message:
             error.kind === 'network' || error.kind === 'timeout'
-              ? "We couldn't reach HELIX. Please check your connection."
+              ? "We couldn't reach HELIXA. Please check your connection."
               : error.code === 'LAB_UNAVAILABLE' || error.code === 'LAB_PRODUCT_UNAVAILABLE'
                 ? "We couldn't load your blood test details from the laboratory just now."
                 : "We couldn't load your blood test details.",

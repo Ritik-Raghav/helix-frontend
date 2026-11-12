@@ -1,6 +1,6 @@
 /**
  * Countries offered at registration. Confirm the final list of countries where
- * HELIX operates with the business (tracked in helix-backend/API-SPEC.md).
+ * HELIXA operates with the business (tracked in helix-backend/API-SPEC.md).
  */
 export interface Country {
   code: string // ISO 3166-1 alpha-2

@@ -13,7 +13,7 @@ function ValueRow({ value }: { value: StructuredValue }) {
       <div className={styles.name}>
         <span>{value.name}</span>
         {unverified ? (
-          <span className={styles.unverified} title="Copied automatically from the laboratory report; not yet checked by HELIX">
+          <span className={styles.unverified} title="Copied automatically from the laboratory report; not yet checked by HELIXA">
             <CircleDashed size={12} strokeWidth={2} aria-hidden />
             Unverified
           </span>
@@ -56,7 +56,7 @@ export function ValuesList({ groups, unverifiedCount }: Pick<ReportDetail, 'unve
         </h2>
         {unverifiedCount > 0 && (
           <p className={styles.note}>
-            These values are copied automatically from the laboratory report and haven't yet been checked by HELIX. If
+            These values are copied automatically from the laboratory report and haven't yet been checked by HELIXA. If
             anything differs, the original report is correct. Ranges are the laboratory's own.
           </p>
         )}

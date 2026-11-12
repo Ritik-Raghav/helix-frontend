@@ -26,12 +26,12 @@ export function RingPage() {
       initial="hidden"
       animate="visible"
     >
-      <title>Your monitoring ring · HELIX</title>
+      <title>Your monitoring ring · HELIXA</title>
 
       <StepIntro
         stepId="diagnostics"
         title="Your monitoring ring"
-        description={`Included in your HELIX ${inclusion}. Choose your size and where we should deliver it, and the HELIX team will send it to you.`}
+        description={`Included in your HELIXA ${inclusion}. Choose your size and where we should deliver it, and the HELIXA team will send it to you.`}
       />
       <DiagnosticsRail current="ring" />
 

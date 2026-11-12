@@ -69,6 +69,8 @@ export type Question =
       fields: readonly RepeatField[]
     })
   | { type: 'documentUpload'; id: string; label: string; hint?: string }
+  /** Starts a block within a section (e.g. Energy, Sleep, Stress). Display only. */
+  | { type: 'heading'; id: string; label: string; hint?: string; showIf?: ShowIf }
   | (QuestionBase & { type: 'yesNo' })
   | (QuestionBase & { type: 'measurement'; measure: 'height' | 'weight' })
   | { type: 'registrationSummary'; id: string }
@@ -93,8 +95,8 @@ export type RepeatField =
     }
   | { id: string; type: 'month'; label: string; required: boolean }
 
-/** Question kinds that don't store an answer (read-only blocks, uploads). */
-export type DisplayQuestion = Extract<Question, { type: 'registrationSummary' | 'documentUpload' }>
+/** Question kinds that don't store an answer (read-only blocks, block headings, uploads). */
+export type DisplayQuestion = Extract<Question, { type: 'registrationSummary' | 'documentUpload' | 'heading' }>
 export type AnswerQuestion = Exclude<Question, DisplayQuestion>
 
 export interface AssessmentSection {

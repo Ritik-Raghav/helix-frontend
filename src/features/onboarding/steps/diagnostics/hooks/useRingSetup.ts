@@ -21,7 +21,7 @@ export function useRingSetup() {
           status: 'error',
           message:
             error.kind === 'network' || error.kind === 'timeout'
-              ? "We couldn't reach HELIX. Please check your connection."
+              ? "We couldn't reach HELIXA. Please check your connection."
               : "We couldn't load your ring details.",
         })
       })

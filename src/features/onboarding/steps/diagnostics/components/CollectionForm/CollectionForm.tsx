@@ -83,7 +83,7 @@ export function CollectionForm({ form, test, outsideCoverage }: CollectionFormPr
 
       <DispatchNote>
         The laboratory dispatches your kit once your registration is complete. You can follow every step from your
-        HELIX account.
+        HELIXA account.
       </DispatchNote>
     </AsidePanel>
   )

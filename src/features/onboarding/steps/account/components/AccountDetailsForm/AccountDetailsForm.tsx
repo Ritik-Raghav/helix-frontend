@@ -42,7 +42,7 @@ const EMPTY_VALUES: AccountFormInput = {
 
 const ELIGIBILITY = [
   { name: 'isAdult', label: 'I confirm I am 18 years or older.' },
-  { name: 'isResident', label: 'I confirm I am a resident of a country where HELIX operates.' },
+  { name: 'isResident', label: 'I confirm I am a resident of a country where HELIXA operates.' },
   { name: 'canReceiveMedication', label: 'I confirm I can receive medication and formulations at my address.' },
 ] as const
 

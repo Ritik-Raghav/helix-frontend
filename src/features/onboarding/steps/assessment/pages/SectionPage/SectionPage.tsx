@@ -80,7 +80,7 @@ function SectionView({ section }: { section: AssessmentSection }) {
         transition: { duration: 0.25, ease: EASE_OUT },
       }}
     >
-      <title>{`${section.title} · Your health assessment · HELIX`}</title>
+      <title>{`${section.title} · Your health assessment · HELIXA`}</title>
 
       <Reveal className={styles.header}>
         <p className={styles.eyebrow}>Section {String(index + 1).padStart(2, '0')}</p>
@@ -92,7 +92,7 @@ function SectionView({ section }: { section: AssessmentSection }) {
         <Reveal className={styles.privacy}>
           <Lock size={15} strokeWidth={1.8} aria-hidden />
           <p>
-            These questions are confidential and seen only by your authorised HELIX professionals. Every question offers
+            These questions are confidential and seen only by your authorised HELIXA professionals. Every question offers
             “Prefer not to answer”.
           </p>
         </Reveal>

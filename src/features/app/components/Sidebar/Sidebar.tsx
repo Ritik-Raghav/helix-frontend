@@ -1,7 +1,7 @@
 import { motion } from 'motion/react'
 import { Link, NavLink } from 'react-router-dom'
 import { LifeBuoy } from 'lucide-react'
-import { HelixEmblem } from '@/components/brand/HelixEmblem'
+import { HelixaEmblem } from '@/components/brand/HelixaEmblem'
 import { Wordmark } from '@/components/brand/Wordmark'
 import { ROUTES } from '@/config/routes'
 import { transitions } from '@/lib/motion'
@@ -29,8 +29,8 @@ function SidebarLink({ item }: { item: NavItem }) {
 export function Sidebar() {
   return (
     <aside className={styles.sidebar}>
-      <Link to={ROUTES.dashboard} className={styles.lockup} aria-label="HELIX home">
-        <HelixEmblem />
+      <Link to={ROUTES.dashboard} className={styles.lockup} aria-label="HELIXA home">
+        <HelixaEmblem />
         <Wordmark size="sm" />
       </Link>
 
@@ -55,7 +55,7 @@ export function Sidebar() {
           Concierge Desk
         </Link>
         <p className={styles.note}>
-          HELIX does not provide emergency care. In an emergency, call your local emergency number.
+          HELIXA does not provide emergency care. In an emergency, call your local emergency number.
         </p>
       </div>
     </aside>

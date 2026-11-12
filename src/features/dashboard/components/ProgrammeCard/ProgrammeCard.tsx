@@ -46,7 +46,7 @@ export function ProgrammeCard({ type, status }: { type: ProgrammeType; status: s
           <li key={area}>{area}</li>
         ))}
       </ul>
-      <p className={styles.note}>Your plan appears here once your HELIX professional has reviewed your results.</p>
+      <p className={styles.note}>Your plan appears here once your HELIXA professional has reviewed your results.</p>
     </motion.article>
   )
 }

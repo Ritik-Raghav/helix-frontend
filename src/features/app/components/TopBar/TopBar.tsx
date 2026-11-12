@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router-dom'
 import { Bell } from 'lucide-react'
-import { HelixEmblem } from '@/components/brand/HelixEmblem'
+import { HelixaEmblem } from '@/components/brand/HelixaEmblem'
 import { Wordmark } from '@/components/brand/Wordmark'
 import { ROUTES } from '@/config/routes'
 import { useScrolled } from '@/hooks/useScrolled'
@@ -19,11 +19,11 @@ export function TopBar() {
 
   return (
     <header className={styles.bar} data-scrolled={scrolled || undefined}>
-      <Link to={ROUTES.dashboard} className={styles.lockup} aria-label="HELIX home">
-        <HelixEmblem />
+      <Link to={ROUTES.dashboard} className={styles.lockup} aria-label="HELIXA home">
+        <HelixaEmblem />
         <Wordmark size="sm" />
       </Link>
-      <p className={styles.title}>{section?.label ?? 'HELIX'}</p>
+      <p className={styles.title}>{section?.label ?? 'HELIXA'}</p>
 
       <div className={styles.actions}>
         <span className={styles.badge}>

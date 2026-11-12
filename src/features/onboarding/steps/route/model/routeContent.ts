@@ -35,7 +35,7 @@ export const ROUTE_OPTIONS: readonly RouteOption[] = [
     shortTitle: 'Voyage',
     eyebrow: 'The complete experience',
     tagline: 'Comprehensive care',
-    description: 'Continuing to the HELIX voyage. Full package included.',
+    description: 'Continuing to the HELIXA voyage. Full package included.',
     Icon: Ship,
     inclusions: [
       'Pre-voyage diagnostics (blood test, scan, ring)',

@@ -8,7 +8,7 @@ import styles from './NotificationPreferences.module.css'
 const CHANNELS: ReadonlyArray<{ channel: NotificationChannel; title: string; description: string; Icon: LucideIcon }> = [
   { channel: 'email', title: 'Email', description: 'Results ready, appointment updates and messages from your care team.', Icon: Mail },
   { channel: 'sms', title: 'SMS', description: 'Appointment reminders and delivery updates.', Icon: MessageSquare },
-  { channel: 'push', title: 'Browser notifications', description: 'Alerts while you have HELIX open in this browser.', Icon: Bell },
+  { channel: 'push', title: 'Browser notifications', description: 'Alerts while you have HELIXA open in this browser.', Icon: Bell },
 ]
 
 interface NotificationPreferencesProps {

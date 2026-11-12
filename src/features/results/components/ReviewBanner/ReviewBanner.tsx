@@ -11,9 +11,9 @@ export function ReviewBanner() {
         <Stethoscope size={18} strokeWidth={1.6} />
       </span>
       <div>
-        <p className={styles.title}>Results received. HELIX clinical review is in progress.</p>
+        <p className={styles.title}>Results received. HELIXA clinical review is in progress.</p>
         <p className={styles.text}>
-          You can view your original reports now. Your HELIX professionals' explanation will appear here once they have
+          You can view your original reports now. Your HELIXA professionals' explanation will appear here once they have
           reviewed them. A consultation may follow.
         </p>
       </div>

@@ -53,7 +53,7 @@ export interface BloodTestSetup {
   defaults: { countryCode: string }
 }
 
-/** The guest's ring order; the HELIX team dispatches it after payment. */
+/** The guest's ring order; the HELIXA team dispatches it after payment. */
 export interface RingOrder {
   reference: string
   status: string

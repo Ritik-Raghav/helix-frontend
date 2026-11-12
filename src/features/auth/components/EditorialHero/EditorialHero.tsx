@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'motion/react'
-import { HelixEmblem } from '@/components/brand/HelixEmblem'
+import { HelixaEmblem } from '@/components/brand/HelixaEmblem'
 import { Chip } from '@/components/ui/Chip/Chip'
 import { drawLine, EASE_OUT, fadeIn, fadeUp, stagger } from '@/lib/motion'
 import heroImage from '@/assets/images/voyage-ship.webp'
@@ -54,12 +54,12 @@ export function EditorialHero() {
 
         <div className={styles.story}>
           <motion.div className={styles.eyebrow} variants={fadeUp}>
-            <HelixEmblem />
+            <HelixaEmblem />
             <span>Preventive Medicine &amp; Longevity</span>
           </motion.div>
 
           <motion.h1 className={styles.wordmark} variants={wordmark}>
-            HELIX
+            HELIXA
           </motion.h1>
 
           <motion.p className={styles.tagline} variants={fadeUp}>
@@ -68,7 +68,7 @@ export function EditorialHero() {
 
           <motion.span className={styles.rule} variants={drawLine} aria-hidden />
 
-          <motion.ul className={styles.services} variants={fadeUp} aria-label="What HELIX offers">
+          <motion.ul className={styles.services} variants={fadeUp} aria-label="What HELIXA offers">
             {SERVICES.map((service) => (
               <li key={service}>{service}</li>
             ))}

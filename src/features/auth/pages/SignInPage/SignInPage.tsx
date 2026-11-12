@@ -31,7 +31,7 @@ export function SignInPage() {
 
   return (
     <AuthSplitLayout hero={<EditorialHero />}>
-      <title>Sign in · HELIX</title>
+      <title>Sign in · HELIXA</title>
 
       <AuthCard
         eyebrow="Member access"

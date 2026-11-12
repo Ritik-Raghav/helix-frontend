@@ -55,13 +55,13 @@ export function ReviewPage() {
         transition: { duration: 0.25, ease: EASE_OUT },
       }}
     >
-      <title>Review your answers · Your health assessment · HELIX</title>
+      <title>Review your answers · Your health assessment · HELIXA</title>
 
       <Reveal className={styles.header}>
         <p className={styles.eyebrow}>Section {String(template.sections.length).padStart(2, '0')}</p>
         <h2 className={styles.title}>Review your answers</h2>
         <p className={styles.description}>
-          Check each section before you submit. Your HELIX professionals read these answers alongside your test results,
+          Check each section before you submit. Your HELIXA professionals read these answers alongside your test results,
           so accuracy matters more than speed.
         </p>
       </Reveal>
@@ -136,7 +136,7 @@ export function ReviewPage() {
         />
         <p className={styles.privacy}>
           <ShieldCheck size={15} strokeWidth={1.8} aria-hidden />
-          Your answers are encrypted and seen only by your authorised HELIX professionals. After you submit, any changes
+          Your answers are encrypted and seen only by your authorised HELIXA professionals. After you submit, any changes
           are made as amendments so your professionals can see what changed.
         </p>
       </Card>

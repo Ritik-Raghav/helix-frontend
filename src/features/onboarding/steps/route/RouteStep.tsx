@@ -25,11 +25,11 @@ export function RouteStep() {
       initial="hidden"
       animate="visible"
     >
-      <title>Choose your route · HELIX</title>
+      <title>Choose your route · HELIXA</title>
 
       <StepIntro
         stepId="route"
-        title="Welcome to HELIX."
+        title="Welcome to HELIXA."
         description="Your journey to better health starts here. Please choose the route that best suits your journey."
       />
 

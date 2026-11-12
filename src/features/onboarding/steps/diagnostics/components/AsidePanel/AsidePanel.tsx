@@ -37,7 +37,7 @@ export function AsidePanel({ id, icon: Icon, title, hint, children }: AsidePanel
   )
 }
 
-/** Reassurance that nothing leaves HELIX before registration is complete. */
+/** Reassurance that nothing leaves HELIXA before registration is complete. */
 export function DispatchNote({ children }: { children: ReactNode }) {
   return (
     <Reveal className={styles.note} role="note">

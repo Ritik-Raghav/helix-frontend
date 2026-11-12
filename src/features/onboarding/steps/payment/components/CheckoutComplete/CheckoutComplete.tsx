@@ -23,15 +23,15 @@ export function CheckoutComplete({ checkout }: { checkout: Checkout }) {
     {
       icon: Droplet,
       title: 'Blood test sent to the laboratory',
-      text: 'Your kit will be posted to you. Take your sample at home and send it back; your results come to your HELIX record.',
+      text: 'Your kit will be posted to you. Take your sample at home and send it back; your results come to your HELIXA record.',
       reference: bloodTest?.labOrderNumber ? `Laboratory order ${bloodTest.labOrderNumber}` : bloodTest?.reference,
     },
     {
       icon: Watch,
       title: ring?.sizingKit ? 'Sizing kit and ring ordered' : 'Monitoring ring ordered',
       text: ring?.sizingKit
-        ? 'The HELIX team sends your sizing kit first, then your ring once you have told us your size.'
-        : 'The HELIX team prepares your ring and lets you know when it is on its way.',
+        ? 'The HELIXA team sends your sizing kit first, then your ring once you have told us your size.'
+        : 'The HELIXA team prepares your ring and lets you know when it is on its way.',
       reference: ring?.reference && `Reference ${ring.reference}`,
     },
     {
@@ -43,7 +43,7 @@ export function CheckoutComplete({ checkout }: { checkout: Checkout }) {
 
   return (
     <motion.div className={styles.page} variants={stagger(0.1, 0.05)} initial="hidden" animate="visible">
-      <title>Registration complete · HELIX</title>
+      <title>Registration complete · HELIXA</title>
 
       <header className={styles.hero}>
         <motion.div variants={fadeUp} className={styles.seal}>
@@ -72,7 +72,7 @@ export function CheckoutComplete({ checkout }: { checkout: Checkout }) {
           </Chip>
         </motion.div>
         <motion.h1 variants={fadeUp} className={styles.title}>
-          Welcome to HELIX
+          Welcome to HELIXA
         </motion.h1>
         <motion.p variants={fadeUp} className={styles.lead}>
           Your diagnostics are on their way. We will keep you updated at every step.

@@ -62,7 +62,7 @@ export function OrderSummary({ checkout, inclusion }: { checkout: Checkout; incl
       <motion.div className={styles.body} variants={stagger(0.06, 0.1)}>
         <Reveal className={styles.header}>
           <h2 id="summary-title" className={styles.title}>
-            Included in your HELIX {inclusion}
+            Included in your HELIXA {inclusion}
           </h2>
           <Chip tone="gold" dot>
             Test mode
@@ -97,7 +97,7 @@ export function OrderSummary({ checkout, inclusion }: { checkout: Checkout; incl
 
         <Reveal className={styles.testMode} role="note">
           Online payment isn't connected yet. Confirming places your orders without taking a payment: your blood test
-          goes to the laboratory and your ring order to the HELIX team.
+          goes to the laboratory and your ring order to the HELIXA team.
         </Reveal>
       </motion.div>
     </Card>

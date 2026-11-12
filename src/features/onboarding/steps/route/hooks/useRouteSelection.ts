@@ -8,7 +8,7 @@ import { setRoute } from '../api/routeApi'
 
 function describeRouteError(error: ApiError): string {
   if (error.kind === 'network' || error.kind === 'timeout') {
-    return "We couldn't reach HELIX. Please check your connection and try again."
+    return "We couldn't reach HELIXA. Please check your connection and try again."
   }
   if (error.status === 401) return 'Your session has ended. Please sign in again to continue.'
   if (error.code === 'ROUTE_LOCKED') return 'Your route is confirmed. Changes can be requested from your profile.'

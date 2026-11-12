@@ -34,7 +34,7 @@ export function ResultsHubPage() {
 
   return (
     <motion.div className={styles.page} variants={stagger(0.1, 0.05)} initial="hidden" animate="visible">
-      <title>Results · HELIX</title>
+      <title>Results · HELIXA</title>
 
       <motion.header className={styles.header} variants={stagger(0.08)}>
         <motion.h1 className={styles.title} variants={fadeUp}>
@@ -98,7 +98,7 @@ export function ResultsHubPage() {
               <FileText size={22} strokeWidth={1.4} className={styles.emptyIcon} aria-hidden />
               <p className={styles.emptyTitle}>Your results will appear here once received</p>
               <p className={styles.emptyText}>
-                Original reports from the laboratory and scan clinic arrive here first. Your HELIX professionals then
+                Original reports from the laboratory and scan clinic arrive here first. Your HELIXA professionals then
                 review them with you.
               </p>
             </Card>

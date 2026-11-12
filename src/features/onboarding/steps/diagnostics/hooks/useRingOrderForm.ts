@@ -23,7 +23,7 @@ const SERVER_FIELDS: Record<string, FieldPath<RingOrderFormValues>> = {
 
 function describeSaveError(error: ApiError): string {
   if (error.kind === 'network' || error.kind === 'timeout') {
-    return "We couldn't reach HELIX. Please check your connection and try again."
+    return "We couldn't reach HELIXA. Please check your connection and try again."
   }
   if (error.status === 401) return 'Your session has ended. Please sign in again to continue.'
   if (error.code === 'RING_ALREADY_ORDERED') return error.message

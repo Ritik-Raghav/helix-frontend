@@ -8,7 +8,7 @@ import type { SignInValues } from '../model/signInSchema'
 
 function describeSignInError(error: ApiError): string {
   if (error.kind === 'network' || error.kind === 'timeout') {
-    return "We couldn't reach HELIX. Please check your connection and try again."
+    return "We couldn't reach HELIXA. Please check your connection and try again."
   }
   switch (error.status) {
     case 400:

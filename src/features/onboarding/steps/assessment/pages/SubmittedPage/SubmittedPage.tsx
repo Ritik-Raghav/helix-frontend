@@ -19,12 +19,12 @@ interface NextStep {
 const NEXT_STEPS: readonly NextStep[] = [
   {
     title: 'Blood-test kit',
-    text: 'The laboratory sends your blood-test kit to your door, and your results come to your HELIX record.',
+    text: 'The laboratory sends your blood-test kit to your door, and your results come to your HELIXA record.',
     icon: Droplet,
   },
   {
     title: 'Ring delivery and connection',
-    text: 'Your health-monitoring ring arrives with simple steps to connect it to HELIX.',
+    text: 'Your health-monitoring ring arrives with simple steps to connect it to HELIXA.',
     icon: Watch,
   },
   {
@@ -33,7 +33,7 @@ const NEXT_STEPS: readonly NextStep[] = [
     icon: ScanLine,
   },
   {
-    title: 'HELIX professional review',
+    title: 'HELIXA professional review',
     text: 'Your professionals read your answers alongside your results and prepare your personalised plan.',
     icon: Stethoscope,
   },
@@ -53,7 +53,7 @@ export function SubmittedPage() {
 
   return (
     <motion.div className={styles.page} variants={stagger(0.1, 0.05)} initial="hidden" animate="visible">
-      <title>Assessment received · HELIX</title>
+      <title>Assessment received · HELIXA</title>
 
       <header className={styles.hero}>
         <motion.div variants={fadeUp} className={styles.seal}>
@@ -129,7 +129,7 @@ export function SubmittedPage() {
 
       <Reveal className={styles.footnote}>
         <Lock size={13} strokeWidth={1.8} aria-hidden />
-        Your answers are encrypted and seen only by your authorised HELIX professionals.
+        Your answers are encrypted and seen only by your authorised HELIXA professionals.
       </Reveal>
     </motion.div>
   )

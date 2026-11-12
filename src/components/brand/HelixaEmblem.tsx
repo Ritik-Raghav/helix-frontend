@@ -1,12 +1,12 @@
 import { cx } from '@/lib/cx'
 import styles from './brand.module.css'
 
-interface HelixEmblemProps {
+interface HelixaEmblemProps {
   className?: string
 }
 
-/** Circular HELIX monogram: two intertwined strands meeting at a gold point. */
-export function HelixEmblem({ className }: HelixEmblemProps) {
+/** Circular HELIXA monogram: two intertwined strands meeting at a gold point. */
+export function HelixaEmblem({ className }: HelixaEmblemProps) {
   return (
     <span className={cx(styles.emblem, className)} aria-hidden>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round">

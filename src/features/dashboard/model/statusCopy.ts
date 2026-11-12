@@ -33,7 +33,7 @@ export function bloodTestCopy(order: DashboardData['diagnostics']['bloodTest']):
         ? { tone: 'success', chip: 'Results in', headline: 'Results received', text: 'Your original laboratory report is ready to view.' }
         : { tone: 'success', chip: 'Results in', headline: 'Results released', text: 'The laboratory has released your results. They will appear in Results shortly.' }
     case 'action_required':
-      return { tone: 'urgent', chip: 'Action needed', headline: 'Something needs your attention', text: 'Please check your messages from the HELIX team.' }
+      return { tone: 'urgent', chip: 'Action needed', headline: 'Something needs your attention', text: 'Please check your messages from the HELIXA team.' }
     default:
       return { tone: 'pending', chip: 'In progress', headline: 'In progress', text: 'Your blood test is under way.' }
   }
@@ -48,13 +48,13 @@ export function ringCopy(order: DashboardData['diagnostics']['ring']): StatusCop
       return { tone: 'neutral', chip: 'Not ordered', headline: 'Not yet ordered', text: 'Choose your size to order your ring.' }
     case 'ordered':
     case 'processing':
-      return { tone: 'pending', chip: 'Being prepared', headline: 'Order received', text: `The HELIX team is preparing it for dispatch. ${sizeLine}`.trim() }
+      return { tone: 'pending', chip: 'Being prepared', headline: 'Order received', text: `The HELIXA team is preparing it for dispatch. ${sizeLine}`.trim() }
     case 'dispatched':
       return { tone: 'pending', chip: 'On its way', headline: 'Ring dispatched', text: 'Your ring is on its way to you.' }
     case 'delivered':
       return { tone: 'success', chip: 'Delivered', headline: 'Ring delivered', text: 'Connect it to your account to start seeing your data.' }
     case 'connected':
-      return { tone: 'success', chip: 'Connected', headline: 'Monitoring', text: 'Your ring data is flowing into your HELIX record.' }
+      return { tone: 'success', chip: 'Connected', headline: 'Monitoring', text: 'Your ring data is flowing into your HELIXA record.' }
     default:
       return { tone: 'pending', chip: 'In progress', headline: 'In progress', text: sizeLine || 'Your ring order is under way.' }
   }
@@ -71,11 +71,11 @@ export const SCAN_COPY: StatusCopy = {
 export function reviewCopy(status: DashboardData['review']['status']): StatusCopy {
   switch (status) {
     case 'review_in_progress':
-      return { tone: 'pending', chip: 'In progress', headline: 'Review in progress', text: 'Your results have arrived and your HELIX professionals are reviewing them.' }
+      return { tone: 'pending', chip: 'In progress', headline: 'Review in progress', text: 'Your results have arrived and your HELIXA professionals are reviewing them.' }
     case 'reviewed':
       return { tone: 'success', chip: 'Reviewed', headline: 'Review complete', text: 'Your approved explanation is ready in Results.' }
     default:
-      return { tone: 'neutral', chip: 'Not started', headline: 'Awaiting results', text: 'Your HELIX professionals begin their review once your results arrive.' }
+      return { tone: 'neutral', chip: 'Not started', headline: 'Awaiting results', text: 'Your HELIXA professionals begin their review once your results arrive.' }
   }
 }
 

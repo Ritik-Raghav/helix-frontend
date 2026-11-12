@@ -44,7 +44,7 @@ export function ConsentAside({ version, effectiveAt }: ConsentAsideProps) {
           </h3>
           <p>
             You can withdraw optional consents at any time from your profile. To withdraw a required consent, contact
-            the HELIX team. We will explain how it affects your care.
+            the HELIXA team. We will explain how it affects your care.
           </p>
           <p>Withdrawing consent never deletes the reports already in your record.</p>
         </div>
@@ -53,7 +53,7 @@ export function ConsentAside({ version, effectiveAt }: ConsentAsideProps) {
       <Reveal className={styles.emergency} role="note">
         <ShieldAlert size={18} strokeWidth={1.7} className={styles.emergencyIcon} aria-hidden />
         <div>
-          <p className={styles.emergencyTitle}>HELIX does not provide emergency care.</p>
+          <p className={styles.emergencyTitle}>HELIXA does not provide emergency care.</p>
           <p className={styles.emergencyText}>
             In an emergency, call your local emergency number (999 in the UK, 112 in the EU).
           </p>

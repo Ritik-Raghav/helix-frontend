@@ -26,7 +26,7 @@ function Dashboard({ data }: { data: DashboardData }) {
 
   return (
     <motion.div className={styles.page} variants={stagger(0.12, 0.05)} initial="hidden" animate="visible">
-      <title>Home · HELIX</title>
+      <title>Home · HELIXA</title>
 
       <DashboardHeader
         firstName={data.firstName}
@@ -51,7 +51,7 @@ function Dashboard({ data }: { data: DashboardData }) {
         <SectionHeading
           id="diagnostics-title"
           title="Your diagnostics"
-          hint={`Included in your HELIX ${voyage ? 'package' : 'membership'}.`}
+          hint={`Included in your HELIXA ${voyage ? 'package' : 'membership'}.`}
         />
         <div className={styles.cards}>
           <StatusCard
@@ -96,7 +96,7 @@ function Dashboard({ data }: { data: DashboardData }) {
             <StatusCard
               icon={ClipboardList}
               label="Current plan"
-              copy={NOT_YET('No plan yet', 'Your plan is prepared after your HELIX professionals review your results.', 'Awaiting review')}
+              copy={NOT_YET('No plan yet', 'Your plan is prepared after your HELIXA professionals review your results.', 'Awaiting review')}
             />
             <StatusCard
               icon={Video}
@@ -106,7 +106,7 @@ function Dashboard({ data }: { data: DashboardData }) {
             <StatusCard
               icon={RefreshCw}
               label="Repeat tests"
-              copy={NOT_YET('Not yet scheduled', 'Your HELIX professional sets your repeat-test schedule after your first review.')}
+              copy={NOT_YET('Not yet scheduled', 'Your HELIXA professional sets your repeat-test schedule after your first review.')}
             />
           </div>
         </motion.section>

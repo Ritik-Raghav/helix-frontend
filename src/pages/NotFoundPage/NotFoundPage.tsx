@@ -1,6 +1,6 @@
 import { motion } from 'motion/react'
 import { ArrowLeft } from 'lucide-react'
-import { HelixEmblem } from '@/components/brand/HelixEmblem'
+import { HelixaEmblem } from '@/components/brand/HelixaEmblem'
 import { Reveal } from '@/components/motion/Reveal'
 import { ButtonLink } from '@/components/ui/Button/Button'
 import { ROUTES } from '@/config/routes'
@@ -10,10 +10,10 @@ import styles from './NotFoundPage.module.css'
 export function NotFoundPage() {
   return (
     <motion.main className={styles.page} variants={stagger(0.1, 0.1)} initial="hidden" animate="visible">
-      <title>Page not found · HELIX</title>
+      <title>Page not found · HELIXA</title>
 
       <Reveal>
-        <HelixEmblem className={styles.emblem} />
+        <HelixaEmblem className={styles.emblem} />
       </Reveal>
       <Reveal>
         <p className={styles.eyebrow}>Page unavailable</p>

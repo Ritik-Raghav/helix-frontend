@@ -23,7 +23,7 @@ export function ConsentStep() {
       initial="hidden"
       animate="visible"
     >
-      <title>Your consent · HELIX</title>
+      <title>Your consent · HELIXA</title>
 
       <StepIntro
         stepId="consent"

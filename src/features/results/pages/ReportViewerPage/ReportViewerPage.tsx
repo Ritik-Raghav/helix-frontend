@@ -35,7 +35,7 @@ function Viewer({ data }: { data: ReportDetail }) {
 
   return (
     <motion.div className={styles.page} variants={stagger(0.1, 0.05)} initial="hidden" animate="visible">
-      <title>{`${report.title} · HELIX`}</title>
+      <title>{`${report.title} · HELIXA`}</title>
 
       <Reveal>
         <BackLink />
@@ -65,7 +65,7 @@ function Viewer({ data }: { data: ReportDetail }) {
         <Reveal className={styles.notice} role="note">
           <Info size={17} strokeWidth={1.7} aria-hidden />
           <p>
-            This is your original laboratory report. Your HELIX professionals' explanation will appear here once they have
+            This is your original laboratory report. Your HELIXA professionals' explanation will appear here once they have
             reviewed it. If anything in your results worries you, contact the Concierge Desk. In an emergency, call your
             local emergency number.
           </p>

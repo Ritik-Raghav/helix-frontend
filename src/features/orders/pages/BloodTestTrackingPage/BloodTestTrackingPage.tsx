@@ -38,7 +38,7 @@ function Tracking({ data, onConfirmReceipt, confirming, actionError }: {
 
   return (
     <motion.div className={styles.page} variants={stagger(0.1, 0.05)} initial="hidden" animate="visible">
-      <title>Blood test · HELIX</title>
+      <title>Blood test · HELIXA</title>
 
       <Reveal>
         <BackLink />
@@ -71,8 +71,8 @@ function Tracking({ data, onConfirmReceipt, confirming, actionError }: {
         <Reveal>
           <Alert tone="error">
             {data.appointment?.status === 'cancelled'
-              ? 'Your collection appointment was cancelled. The HELIX team will be in touch to rebook it, or you can contact the Concierge Desk.'
-              : 'The laboratory needs something from you before your test can continue. The HELIX team will be in touch, or you can contact the Concierge Desk.'}
+              ? 'Your collection appointment was cancelled. The HELIXA team will be in touch to rebook it, or you can contact the Concierge Desk.'
+              : 'The laboratory needs something from you before your test can continue. The HELIXA team will be in touch, or you can contact the Concierge Desk.'}
           </Alert>
         </Reveal>
       )}

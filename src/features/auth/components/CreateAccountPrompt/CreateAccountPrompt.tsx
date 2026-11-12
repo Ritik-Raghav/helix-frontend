@@ -7,7 +7,7 @@ export function CreateAccountPrompt() {
   return (
     <Reveal className={styles.prompt}>
       <div>
-        <p className={styles.title}>New to HELIX?</p>
+        <p className={styles.title}>New to HELIXA?</p>
         <p className={styles.text}>Reserve a voyage or begin your membership.</p>
       </div>
       <ButtonLink to={ROUTES.onboarding.account} variant="outline" size="sm">

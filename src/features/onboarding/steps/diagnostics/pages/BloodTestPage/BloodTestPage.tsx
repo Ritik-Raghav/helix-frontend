@@ -20,8 +20,8 @@ export function BloodTestPage() {
   const inclusion = guest?.route === 'non-voyage' ? 'membership' : 'package'
   const description =
     state.status === 'ready'
-      ? `Included in your HELIX ${inclusion}. ${COLLECTION_COPY[state.data.test.collection].intro}`
-      : `Included in your HELIX ${inclusion}.`
+      ? `Included in your HELIXA ${inclusion}. ${COLLECTION_COPY[state.data.test.collection].intro}`
+      : `Included in your HELIXA ${inclusion}.`
 
   return (
     <motion.div
@@ -31,7 +31,7 @@ export function BloodTestPage() {
       initial="hidden"
       animate="visible"
     >
-      <title>Your blood test · HELIX</title>
+      <title>Your blood test · HELIXA</title>
 
       <StepIntro stepId="diagnostics" title="Your blood test" description={description} />
       <DiagnosticsRail current="blood-test" />

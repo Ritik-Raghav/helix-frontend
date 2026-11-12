@@ -63,7 +63,7 @@ export function BloodTestDetails({ data, onConfirmReceipt, confirming }: BloodTe
         {appointment?.location && (
           <Row label="Location">{[appointment.location, appointment.address].filter(Boolean).join(', ')}</Row>
         )}
-        <Row label="HELIX reference">{order.reference}</Row>
+        <Row label="HELIXA reference">{order.reference}</Row>
       </dl>
 
       <div className={styles.actions}>

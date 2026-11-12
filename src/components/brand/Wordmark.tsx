@@ -7,5 +7,5 @@ interface WordmarkProps {
 }
 
 export function Wordmark({ size = 'md', className }: WordmarkProps) {
-  return <span className={cx(styles.wordmark, styles[size], className)}>HELIX</span>
+  return <span className={cx(styles.wordmark, styles[size], className)}>HELIXA</span>
 }

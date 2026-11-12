@@ -12,7 +12,7 @@ type CardProps = Omit<ComponentProps<typeof motion.section>, 'children'> & {
   tone?: 'surface' | 'ivory'
 }
 
-/** The standard HELIX card. Reveals with `fadeUp` inside a staggered parent. */
+/** The standard HELIXA card. Reveals with `fadeUp` inside a staggered parent. */
 export function Card({ accent = false, tone = 'surface', className, children, ...rest }: CardProps) {
   return (
     <motion.section variants={fadeUp} className={cx(styles.card, styles[tone], className)} {...rest}>

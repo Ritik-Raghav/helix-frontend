@@ -96,8 +96,8 @@ export function RingOrderPanel({ form, sizes, usingBloodTestAddress }: RingOrder
       </Reveal>
 
       <DispatchNote>
-        The HELIX team dispatches your ring once your registration is complete. You can follow its delivery from your
-        HELIX account.
+        The HELIXA team dispatches your ring once your registration is complete. You can follow its delivery from your
+        HELIXA account.
       </DispatchNote>
     </AsidePanel>
   )

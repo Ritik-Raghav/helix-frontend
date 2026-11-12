@@ -15,14 +15,14 @@ export const JOURNEY: Record<CollectionMethod, readonly JourneyStep[]> = {
     { icon: Droplet, title: 'Finger-prick sample', text: 'Taken at home, in minutes' },
     { icon: Mail, title: 'Posted back', text: 'Returned to the laboratory' },
     { icon: FlaskConical, title: 'Laboratory analysis', text: 'Processed by the laboratory' },
-    { icon: ShieldCheck, title: 'Reviewed results', text: 'In your HELIX record' },
+    { icon: ShieldCheck, title: 'Reviewed results', text: 'In your HELIXA record' },
   ],
   home_visit: [
     { icon: PackageOpen, title: 'Kit delivered', text: 'Sent to your address' },
     { icon: HousePlus, title: 'Phlebotomist visit', text: 'At a time that suits you' },
     { icon: Droplet, title: 'Sample collected', text: 'A gentle venous draw' },
     { icon: FlaskConical, title: 'Laboratory analysis', text: 'Processed by the laboratory' },
-    { icon: ShieldCheck, title: 'Reviewed results', text: 'In your HELIX record' },
+    { icon: ShieldCheck, title: 'Reviewed results', text: 'In your HELIXA record' },
   ],
 }
 
@@ -32,7 +32,7 @@ export const COLLECTION_COPY: Record<
 > = {
   self: {
     intro:
-      'The laboratory sends a finger-prick kit to your door. You take a small sample at home and post it back, and your results come to your HELIX record.',
+      'The laboratory sends a finger-prick kit to your door. You take a small sample at home and post it back, and your results come to your HELIXA record.',
     addressTitle: 'Delivery address',
     addressHint: 'Where the laboratory should send your kit.',
     notesLabel: 'Delivery notes',

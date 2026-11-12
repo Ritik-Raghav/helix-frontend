@@ -24,7 +24,7 @@ export function DiagnosticsPlaceholder() {
       initial="hidden"
       animate="visible"
     >
-      <title>{`${step.label} · HELIX`}</title>
+      <title>{`${step.label} · HELIXA`}</title>
       <StepIntro stepId="diagnostics" title={step.label} description="This part of your setup is being prepared." />
       <DiagnosticsRail current={step.id} />
       <Card tone="ivory" className={styles.card}>

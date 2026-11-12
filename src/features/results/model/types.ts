@@ -17,7 +17,7 @@ export interface ReportSummary {
 
 export interface ResultsList {
   reports: (ReportSummary & { valueCount: number })[]
-  /** At least one report is still waiting for HELIX clinical review (G24 banner). */
+  /** At least one report is still waiting for HELIXA clinical review (G24 banner). */
   awaitingReview: boolean
   lab: { reachable: boolean }
 }

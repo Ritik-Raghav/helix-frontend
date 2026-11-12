@@ -2,7 +2,7 @@ import type { LucideIcon } from 'lucide-react'
 import { Activity, Droplets, Footprints, HeartPulse, Home, Link2, LineChart, Moon, PackageOpen, Thermometer } from 'lucide-react'
 import type { JourneyStep } from './content'
 
-export const RING_NAME = 'HELIX Monitoring Ring'
+export const RING_NAME = 'HELIXA Monitoring Ring'
 
 /** What the ring measures (supported by the ring's firmware). */
 export const RING_MONITORS: readonly { icon: LucideIcon; label: string; text: string }[] = [
@@ -15,10 +15,10 @@ export const RING_MONITORS: readonly { icon: LucideIcon; label: string; text: st
 ]
 
 export const RING_JOURNEY: readonly JourneyStep[] = [
-  { icon: PackageOpen, title: 'Dispatched', text: 'Sent by the HELIX team' },
+  { icon: PackageOpen, title: 'Dispatched', text: 'Sent by the HELIXA team' },
   { icon: Home, title: 'Delivered', text: 'To your chosen address' },
   { icon: Link2, title: 'Connected', text: 'Paired with your account' },
-  { icon: LineChart, title: 'Your data', text: 'Trends in your HELIX record' },
+  { icon: LineChart, title: 'Your data', text: 'Trends in your HELIXA record' },
 ]
 
 /** General fitting advice; vendor sizing details are still to be confirmed (PRD Q-13). */

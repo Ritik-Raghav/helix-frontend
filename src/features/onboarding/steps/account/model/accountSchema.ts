@@ -30,7 +30,7 @@ export const accountSchema = z
       .min(1, 'Please enter your date of birth.')
       .refine((v) => !Number.isNaN(Date.parse(v)), 'Please enter a valid date.')
       .refine((v) => new Date(v) <= new Date(), 'Date of birth cannot be in the future.')
-      .refine((v) => ageOn(new Date(v)) >= MIN_AGE, `You must be ${MIN_AGE} or older to join HELIX.`)
+      .refine((v) => ageOn(new Date(v)) >= MIN_AGE, `You must be ${MIN_AGE} or older to join HELIXA.`)
       .refine((v) => ageOn(new Date(v)) <= 120, 'Please enter a valid date of birth.'),
     country: z.string().min(1, 'Please choose your country of residence.'),
     password: z
