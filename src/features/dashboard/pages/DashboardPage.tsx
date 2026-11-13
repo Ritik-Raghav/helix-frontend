@@ -3,7 +3,8 @@ import { ClipboardList, Droplet, RefreshCw, RotateCcw, ScanLine, Stethoscope, Vi
 import { Reveal } from '@/components/motion/Reveal'
 import { Alert } from '@/components/ui/Alert/Alert'
 import { Button } from '@/components/ui/Button/Button'
-import { bloodTestTrackingPath, reportPath, ROUTES } from '@/config/routes'
+import { bloodTestTrackingPath, consultationPath, reportPath, ringTrackingPath, ROUTES } from '@/config/routes'
+import { useNow } from '@/features/consultations/hooks/useNow'
 import { stagger } from '@/lib/motion'
 import { BlueprintCard } from '../components/BlueprintCard/BlueprintCard'
 import { DashboardHeader } from '../components/DashboardHeader/DashboardHeader'
@@ -14,7 +15,7 @@ import { SectionHeading } from '../components/SectionHeading/SectionHeading'
 import { StatusCard } from '../components/StatusCard/StatusCard'
 import { VoyageHero } from '../components/VoyageHero/VoyageHero'
 import { useDashboard } from '../hooks/useDashboard'
-import { bloodTestCopy, reviewCopy, ringCopy, SCAN_COPY, type StatusCopy } from '../model/statusCopy'
+import { bloodTestCopy, consultationCopy, reviewCopy, ringCopy, SCAN_COPY, type StatusCopy } from '../model/statusCopy'
 import type { DashboardData } from '../model/types'
 import styles from './DashboardPage.module.css'
 
@@ -23,6 +24,20 @@ const NOT_YET = (headline: string, text: string, chip = 'Not yet'): StatusCopy =
 function Dashboard({ data }: { data: DashboardData }) {
   const voyage = data.user.route === 'voyage'
   const { bloodTest, ring } = data.diagnostics
+  const now = useNow(30_000)
+  const nextConsultation = data.consultations.next
+  const consultationCard = (
+    <StatusCard
+      icon={Video}
+      label="Consultations"
+      copy={consultationCopy(data.consultations, now)}
+      action={
+        nextConsultation
+          ? { to: consultationPath(nextConsultation.id), label: 'View consultation' }
+          : { to: ROUTES.consultations, label: 'Choose times' }
+      }
+    />
+  )
 
   return (
     <motion.div className={styles.page} variants={stagger(0.12, 0.05)} initial="hidden" animate="visible">
@@ -68,7 +83,13 @@ function Dashboard({ data }: { data: DashboardData }) {
             }
           />
           <StatusCard icon={ScanLine} label="Scan" copy={SCAN_COPY} />
-          <StatusCard icon={Watch} label="Monitoring ring" copy={ringCopy(ring)} meta={ring?.reference} />
+          <StatusCard
+            icon={Watch}
+            label="Monitoring ring"
+            copy={ringCopy(ring)}
+            meta={ring?.reference}
+            action={ring && ring.status !== 'draft' ? { to: ringTrackingPath(ring.id), label: 'Track' } : undefined}
+          />
         </div>
       </motion.section>
 
@@ -83,6 +104,7 @@ function Dashboard({ data }: { data: DashboardData }) {
             <ProgrammeCard key={programme.type} type={programme.type} status={programme.status} />
           ))}
         </div>
+        {voyage && <div className={styles.cards}>{consultationCard}</div>}
       </motion.section>
 
       {voyage ? (
@@ -98,11 +120,7 @@ function Dashboard({ data }: { data: DashboardData }) {
               label="Current plan"
               copy={NOT_YET('No plan yet', 'Your plan is prepared after your HELIXA professionals review your results.', 'Awaiting review')}
             />
-            <StatusCard
-              icon={Video}
-              label="Consultations"
-              copy={NOT_YET('None booked yet', 'Your two consultations are arranged once your results have been reviewed.')}
-            />
+            {consultationCard}
             <StatusCard
               icon={RefreshCw}
               label="Repeat tests"

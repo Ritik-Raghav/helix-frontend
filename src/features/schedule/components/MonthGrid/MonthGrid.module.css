@@ -1,0 +1,119 @@
+.month {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-border-soft);
+  gap: 1px;
+}
+
+.weekday {
+  padding: var(--space-2);
+  background: var(--color-surface);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-caps);
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.cell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-height: 7.5rem;
+  padding: var(--space-2);
+  background: var(--color-surface);
+}
+
+.outside {
+  background: var(--color-ivory-soft);
+}
+
+.outside .date {
+  color: var(--color-text-muted);
+}
+
+.date {
+  display: grid;
+  align-self: flex-end;
+  place-items: center;
+  width: 1.875rem;
+  height: 1.875rem;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.date:hover {
+  background: var(--color-ivory-soft);
+}
+
+.today,
+.today:hover {
+  background: var(--color-teal);
+  color: var(--color-text-on-teal);
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  gap: var(--space-1);
+  overflow: hidden;
+  padding: 0.15rem var(--space-2);
+  border-left: 3px solid var(--event-accent);
+  border-radius: var(--radius-sm);
+  background: var(--event-bg);
+  font-size: var(--text-2xs);
+  line-height: 1.5;
+  white-space: nowrap;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.item:hover {
+  box-shadow: var(--shadow-card);
+}
+
+.itemTime {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--event-ink);
+}
+
+.itemTitle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.more {
+  align-self: flex-start;
+  padding: 0 var(--space-2);
+  border: 0;
+  background: none;
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  color: var(--color-teal);
+  cursor: pointer;
+}
+
+.date:focus-visible,
+.item:focus-visible,
+.more:focus-visible {
+  outline: none;
+  box-shadow: var(--ring-focus);
+}

@@ -1,4 +1,5 @@
 import type { ChipTone } from '@/components/ui/Chip/Chip'
+import { formatWhen } from '@/features/consultations/model/format'
 import type { DashboardData } from './types'
 
 export interface StatusCopy {
@@ -9,7 +10,9 @@ export interface StatusCopy {
 }
 
 /** Blood test order states (PRD §12.1) in plain words. */
-export function bloodTestCopy(order: DashboardData['diagnostics']['bloodTest']): StatusCopy {
+export function bloodTestCopy(
+  order: Pick<NonNullable<DashboardData['diagnostics']['bloodTest']>, 'status' | 'reportId'> | null,
+): StatusCopy {
   switch (order?.status) {
     case undefined:
     case 'draft':
@@ -34,13 +37,17 @@ export function bloodTestCopy(order: DashboardData['diagnostics']['bloodTest']):
         : { tone: 'success', chip: 'Results in', headline: 'Results released', text: 'The laboratory has released your results. They will appear in Results shortly.' }
     case 'action_required':
       return { tone: 'urgent', chip: 'Action needed', headline: 'Something needs your attention', text: 'Please check your messages from the HELIXA team.' }
+    case 'cancelled':
+      return { tone: 'neutral', chip: 'Cancelled', headline: 'Order cancelled', text: 'This blood test was cancelled.' }
     default:
       return { tone: 'pending', chip: 'In progress', headline: 'In progress', text: 'Your blood test is under way.' }
   }
 }
 
 /** Ring order states (PRD §12.4). */
-export function ringCopy(order: DashboardData['diagnostics']['ring']): StatusCopy {
+export function ringCopy(
+  order: Pick<NonNullable<DashboardData['diagnostics']['ring']>, 'status' | 'size' | 'sizingKit'> | null,
+): StatusCopy {
   const sizeLine = order?.sizingKit ? 'A sizing kit comes first, then your ring.' : order?.size ? `Size ${order.size}.` : ''
   switch (order?.status) {
     case undefined:
@@ -55,6 +62,12 @@ export function ringCopy(order: DashboardData['diagnostics']['ring']): StatusCop
       return { tone: 'success', chip: 'Delivered', headline: 'Ring delivered', text: 'Connect it to your account to start seeing your data.' }
     case 'connected':
       return { tone: 'success', chip: 'Connected', headline: 'Monitoring', text: 'Your ring data is flowing into your HELIXA record.' }
+    case 'returned':
+      return { tone: 'urgent', chip: 'Returned', headline: 'Ring returned', text: 'Your ring came back to us. The HELIXA team will be in touch to arrange delivery.' }
+    case 'replacement':
+      return { tone: 'pending', chip: 'Replacement', headline: 'Replacement on its way', text: 'The HELIXA team is preparing a replacement ring for you.' }
+    case 'cancelled':
+      return { tone: 'neutral', chip: 'Cancelled', headline: 'Order cancelled', text: 'This ring order was cancelled.' }
     default:
       return { tone: 'pending', chip: 'In progress', headline: 'In progress', text: sizeLine || 'Your ring order is under way.' }
   }
@@ -84,4 +97,32 @@ export const PROGRAMME_STATUS: Record<string, { tone: ChipTone; label: string }>
   active_plan: { tone: 'success', label: 'Active plan' },
   monitoring: { tone: 'neutral', label: 'Monitoring' },
   referred_externally: { tone: 'pending', label: 'Referred externally' },
+}
+
+const CONSULTATION_PROGRAMME: Record<string, string> = {
+  'cellular-advantage': 'Cellular Advantage™',
+  'sacred-vitality': 'Sacred Vitality™',
+}
+
+/** The next consultation, or a prompt to book one. `now` decides whether it is open to join. */
+export function consultationCopy(consultations: DashboardData['consultations'], now: number): StatusCopy {
+  const next = consultations.next
+  if (!next) {
+    return {
+      tone: 'pending',
+      chip: 'To book',
+      headline: 'Book your consultations',
+      text: 'Choose times for your two private video consultations: a HELIXA doctor and an Ayurvedic practitioner.',
+    }
+  }
+  const open = now >= new Date(next.joinOpensAt).getTime()
+  const programme = CONSULTATION_PROGRAMME[next.programme] ?? 'Consultation'
+  return {
+    tone: open ? 'gold' : 'success',
+    chip: open ? 'Open now' : 'Booked',
+    headline: formatWhen(next.startsAt),
+    text: `${programme}${next.practitionerName ? ` with ${next.practitionerName}` : ''}${
+      consultations.upcoming > 1 ? `. ${consultations.upcoming - 1} more booked.` : '.'
+    }`,
+  }
 }

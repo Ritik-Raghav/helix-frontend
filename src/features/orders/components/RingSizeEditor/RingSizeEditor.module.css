@@ -1,0 +1,56 @@
+.editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.size {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--color-text);
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.size:hover {
+  border-color: var(--color-gold-light);
+}
+
+.size:focus-within {
+  box-shadow: var(--ring-focus);
+}
+
+.checked,
+.checked:hover {
+  border-color: var(--color-teal);
+  background: var(--color-teal);
+  color: var(--color-text-on-teal);
+}
+
+.tick {
+  position: absolute;
+  top: 4px;
+  right: 5px;
+  color: var(--color-gold-light);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}

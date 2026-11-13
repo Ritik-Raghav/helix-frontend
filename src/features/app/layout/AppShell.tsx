@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from 'react'
-import { Navigate, Outlet, useLocation } from 'react-router-dom'
+import { Navigate, Outlet, ScrollRestoration, useLocation } from 'react-router-dom'
 import { RotateCcw } from 'lucide-react'
 import { HelixaEmblem } from '@/components/brand/HelixaEmblem'
 import { LegalFooter } from '@/components/layout/LegalFooter'
@@ -54,6 +54,8 @@ export function AppShell() {
 
   return (
     <AppSessionContext value={session}>
+      {/* New pages open at the top; Back returns to where the guest was. */}
+      <ScrollRestoration />
       <div className={styles.shell}>
         <Sidebar />
         <div className={styles.column}>

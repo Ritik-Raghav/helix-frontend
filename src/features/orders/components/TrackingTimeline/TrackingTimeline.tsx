@@ -24,17 +24,20 @@ const HOME_VISIT_TEXT: Record<string, string> = {
 
 interface TrackingTimelineProps {
   steps: TimelineStep[]
-  collection: CollectionMethod
+  /** Blood tests: how the sample is taken (changes the wording). */
+  collection?: CollectionMethod
+  /** What is happening while each step is current, when it differs from the blood test wording. */
+  currentText?: Record<string, string>
 }
 
 /** Vertical timeline (PRD §12.1): teal ticks for done, a gold ring for the current step. */
-export function TrackingTimeline({ steps, collection }: TrackingTimelineProps) {
+export function TrackingTimeline({ steps, collection = 'self', currentText = CURRENT_TEXT }: TrackingTimelineProps) {
   return (
     <motion.ol className={styles.timeline} variants={stagger(0.06, 0.15)}>
       {steps.map((step, index) => {
         const text =
           step.state === 'current'
-            ? ((collection === 'home_visit' && HOME_VISIT_TEXT[step.status]) || CURRENT_TEXT[step.status])
+            ? ((collection === 'home_visit' && HOME_VISIT_TEXT[step.status]) || currentText[step.status])
             : null
         return (
           <motion.li key={step.status} className={styles.step} data-state={step.state} variants={fadeUp}>

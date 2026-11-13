@@ -4,12 +4,20 @@ export const ROUTES = {
   forgotPassword: '/forgot-password',
   dashboard: '/dashboard',
   schedule: '/schedule',
+  scheduleItem: '/schedule/:appointmentId',
   results: '/results',
   report: '/results/:reportId',
   programmes: '/programmes',
+  programme: '/programmes/:slug',
+  plan: '/programmes/plan',
   orders: '/orders',
   bloodTestTracking: '/orders/blood-test/:orderId',
+  ringTracking: '/orders/ring/:orderId',
   consultations: '/consultations',
+  consultation: '/consultations/:consultationId',
+  consultationBook: '/consultations/book/:programme',
+  consultationReschedule: '/consultations/:consultationId/reschedule',
+  consultationVisit: '/consultations/:consultationId/visit',
   ring: '/ring',
   messages: '/messages',
   profile: '/profile',
@@ -38,3 +46,25 @@ export const bloodTestTrackingPath = (orderId: string) => `/orders/blood-test/${
 
 /** G23: one report in the viewer. */
 export const reportPath = (reportId: string) => `/results/${encodeURIComponent(reportId)}`
+
+/** G28: one consultation. */
+export const consultationPath = (consultationId: string) => `/consultations/${encodeURIComponent(consultationId)}`
+
+/** Choose a time for a new consultation in one programme. */
+export const consultationBookPath = (programme: 'cellular-advantage' | 'sacred-vitality') => `/consultations/book/${programme}`
+
+/** Choose a new time for an existing consultation. */
+export const consultationReschedulePath = (consultationId: string) =>
+  `/consultations/${encodeURIComponent(consultationId)}/reschedule`
+
+/** G28 video visit: device check, waiting room and call. */
+export const consultationVisitPath = (consultationId: string) => `/consultations/${encodeURIComponent(consultationId)}/visit`
+
+/** G38: one appointment, activity or reminder. */
+export const scheduleItemPath = (appointmentId: string) => `/schedule/${encodeURIComponent(appointmentId)}`
+
+/** G19: ring order and delivery tracking. */
+export const ringTrackingPath = (orderId: string) => `/orders/ring/${encodeURIComponent(orderId)}`
+
+/** G31 / G32: one programme. */
+export const programmePath = (slug: 'cellular-advantage' | 'sacred-vitality') => `/programmes/${slug}`

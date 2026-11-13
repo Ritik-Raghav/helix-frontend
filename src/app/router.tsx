@@ -130,6 +130,18 @@ export const router = createBrowserRouter([
         }),
       },
       {
+        path: ROUTES.orders,
+        lazy: async () => ({
+          Component: (await import('@/features/orders/pages/OrdersPage/OrdersPage')).OrdersPage,
+        }),
+      },
+      {
+        path: ROUTES.ringTracking,
+        lazy: async () => ({
+          Component: (await import('@/features/orders/pages/RingTrackingPage/RingTrackingPage')).RingTrackingPage,
+        }),
+      },
+      {
         path: ROUTES.bloodTestTracking,
         lazy: async () => ({
           Component: (await import('@/features/orders/pages/BloodTestTrackingPage/BloodTestTrackingPage'))
@@ -148,11 +160,71 @@ export const router = createBrowserRouter([
           Component: (await import('@/features/results/pages/ReportViewerPage/ReportViewerPage')).ReportViewerPage,
         }),
       },
+      {
+        path: ROUTES.consultations,
+        lazy: async () => ({
+          Component: (await import('@/features/consultations/pages/ConsultationsHubPage/ConsultationsHubPage'))
+            .ConsultationsHubPage,
+        }),
+      },
+      {
+        path: ROUTES.consultationBook,
+        lazy: async () => ({
+          Component: (await import('@/features/consultations/pages/BookConsultationPage/BookConsultationPage'))
+            .BookConsultationPage,
+        }),
+      },
+      {
+        path: ROUTES.consultation,
+        lazy: async () => ({
+          Component: (await import('@/features/consultations/pages/ConsultationDetailPage/ConsultationDetailPage'))
+            .ConsultationDetailPage,
+        }),
+      },
+      {
+        path: ROUTES.consultationReschedule,
+        lazy: async () => ({
+          Component: (await import('@/features/consultations/pages/BookConsultationPage/BookConsultationPage'))
+            .RescheduleConsultationPage,
+        }),
+      },
+      {
+        path: ROUTES.consultationVisit,
+        lazy: async () => ({
+          Component: (await import('@/features/consultations/pages/VideoVisitPage/VideoVisitPage')).VideoVisitPage,
+        }),
+      },
+      {
+        path: ROUTES.schedule,
+        lazy: async () => ({
+          Component: (await import('@/features/schedule/pages/SchedulePage/SchedulePage')).SchedulePage,
+        }),
+      },
+      {
+        path: ROUTES.scheduleItem,
+        lazy: async () => ({
+          Component: (await import('@/features/schedule/pages/ScheduleItemPage/ScheduleItemPage')).ScheduleItemPage,
+        }),
+      },
+      {
+        path: ROUTES.programmes,
+        lazy: async () => ({
+          Component: (await import('@/features/programmes/pages/ProgrammesHubPage/ProgrammesHubPage')).ProgrammesHubPage,
+        }),
+      },
+      {
+        path: ROUTES.plan,
+        lazy: async () => ({
+          Component: (await import('@/features/programmes/pages/PlanPage/PlanPage')).PlanPage,
+        }),
+      },
+      {
+        path: ROUTES.programme,
+        lazy: async () => ({
+          Component: (await import('@/features/programmes/pages/ProgrammePage/ProgrammePage')).ProgrammePage,
+        }),
+      },
       ...[
-        ROUTES.schedule,
-        ROUTES.programmes,
-        ROUTES.orders,
-        ROUTES.consultations,
         ROUTES.ring,
         ROUTES.messages,
         ROUTES.profile,

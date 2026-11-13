@@ -1,0 +1,120 @@
+/** API values for the two programmes (Prisma enum names). */
+export type ProgrammeCode = 'CELLULAR_ADVANTAGE' | 'SACRED_VITALITY'
+
+/** URL segment for each programme. */
+export type ProgrammeSlug = 'cellular-advantage' | 'sacred-vitality'
+
+/** PRD §12.7 */
+export type ConsultationStatus =
+  | 'PENDING'
+  | 'BOOKED'
+  | 'WAITING_ROOM'
+  | 'IN_PROGRESS'
+  | 'COMPLETED'
+  | 'MISSED'
+  | 'DECLINED'
+  | 'CANCELLED'
+  | 'PRACTITIONER_DELAYED'
+
+export interface ConsultationSummary {
+  id: string
+  programme: ProgrammeCode
+  programmeTitle: string
+  practitionerType: string
+  kind: 'INITIAL' | 'FOLLOW_UP'
+  status: ConsultationStatus
+  /** Set when the status is MISSED: who didn't join. */
+  missedBy: 'guest' | 'practitioner' | null
+  startsAt: string
+  endsAt: string
+  durationMinutes: number
+  /** `photoUrl` is an API path (see `photoSrc`). */
+  practitioner: { id: string; name: string; title: string | null; photoUrl: string | null } | null
+  join: { opensAt: string; closesAt: string; available: boolean }
+  change: { deadline: string; canReschedule: boolean; canCancel: boolean; reschedulesLeft: number }
+  phoneFallbackRequestedAt: string | null
+  cancelledAt: string | null
+}
+
+export interface ConsultationDetail extends ConsultationSummary {
+  purpose: string | null
+  preparation: string[]
+  /** Only once a clinician has approved it for the guest (BR-16). */
+  outcome: { text: string; approvedAt: string } | null
+}
+
+export interface ConsultationRules {
+  durationMinutes: number
+  changeCutoffHours: number
+  maxReschedules: number
+  joinOpensMinutesBefore: number
+  missedAfterMinutes: number
+}
+
+export interface ConsultationTrack {
+  programme: ProgrammeCode
+  programmeTitle: string
+  practitionerType: string
+  initialCompleted: boolean
+  active: ConsultationSummary | null
+}
+
+export interface ConsultationsHub {
+  rules: ConsultationRules
+  tracks: ConsultationTrack[]
+  history: ConsultationSummary[]
+  routeConfirmationDue: boolean
+}
+
+export interface Slot {
+  startsAt: string
+  endsAt: string
+}
+
+export interface SlotDay {
+  /** Local date in the requested time zone, YYYY-MM-DD. */
+  date: string
+  slots: Slot[]
+}
+
+export interface AvailableSlots {
+  programme: ProgrammeCode
+  timezone: string
+  durationMinutes: number
+  days: SlotDay[]
+}
+
+export interface VideoCredentials {
+  /** "dev" until the Vonage Video account is connected. */
+  provider: 'dev' | 'vonage'
+  roomId: string
+  applicationId: string | null
+  token: string | null
+}
+
+export interface JoinResponse {
+  consultation: ConsultationDetail
+  video: VideoCredentials
+}
+
+export interface PhoneFallbackResponse {
+  consultation: ConsultationDetail
+  /** Masked number the practitioner will call, e.g. "+44 ••• 456". */
+  phone: string
+}
+
+/** A practitioner's guest-facing profile (only those HELIXA has published). */
+export interface PractitionerProfile {
+  id: string
+  name: string
+  title: string | null
+  programme: ProgrammeCode
+  bio: string | null
+  qualifications: string | null
+  specialties: string[]
+  languages: string[]
+  /** API path of the portrait, or null. */
+  photoUrl: string | null
+  /** False until the practitioner has weekly hours. */
+  bookable: boolean
+}

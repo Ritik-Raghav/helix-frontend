@@ -1,5 +1,7 @@
 import { motion } from 'motion/react'
-import { Flower2, Stethoscope } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { ArrowRight, Flower2, Stethoscope } from 'lucide-react'
+import { programmePath } from '@/config/routes'
 import { Chip } from '@/components/ui/Chip/Chip'
 import { fadeUp } from '@/lib/motion'
 import { PROGRAMME_STATUS } from '../../model/statusCopy'
@@ -46,7 +48,14 @@ export function ProgrammeCard({ type, status }: { type: ProgrammeType; status: s
           <li key={area}>{area}</li>
         ))}
       </ul>
-      <p className={styles.note}>Your plan appears here once your HELIXA professional has reviewed your results.</p>
+      <p className={styles.note}>
+        {status === 'awaiting_review'
+          ? 'Your plan appears here once your HELIXA professional has reviewed your results.'
+          : 'Your approved plan, findings and recommendations are ready.'}
+      </p>
+      <Link to={programmePath(type)} className={styles.open}>
+        Open programme <ArrowRight size={14} aria-hidden />
+      </Link>
     </motion.article>
   )
 }

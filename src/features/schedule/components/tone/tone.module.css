@@ -1,0 +1,35 @@
+/* Colour key for schedule items. Set data-tone on an element with this class, then use the variables. */
+.tone {
+  --event-accent: var(--color-teal);
+  --event-bg: var(--color-teal-tint);
+  --event-ink: var(--color-teal);
+}
+
+.tone[data-tone='sage'] {
+  --event-accent: var(--color-sage);
+  --event-bg: var(--color-sage-bg);
+  --event-ink: var(--color-sage-ink);
+}
+
+.tone[data-tone='rose'] {
+  --event-accent: var(--color-rose);
+  --event-bg: var(--color-rose-bg);
+  --event-ink: var(--color-rose-ink);
+}
+
+.tone[data-tone='gold'] {
+  --event-accent: var(--color-gold);
+  --event-bg: var(--color-gold-tint);
+  --event-ink: var(--color-text);
+}
+
+.tone[data-tone='neutral'] {
+  --event-accent: var(--color-text-muted);
+  --event-bg: var(--color-neutral-bg);
+  --event-ink: var(--color-text-secondary);
+}
+
+/* Past or missed items fade back a little. */
+.tone[data-muted] {
+  opacity: 0.62;
+}

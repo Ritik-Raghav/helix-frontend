@@ -19,6 +19,7 @@
 }
 
 .nav {
+  position: relative;
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -65,16 +66,41 @@
   color: var(--color-teal);
 }
 
-.link:global(.active) {
+/* Links sit above the shared pill; the current one stays clear so the pill shows through. */
+.link {
+  z-index: 1;
+}
+
+.link[data-current],
+.link[data-current]:hover {
+  background: transparent;
   color: var(--color-text-on-teal);
 }
 
+/* One pill for the whole nav, moved with a compositor-friendly transform (see useActivePill). */
 .pill {
   position: absolute;
-  inset: 0;
-  border-radius: inherit;
+  top: 0;
+  z-index: 0;
+  border-radius: var(--radius-pill);
   background: var(--color-teal);
   box-shadow: var(--shadow-button);
+  transform: translate3d(0, var(--pill-y, 0), 0);
+  will-change: transform;
+  pointer-events: none;
+}
+
+.pill[data-ready] {
+  transition:
+    transform 380ms var(--ease-out),
+    height 380ms var(--ease-out),
+    opacity var(--duration-fast) var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill[data-ready] {
+    transition: none;
+  }
 }
 
 .icon,
@@ -82,7 +108,7 @@
   position: relative;
 }
 
-.link:global(.active) .icon {
+.link[data-current] .icon {
   color: var(--color-gold-light);
 }
 

@@ -47,3 +47,66 @@ export interface BloodTestTracking {
   /** False when the laboratory couldn't be reached, so the page may be slightly behind. */
   lab: { reachable: boolean }
 }
+
+export type OrderType = 'blood_test' | 'scan' | 'ring' | 'ring_sizing_kit' | 'repeat_blood_test' | 'repeat_scan' | 'medication' | 'formulation'
+export type OrderFilter = 'active' | 'completed' | 'all'
+
+export interface Shipment {
+  courier: string
+  trackingNumber: string | null
+  trackingUrl: string | null
+  dispatchedAt: string | null
+  expectedAt: string | null
+  deliveredAt: string | null
+}
+
+/** One order in the Orders hub (G15). */
+export interface OrderSummary {
+  id: string
+  type: OrderType
+  title: string
+  reference: string
+  /** Lower-cased order status (PRD §12), e.g. "kit_dispatched". */
+  status: string
+  provider: string | null
+  orderedAt: string | null
+  updatedAt: string | null
+  completed: boolean
+  actionRequired: boolean
+  included: boolean
+  size: number | null
+  sizingKit: boolean
+  reportId: string | null
+  /** The next upcoming appointment for this order (e.g. the phlebotomist visit). */
+  appointment: { id: string; title: string; startsAt: string } | null
+  shipment: Shipment | null
+  /** Which tracking page exists for it, if any. */
+  trackable: 'blood-test' | 'ring' | null
+}
+
+export interface OrderList {
+  items: OrderSummary[]
+  counts: Record<OrderFilter, number>
+  lab: { reachable: boolean }
+}
+
+/** G19 */
+export interface RingTracking {
+  order: {
+    id: string
+    reference: string
+    title: string
+    status: string
+    provider: string | null
+    orderedAt: string | null
+    size: number | null
+    sizingKit: boolean
+    address: CollectionAddress | null
+    shipment: Shipment | null
+  }
+  timeline: TimelineStep[]
+  sizes: number[]
+  /** Size and address can change until the ring is dispatched. */
+  canChange: boolean
+  issue: { status: 'returned' | 'replacement'; note: string | null } | null
+}

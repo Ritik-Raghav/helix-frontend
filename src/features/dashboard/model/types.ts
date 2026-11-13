@@ -18,6 +18,7 @@ export interface DashboardData {
       reportId?: string | null
     } | null
     ring: {
+      id: string
       reference: string
       /** Order status (PRD §12.4), e.g. "ordered", "dispatched". */
       status: string
@@ -28,5 +29,18 @@ export interface DashboardData {
   }
   programmes: { type: ProgrammeType; status: string; nextReviewAt: string | null }[]
   review: { status: 'awaiting_results' | 'review_in_progress' | 'reviewed' }
+  consultations: {
+    /** Booked consultations still to come. */
+    upcoming: number
+    next: {
+      id: string
+      programme: ProgrammeType
+      /** Lower-cased consultation status (PRD §12.7), e.g. "booked", "waiting_room". */
+      status: string
+      startsAt: string
+      joinOpensAt: string
+      practitionerName: string | null
+    } | null
+  }
   unreadNotifications: number
 }

@@ -20,8 +20,8 @@ import styles from './BloodTestTrackingPage.module.css'
 
 function BackLink() {
   return (
-    <ButtonLink to={ROUTES.dashboard} variant="ghost" size="sm" iconStart={<ArrowLeft size={15} aria-hidden />}>
-      Home
+    <ButtonLink to={ROUTES.orders} variant="ghost" size="sm" iconStart={<ArrowLeft size={15} aria-hidden />}>
+      Orders
     </ButtonLink>
   )
 }

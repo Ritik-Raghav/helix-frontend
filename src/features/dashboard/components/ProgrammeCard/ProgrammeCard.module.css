@@ -87,3 +87,29 @@
     padding: var(--space-8);
   }
 }
+
+.open {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: auto;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-teal);
+}
+
+.open svg {
+  color: var(--color-gold);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.open:hover svg {
+  transform: translateX(3px);
+}
+
+.open:focus-visible {
+  outline: none;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--ring-focus);
+}
