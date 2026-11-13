@@ -12,9 +12,10 @@
   -webkit-backdrop-filter: blur(6px);
 }
 
+/* The H fills the disc's box and scales with it, so a larger emblem needs only a new width and height. */
 .emblem svg {
-  width: 1rem;
-  height: 1rem;
+  width: 100%;
+  height: 100%;
 }
 
 .wordmark {

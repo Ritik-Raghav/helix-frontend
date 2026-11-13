@@ -16,11 +16,6 @@
   margin-bottom: var(--space-2);
 }
 
-.emblem svg {
-  width: 1.6rem;
-  height: 1.6rem;
-}
-
 .eyebrow {
   font-size: var(--text-2xs);
   font-weight: 700;
