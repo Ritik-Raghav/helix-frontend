@@ -74,4 +74,6 @@ export async function getPractitioners(): Promise<PractitionerProfile[]> {
 }
 
 /** Full URL for a photo path the API returned. */
-export const photoSrc = (path: string | null) => (path ? `${env.apiBaseUrl}${path}` : null)
+/** Practitioner photos come as a CloudFront link on servers, or an API path (e.g. locally). */
+export const photoSrc = (path: string | null) =>
+  path ? (/^https:\/\//.test(path) ? path : `${env.apiBaseUrl}${path}`) : null
