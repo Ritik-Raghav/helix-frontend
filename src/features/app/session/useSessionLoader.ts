@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ROUTES } from '@/config/routes'
 import { getMe, signOut as signOutRequest } from '@/features/auth/api/authApi'
-import type { MeResponse } from '@/features/auth/model/types'
+import type { AuthUser, MeResponse } from '@/features/auth/model/types'
 import { toApiError } from '@/lib/api/errors'
 
 type State = { status: 'checking' } | { status: 'signed-out' } | { status: 'error' } | { status: 'ready'; me: MeResponse }
@@ -43,5 +43,11 @@ export function useSessionLoader() {
     }
   }, [navigate])
 
-  return { state, retry, signOut }
+  /** Applies account changes made inside the app (e.g. a new email on the profile). */
+  const updateUser = useCallback(
+    (user: AuthUser) => setState((current) => (current.status === 'ready' ? { status: 'ready', me: { ...current.me, user } } : current)),
+    [],
+  )
+
+  return { state, retry, signOut, updateUser }
 }

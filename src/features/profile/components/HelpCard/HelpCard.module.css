@@ -1,0 +1,23 @@
+.emergency {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-left: 3px solid var(--color-urgent);
+  border-radius: var(--radius-md);
+  background: var(--color-urgent-bg);
+}
+
+.emergencyIcon {
+  flex: none;
+  margin-top: 0.15rem;
+  color: var(--color-urgent);
+}
+
+.strong {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.signOut {
+  align-self: flex-start;
+}

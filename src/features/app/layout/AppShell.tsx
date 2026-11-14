@@ -18,13 +18,13 @@ import styles from './AppShell.module.css'
 /** Signed-in layout (G13+): sidebar from 1024px, top bar, bottom bar on smaller screens. */
 export function AppShell() {
   const { pathname } = useLocation()
-  const { state, retry, signOut } = useSessionLoader()
+  const { state, retry, signOut, updateUser } = useSessionLoader()
   const [moreOpen, setMoreOpen] = useState(false)
   const closeMore = useCallback(() => setMoreOpen(false), [])
 
   const session = useMemo(
-    () => (state.status === 'ready' ? { user: state.me.user, onboarding: state.me.onboarding, signOut } : null),
-    [state, signOut],
+    () => (state.status === 'ready' ? { user: state.me.user, onboarding: state.me.onboarding, signOut, updateUser } : null),
+    [state, signOut, updateUser],
   )
 
   if (state.status === 'checking') {

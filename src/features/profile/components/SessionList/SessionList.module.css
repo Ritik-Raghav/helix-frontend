@@ -1,0 +1,11 @@
+.icon {
+  flex: none;
+  align-self: flex-start;
+  margin-top: 0.15rem;
+  color: var(--color-gold);
+}
+
+.current {
+  margin-left: var(--space-2);
+  vertical-align: 1px;
+}

@@ -19,6 +19,7 @@ export const ROUTES = {
   consultationReschedule: '/consultations/:consultationId/reschedule',
   consultationVisit: '/consultations/:consultationId/visit',
   ring: '/ring',
+  ringMetric: '/ring/:metric',
   messages: '/messages',
   profile: '/profile',
   privacy: '/privacy',
@@ -68,3 +69,6 @@ export const ringTrackingPath = (orderId: string) => `/orders/ring/${encodeURICo
 
 /** G31 / G32: one programme. */
 export const programmePath = (slug: 'cellular-advantage' | 'sacred-vitality') => `/programmes/${slug}`
+
+/** G21 metric detail, e.g. /ring/resting-heart-rate */
+export const ringMetricPath = (metric: string) => `/ring/${metric.toLowerCase().replace(/_/g, '-')}`

@@ -6,6 +6,7 @@ export interface AppSession {
   user: AuthUser
   onboarding: OnboardingState
   signOut: () => Promise<void>
+  updateUser: (user: AuthUser) => void
 }
 
 export const AppSessionContext = createContext<AppSession | null>(null)

@@ -224,11 +224,25 @@ export const router = createBrowserRouter([
           Component: (await import('@/features/programmes/pages/ProgrammePage/ProgrammePage')).ProgrammePage,
         }),
       },
-      ...[
-        ROUTES.ring,
-        ROUTES.messages,
-        ROUTES.profile,
-      ].map((path) => ({
+      {
+        path: ROUTES.ring,
+        lazy: async () => ({
+          Component: (await import('@/features/ring/pages/RingPage/RingPage')).RingPage,
+        }),
+      },
+      {
+        path: ROUTES.ringMetric,
+        lazy: async () => ({
+          Component: (await import('@/features/ring/pages/RingMetricPage/RingMetricPage')).RingMetricPage,
+        }),
+      },
+      {
+        path: ROUTES.profile,
+        lazy: async () => ({
+          Component: (await import('@/features/profile/pages/ProfilePage/ProfilePage')).ProfilePage,
+        }),
+      },
+      ...[ROUTES.messages].map((path) => ({
         path,
         lazy: async () => ({
           Component: (await import('@/features/app/pages/SectionPlaceholder')).SectionPlaceholder,

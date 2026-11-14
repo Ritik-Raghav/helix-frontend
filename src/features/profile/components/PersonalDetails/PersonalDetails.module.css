@@ -1,0 +1,5 @@
+.inlineIcon {
+  display: inline;
+  vertical-align: -1px;
+  color: var(--color-gold);
+}
