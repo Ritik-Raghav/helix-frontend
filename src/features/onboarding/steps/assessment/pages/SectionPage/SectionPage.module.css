@@ -12,6 +12,37 @@
   container-type: inline-size;
 }
 
+.block {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-5) var(--space-5) var(--space-5);
+}
+
+@media (min-width: 640px) {
+  .block {
+    padding: var(--space-6) var(--space-8);
+  }
+}
+
+.blockLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-1);
+  font-size: var(--text-2xs);
+  font-weight: 700;
+  letter-spacing: var(--tracking-caps-wide);
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.blockLabel::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--color-border-soft);
+}
+
 .row {
   display: grid;
   gap: var(--space-4);

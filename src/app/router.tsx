@@ -257,3 +257,16 @@ export const router = createBrowserRouter([
     }),
   },
 ])
+
+type LazyRoute = { path?: string; lazy?: (() => Promise<unknown>) | object; children?: LazyRoute[] }
+
+/**
+ * Downloads the code of every signed-in page in the background (after the first page has shown), so
+ * moving between pages doesn't wait for it. Each page's code is fetched once and cached by the browser.
+ */
+export function preloadAppPages() {
+  const shell = (router.routes as LazyRoute[]).find((route) => route.children?.some((child) => child.path === ROUTES.dashboard))
+  for (const route of shell?.children ?? []) {
+    if (typeof route.lazy === 'function') void route.lazy().catch(() => undefined)
+  }
+}

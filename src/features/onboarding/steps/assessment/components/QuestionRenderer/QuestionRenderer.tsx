@@ -1,19 +1,23 @@
+import { useState } from 'react'
 import { CheckPills } from '@/components/ui/CheckPills/CheckPills'
 import { ChoicePills } from '@/components/ui/ChoicePills/ChoicePills'
 import { controlClassName } from '@/components/ui/Field/fieldControl'
 import { cx } from '@/lib/cx'
 import { useAssessment } from '../../hooks/useAssessment'
 import { isStringList } from '../../model/evaluate'
-import { groupToOpen, isGroupShown, type FollowUpGroup } from '../../model/followUps'
+import { followUpProgress, groupToOpen, isGroupShown, type FollowUpGroup } from '../../model/followUps'
+import { isLongList, isRowQuestion } from '../../model/layout'
 import { questionIds } from '../../model/questionIds'
 import type { AnswerValue, Question, RepeatItem } from '../../model/types'
 import { BlockHeading } from '../BlockHeading/BlockHeading'
 import { DocumentUploader } from '../DocumentUploader/DocumentUploader'
 import { FollowUpList } from '../FollowUpList/FollowUpList'
+import { FollowUpPanels } from '../FollowUpPanels/FollowUpPanels'
 import { LongTextInput } from '../LongTextInput/LongTextInput'
 import { MeasurementInput } from '../MeasurementInput/MeasurementInput'
 import { NumberInput } from '../NumberInput/NumberInput'
-import { QuestionCard } from '../QuestionCard/QuestionCard'
+import { OptionPicker } from '../OptionPicker/OptionPicker'
+import { QuestionCard, type QuestionVariant } from '../QuestionCard/QuestionCard'
 import { RegistrationSummary } from '../RegistrationSummary/RegistrationSummary'
 import { RepeatGroupInput } from '../RepeatGroupInput/RepeatGroupInput'
 import { ScaleInput } from '../ScaleInput/ScaleInput'
@@ -36,25 +40,44 @@ const ERROR_TEXT: Partial<Record<Question['type'], string>> = {
 interface QuestionRendererProps {
   question: Question
   showError: boolean
-  /** Inside a window (follow-up questions): no card frame. */
-  flat?: boolean
+  /** `flat` inside a window, `compact` inside a block card (compact sections). */
+  variant?: QuestionVariant
   /** Follow-up questions that depend on this answer, answered in a window. */
   followUps?: readonly FollowUpGroup[]
   /** The guest tried to continue (marks unfinished follow-ups). */
   attempted?: boolean
   onOpenFollowUp?: (group: FollowUpGroup) => void
+  /** `window`: follow-ups open in a window (summary rows here); `inline`: they unfold here under the answer. */
+  followUpMode?: 'window' | 'inline'
 }
 
 /** Maps a template question to its control (architecture §4.4). */
 export function QuestionRenderer({
   question,
   showError,
-  flat = false,
+  variant = 'card',
   followUps = [],
   attempted = false,
   onOpenFollowUp,
+  followUpMode = 'window',
 }: QuestionRendererProps) {
   const { answers, setAnswer } = useAssessment()
+  // Unfinished follow-ups start unfolded, so what is still needed is in view.
+  const [openFollowUps, setOpenFollowUps] = useState<ReadonlySet<string>>(
+    () =>
+      new Set(
+        followUps
+          .filter((group) => isGroupShown(group, answers) && followUpProgress(group, answers).missing.length > 0)
+          .map((group) => group.key),
+      ),
+  )
+  const toggleFollowUp = (key: string) =>
+    setOpenFollowUps((current) => {
+      const next = new Set(current)
+      if (next.has(key)) next.delete(key)
+      else next.add(key)
+      return next
+    })
 
   if (question.type === 'registrationSummary') return <RegistrationSummary />
   if (question.type === 'heading') return <BlockHeading label={question.label} hint={question.hint} />
@@ -63,7 +86,7 @@ export function QuestionRenderer({
 
   if (question.type === 'documentUpload') {
     return (
-      <QuestionCard questionId={question.id} label={question.label} hint={question.hint} required={false}>
+      <QuestionCard questionId={question.id} label={question.label} hint={question.hint} required={false} variant={variant}>
         <DocumentUploader labelledBy={ids.label} />
       </QuestionCard>
     )
@@ -74,9 +97,11 @@ export function QuestionRenderer({
   /** Saves the answer and opens the window for follow-ups that this answer just brought in. */
   const answer = (next: AnswerValue) => {
     setAnswer(question.id, next)
-    if (!onOpenFollowUp || !followUps.length) return
+    if (!followUps.length) return
     const group = groupToOpen(followUps, answers, { ...answers, [question.id]: next })
-    if (group) onOpenFollowUp(group)
+    if (!group) return
+    if (followUpMode === 'inline') setOpenFollowUps((current) => new Set(current).add(group.key))
+    else onOpenFollowUp?.(group)
   }
   const describedBy = [question.hint && ids.hint, showError && ids.error].filter(Boolean).join(' ') || undefined
   const error = showError ? (ERROR_TEXT[question.type] ?? 'Please choose an answer.') : undefined
@@ -123,6 +148,19 @@ export function QuestionRenderer({
           />
         )
       case 'multiChoice':
+        if (variant === 'compact' && isLongList(question)) {
+          return (
+            <OptionPicker
+              name={question.id}
+              options={question.options}
+              value={isStringList(value) ? value : []}
+              onChange={(next) => answer(next.length ? next : null)}
+              labelledBy={ids.label}
+              describedBy={describedBy}
+              invalid={showError}
+            />
+          )
+        }
         return (
           <CheckPills
             name={question.id}
@@ -207,16 +245,28 @@ export function QuestionRenderer({
       why={question.why}
       required={question.required}
       error={error}
-      flat={flat}
+      variant={variant}
+      inline={isRowQuestion(question)}
+      footer={
+        followUps.length === 0 ? null : followUpMode === 'inline' ? (
+          <FollowUpPanels
+            groups={followUps.filter((group) => isGroupShown(group, answers))}
+            openKeys={openFollowUps}
+            onToggle={toggleFollowUp}
+            attempted={attempted}
+          />
+        ) : (
+          onOpenFollowUp && (
+            <FollowUpList
+              groups={followUps.filter((group) => isGroupShown(group, answers))}
+              attempted={attempted}
+              onOpen={onOpenFollowUp}
+            />
+          )
+        )
+      }
     >
       {control}
-      {onOpenFollowUp && followUps.length > 0 && (
-        <FollowUpList
-          groups={followUps.filter((group) => isGroupShown(group, answers))}
-          attempted={attempted}
-          onOpen={onOpenFollowUp}
-        />
-      )}
     </QuestionCard>
   )
 }

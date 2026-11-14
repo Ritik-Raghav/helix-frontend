@@ -37,3 +37,24 @@ export function questionRows(questions: readonly Question[]): Question[][] {
   }
   return rows
 }
+
+/** Sections shown in the compact layout: one card per block, short questions on one line, searchable long lists. */
+export const COMPACT_SECTIONS = new Set<string>([])
+
+/** Compact sections whose blocks fold up, one open at a time. */
+export const COLLAPSIBLE_SECTIONS = new Set(['medical-history'])
+
+const LONG_LIST = 8
+
+/** Compact layout: question and answer can share one line (yes/no, up to three short choices). */
+export function isRowQuestion(question: Question): boolean {
+  if (question.type === 'yesNo') return true
+  if (question.type === 'singleChoice' && question.layout !== 'scale') {
+    return question.options.length <= 3 && question.options.reduce((n, option) => n + option.label.length, 0) <= 30
+  }
+  return false
+}
+
+/** Compact layout: long multiple-choice lists get a search box and "Show all". */
+export const isLongList = (question: Question) =>
+  question.type === 'multiChoice' && question.options.filter((option) => !option.exclusive).length > LONG_LIST

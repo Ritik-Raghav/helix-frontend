@@ -1,0 +1,15 @@
+.more {
+  align-self: flex-start;
+  min-height: 2rem;
+  padding: 0;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-teal);
+  text-decoration: underline;
+  text-decoration-color: var(--color-gold);
+  text-underline-offset: 4px;
+}
+
+.more:hover {
+  color: var(--color-gold-hover);
+}

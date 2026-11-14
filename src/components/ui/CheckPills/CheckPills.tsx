@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { Check } from 'lucide-react'
 import { cx } from '@/lib/cx'
 import styles from './CheckPills.module.css'
@@ -17,6 +18,10 @@ interface CheckPillsProps {
   labelledBy: string
   describedBy?: string
   invalid?: boolean
+  /** Shows only some options (e.g. a search); ticked options always stay visible. Exclusivity still applies to all. */
+  isVisible?: (option: CheckOption) => boolean
+  /** Rendered between the options and the exclusive ones (e.g. "Show all"). */
+  afterOptions?: ReactNode
 }
 
 function toggle(options: readonly CheckOption[], selected: readonly string[], option: CheckOption): string[] {
@@ -27,8 +32,19 @@ function toggle(options: readonly CheckOption[], selected: readonly string[], op
 }
 
 /** Multiple choice as pills with a square check, so it reads differently from single choice. */
-export function CheckPills({ name, options, value, onChange, labelledBy, describedBy, invalid }: CheckPillsProps) {
-  const regular = options.filter((o) => !o.exclusive)
+export function CheckPills({
+  name,
+  options,
+  value,
+  onChange,
+  labelledBy,
+  describedBy,
+  invalid,
+  isVisible,
+  afterOptions,
+}: CheckPillsProps) {
+  const shown = (o: CheckOption) => !isVisible || value.includes(o.value) || isVisible(o)
+  const regular = options.filter((o) => !o.exclusive && shown(o))
   const exclusive = options.filter((o) => o.exclusive)
 
   const renderPill = (option: CheckOption) => {
@@ -60,7 +76,8 @@ export function CheckPills({ name, options, value, onChange, labelledBy, describ
       className={styles.group}
       data-invalid={invalid || undefined}
     >
-      <div className={styles.pills}>{regular.map(renderPill)}</div>
+      {regular.length > 0 && <div className={styles.pills}>{regular.map(renderPill)}</div>}
+      {afterOptions}
       {exclusive.length > 0 && <div className={cx(styles.pills, styles.exclusive)}>{exclusive.map(renderPill)}</div>}
     </div>
   )

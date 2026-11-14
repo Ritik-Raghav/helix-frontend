@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { ROUTES } from '@/config/routes'
 import { getMe, signOut as signOutRequest } from '@/features/auth/api/authApi'
 import type { AuthUser, MeResponse } from '@/features/auth/model/types'
+import { clearRemoteCache, setRemoteCacheOwner } from '@/hooks/useRemote'
 import { toApiError } from '@/lib/api/errors'
 
 type State = { status: 'checking' } | { status: 'signed-out' } | { status: 'error' } | { status: 'ready'; me: MeResponse }
@@ -19,7 +20,10 @@ export function useSessionLoader() {
   useEffect(() => {
     let active = true
     getMe()
-      .then((me) => active && setState({ status: 'ready', me }))
+      .then((me) => {
+        setRemoteCacheOwner(me.user.id)
+        if (active) setState({ status: 'ready', me })
+      })
       .catch((err: unknown) => {
         if (!active) return
         setState({ status: toApiError(err).status === 401 ? 'signed-out' : 'error' })
@@ -39,6 +43,7 @@ export function useSessionLoader() {
       await signOutRequest()
     } finally {
       sessionStorage.removeItem(ONBOARDING_CACHE_KEY)
+      clearRemoteCache()
       navigate(ROUTES.signIn, { replace: true })
     }
   }, [navigate])

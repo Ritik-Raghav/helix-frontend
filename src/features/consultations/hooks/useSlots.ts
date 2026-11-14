@@ -6,5 +6,7 @@ import { useRemote } from '@/hooks/useRemote'
 /** Free times for a new booking (programme) or for moving an existing consultation. */
 export function useSlots(query: { programme: ProgrammeCode } | { consultationId: string }) {
   const key = 'programme' in query ? query.programme : query.consultationId
-  return useRemote(() => getAvailableSlots(query, guestTimeZone()), key, "We couldn't load the available times.")
+  // Free times change constantly: never show a remembered list.
+  const failure = "We couldn't load the available times."
+  return useRemote(() => getAvailableSlots(query, guestTimeZone()), key, failure, failure, { remember: false })
 }

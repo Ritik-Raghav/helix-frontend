@@ -1,5 +1,6 @@
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Navigate, Outlet, ScrollRestoration, useLocation } from 'react-router-dom'
+import { preloadAppPages } from '@/app/router'
 import { RotateCcw } from 'lucide-react'
 import { HelixaEmblem } from '@/components/brand/HelixaEmblem'
 import { LegalFooter } from '@/components/layout/LegalFooter'
@@ -26,6 +27,18 @@ export function AppShell() {
     () => (state.status === 'ready' ? { user: state.me.user, onboarding: state.me.onboarding, signOut, updateUser } : null),
     [state, signOut, updateUser],
   )
+
+  // Once signed in and the first page is up, fetch the other pages' code while the browser is idle.
+  const ready = state.status === 'ready'
+  useEffect(() => {
+    if (!ready) return
+    if (!window.requestIdleCallback) {
+      const timer = window.setTimeout(preloadAppPages, 1200)
+      return () => window.clearTimeout(timer)
+    }
+    const handle = window.requestIdleCallback(preloadAppPages, { timeout: 2000 })
+    return () => window.cancelIdleCallback(handle)
+  }, [ready])
 
   if (state.status === 'checking') {
     return (

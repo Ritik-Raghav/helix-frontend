@@ -59,7 +59,7 @@ export function FollowUpDialog({ group, onClose }: FollowUpDialogProps) {
       {group && (
         <div className={styles.questions}>
           {visibleFollowUps(group, answers).map((question) => (
-            <QuestionRenderer key={question.id} question={question} showError={missing.includes(question.id)} flat />
+            <QuestionRenderer key={question.id} question={question} showError={missing.includes(question.id)} variant="flat" />
           ))}
         </div>
       )}

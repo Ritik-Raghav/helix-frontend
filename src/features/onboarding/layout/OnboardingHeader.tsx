@@ -5,6 +5,7 @@ import { ChevronRight } from 'lucide-react'
 import { HelixaEmblem } from '@/components/brand/HelixaEmblem'
 import { Wordmark } from '@/components/brand/Wordmark'
 import { ROUTES } from '@/config/routes'
+import { clearRemoteCache } from '@/hooks/useRemote'
 import { signOut } from '@/features/auth/api/authApi'
 import { useScrolled } from '@/hooks/useScrolled'
 import { EASE_OUT } from '@/lib/motion'
@@ -35,6 +36,7 @@ export function OnboardingHeader({ currentStepId, hasAccount }: OnboardingHeader
       // The session may already have ended; leaving is still the right outcome.
     } finally {
       sessionStorage.removeItem('helix.onboarding.completed')
+      clearRemoteCache()
       navigate(ROUTES.signIn, { replace: true })
     }
   }

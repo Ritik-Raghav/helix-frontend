@@ -34,11 +34,12 @@ function Practitioners({ state }: { state: ReturnType<typeof usePractitioners>['
   )
 }
 
-function Hub({ data }: { data: ConsultationsHub }) {
+type Directory = ReturnType<typeof usePractitioners>['state']
+
+function Hub({ data, directory }: { data: ConsultationsHub; directory: Directory }) {
   const now = useNow(1000)
   const { rules } = data
-  const directory = usePractitioners().state
-  // Until the profiles load, assume a programme is bookable; the booking page shows its own empty state.
+  // If the profiles failed to load, assume a programme is bookable; the booking page shows its own empty state.
   const bookable = (programme: string) =>
     directory.status !== 'ready' || directory.data.some((p) => p.programme === programme && p.bookable)
 
@@ -112,6 +113,9 @@ function Hub({ data }: { data: ConsultationsHub }) {
 /** G27: the guest's two consultation tracks and their history. */
 export function ConsultationsHubPage() {
   const { state, retry } = useConsultationsHub()
+  // Requested together with the hub (not after it), and the cards wait for both, so nothing switches once shown.
+  const directory = usePractitioners().state
+  const loading = state.status === 'loading' || (state.status === 'ready' && directory.status === 'loading')
 
   return (
     <motion.div className={styles.page} variants={stagger(0.1, 0.05)} initial="hidden" animate="visible">
@@ -127,7 +131,7 @@ export function ConsultationsHubPage() {
         </motion.p>
       </motion.header>
 
-      {state.status === 'loading' && (
+      {loading && (
         <div className={styles.tracks} aria-busy="true" aria-label="Loading your consultations">
           <Skeleton height="22rem" radius="lg" />
           <Skeleton height="22rem" radius="lg" />
@@ -143,7 +147,7 @@ export function ConsultationsHubPage() {
         </Reveal>
       )}
 
-      {state.status === 'ready' && <Hub data={state.data} />}
+      {state.status === 'ready' && !loading && <Hub data={state.data} directory={directory} />}
     </motion.div>
   )
 }

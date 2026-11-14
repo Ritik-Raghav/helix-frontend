@@ -7,7 +7,7 @@ export const useSchedule = (start: Date, end: Date) =>
 export const useScheduleItem = (id: string) =>
   useRemote(
     () => getScheduleItem(id),
-    id,
+    `schedule:${id}`,
     "We couldn't load this appointment.",
     "We couldn't find that appointment.",
   )
