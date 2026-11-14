@@ -5,6 +5,30 @@
   min-width: 0;
 }
 
+.questions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  container-type: inline-size;
+}
+
+.row {
+  display: grid;
+  gap: var(--space-4);
+}
+
+/* Two compact questions share a row once the column is wide enough (fewer screens to scroll). */
+@container (min-width: 44rem) {
+  .row[data-pair] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
+  .row[data-pair] h3 {
+    font-size: 1.25rem;
+  }
+}
+
 .header {
   display: flex;
   flex-direction: column;

@@ -1,0 +1,12 @@
+.questions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.note {
+  margin-right: auto;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-urgent);
+}

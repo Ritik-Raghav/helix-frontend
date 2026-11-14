@@ -8,8 +8,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0;
-  min-height: 2.75rem;
-  padding: 0 var(--space-5);
+  min-height: 2.5rem;
+  padding: 0 var(--space-4);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-pill);
   background: var(--color-ivory-soft);

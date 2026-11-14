@@ -47,6 +47,23 @@
 
 .sections {
   min-width: 0;
+  container-type: inline-size;
+}
+
+.pair {
+  display: grid;
+  gap: var(--space-5);
+}
+
+/* Smaller sections sit side by side once there is room, so the page is shorter. */
+@container (min-width: 44rem) {
+  .pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pair > * {
+    height: 100%;
+  }
 }
 
 @media (min-width: 1180px) {

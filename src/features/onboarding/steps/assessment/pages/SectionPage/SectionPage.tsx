@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { Hourglass, Lock } from 'lucide-react'
@@ -6,11 +6,14 @@ import { Reveal } from '@/components/motion/Reveal'
 import { Card } from '@/components/ui/Card/Card'
 import { ROUTES } from '@/config/routes'
 import { EASE_OUT, stagger } from '@/lib/motion'
+import { FollowUpDialog } from '../../components/FollowUpDialog/FollowUpDialog'
 import { QuestionRenderer } from '../../components/QuestionRenderer/QuestionRenderer'
 import { SectionActions } from '../../components/SectionActions/SectionActions'
 import { UrgentSafetyNotice } from '../../components/UrgentSafetyNotice/UrgentSafetyNotice'
 import { useAssessment } from '../../hooks/useAssessment'
 import { isVisible, missingRequired } from '../../model/evaluate'
+import { followUpGroups, followUpIds, type FollowUpGroup } from '../../model/followUps'
+import { questionRows } from '../../model/layout'
 import { questionIds } from '../../model/questionIds'
 import { sectionSafetyRules } from '../../model/safety'
 import { REVIEW_SECTION_ID, sectionNeighbours, sectionPath } from '../../model/sections'
@@ -45,8 +48,13 @@ function SectionView({ section }: { section: AssessmentSection }) {
   const { template, answers, completeSection } = useAssessment()
   const [attempted, setAttempted] = useState(false)
   const { index, previous, next } = sectionNeighbours(template, section.id)
+  const [openGroup, setOpenGroup] = useState<FollowUpGroup | null>(null)
+  const groups = useMemo(() => followUpGroups(section), [section])
+  const inWindows = useMemo(() => followUpIds(groups), [groups])
   const missing = attempted ? missingRequired(section, answers) : []
-  const visibleQuestions = section.questions.filter((q) => isVisible(q, answers))
+  const visibleQuestions = section.questions.filter((q) => isVisible(q, answers) && !inWindows.has(q.id))
+  const parentOf = (questionId: string) =>
+    groups.find((group) => group.questions.some((question) => question.id === questionId))?.parentId ?? questionId
   const urgentRules = sectionSafetyRules(template, section, answers)
 
   const goBack = () => navigate(previous ? sectionPath(previous.id) : ROUTES.onboarding.consent)
@@ -58,7 +66,7 @@ function SectionView({ section }: { section: AssessmentSection }) {
       // Motion restores the scroll position while measuring the error messages'
       // height animation, which would cancel a scroll started now.
       window.setTimeout(() => {
-        const first = document.getElementById(questionIds(stillMissing[0]).card)
+        const first = document.getElementById(questionIds(parentOf(stillMissing[0]!)).card)
         first?.querySelector<HTMLElement>('input, textarea')?.focus({ preventScroll: true })
         first?.scrollIntoView({ behavior: 'smooth', block: 'start' })
       }, SCROLL_AFTER_MEASURE_MS)
@@ -101,15 +109,30 @@ function SectionView({ section }: { section: AssessmentSection }) {
       <UrgentSafetyNotice rules={urgentRules} />
 
       {visibleQuestions.length ? (
-        visibleQuestions.map((question) => (
-          <QuestionRenderer key={question.id} question={question} showError={missing.includes(question.id)} />
-        ))
+        <div className={styles.questions}>
+          {questionRows(visibleQuestions).map((row) => (
+            <div key={row[0]!.id} className={styles.row} data-pair={row.length > 1 || undefined}>
+              {row.map((question) => (
+                <QuestionRenderer
+                  key={question.id}
+                  question={question}
+                  showError={missing.includes(question.id)}
+                  followUps={groups.filter((group) => group.parentId === question.id)}
+                  attempted={attempted}
+                  onOpenFollowUp={setOpenGroup}
+                />
+              ))}
+            </div>
+          ))}
+        </div>
       ) : (
         <Card tone="ivory" className={styles.pending}>
           <Hourglass size={20} strokeWidth={1.5} className={styles.pendingIcon} aria-hidden />
           <p>This section is being prepared. You can continue for now.</p>
         </Card>
       )}
+
+      <FollowUpDialog group={openGroup} onClose={() => setOpenGroup(null)} />
 
       <SectionActions
         onBack={goBack}

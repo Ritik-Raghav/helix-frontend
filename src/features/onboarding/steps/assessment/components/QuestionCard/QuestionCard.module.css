@@ -6,6 +6,22 @@
   transition: border-color var(--duration-base) var(--ease-out);
 }
 
+.flat {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-5) 0 0;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.flat:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
 .card[data-invalid] {
   border-color: rgba(165, 70, 60, 0.45);
 }
@@ -51,7 +67,7 @@
 }
 
 .control {
-  margin-top: var(--space-5);
+  margin-top: var(--space-4);
 }
 
 .error {

@@ -72,17 +72,23 @@ export function ProfilePage() {
               }}
             />
             <AddressBook addresses={profile.state.data.addresses} onSaved={replace} />
-            <RouteCard route={profile.state.data.route} onChanged={replace} />
+            <div className={styles.pair}>
+              <RouteCard route={profile.state.data.route} onChanged={replace} />
+              <SharingList
+                sharing={profile.state.data.sharing}
+                ringShared={ring.state.status === 'ready' && ring.state.data.state !== 'no_order' ? ring.state.data.shared : null}
+              />
+            </div>
             <ConsentList />
-            <SharingList
-              sharing={profile.state.data.sharing}
-              ringShared={ring.state.status === 'ready' && ring.state.data.state !== 'no_order' ? ring.state.data.shared : null}
-            />
-            <NotificationSettings channels={profile.state.data.notifications} onSaved={replace} />
-            <DeviceCard ring={ring.state} onChanged={ring.replace} onRetry={ring.retry} />
+            <div className={styles.pair}>
+              <NotificationSettings channels={profile.state.data.notifications} onSaved={replace} />
+              <DeviceCard ring={ring.state} onChanged={ring.replace} onRetry={ring.retry} />
+            </div>
             <SecurityPanel />
-            <DataExport request={profile.state.data.requests.export} onRequested={replace} />
-            <CloseAccount request={profile.state.data.requests.closure} onChanged={replace} />
+            <div className={styles.pair}>
+              <DataExport request={profile.state.data.requests.export} onRequested={replace} />
+              <CloseAccount request={profile.state.data.requests.closure} onChanged={replace} />
+            </div>
             <HelpCard onSignOut={() => void signOut()} />
           </div>
         </div>

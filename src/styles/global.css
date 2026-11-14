@@ -17,6 +17,16 @@ html {
   text-size-adjust: 100%;
 }
 
+/* Compact type on laptops and desktops (client request, 2026-11): every rem-based size (text, headings,
+   spacing, controls) is about 6% smaller from 1024px. Phones and tablets keep 16px so form fields
+   never trigger iOS zoom and touch targets stay comfortable. A percentage respects the browser's own
+   text-size setting. */
+@media (min-width: 1024px) {
+  html {
+    font-size: 93.75%;
+  }
+}
+
 body {
   min-height: 100svh;
   background: var(--color-ivory);

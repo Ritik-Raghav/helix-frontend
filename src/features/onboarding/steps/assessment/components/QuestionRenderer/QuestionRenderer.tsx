@@ -4,10 +4,12 @@ import { controlClassName } from '@/components/ui/Field/fieldControl'
 import { cx } from '@/lib/cx'
 import { useAssessment } from '../../hooks/useAssessment'
 import { isStringList } from '../../model/evaluate'
+import type { FollowUpGroup } from '../../model/followUps'
 import { questionIds } from '../../model/questionIds'
 import type { Question, RepeatItem } from '../../model/types'
 import { BlockHeading } from '../BlockHeading/BlockHeading'
 import { DocumentUploader } from '../DocumentUploader/DocumentUploader'
+import { FollowUpList } from '../FollowUpList/FollowUpList'
 import { LongTextInput } from '../LongTextInput/LongTextInput'
 import { MeasurementInput } from '../MeasurementInput/MeasurementInput'
 import { NumberInput } from '../NumberInput/NumberInput'
@@ -34,10 +36,24 @@ const ERROR_TEXT: Partial<Record<Question['type'], string>> = {
 interface QuestionRendererProps {
   question: Question
   showError: boolean
+  /** Inside a window (follow-up questions): no card frame. */
+  flat?: boolean
+  /** Multiple choice only: follow-up questions per option, answered in a window. */
+  followUps?: readonly FollowUpGroup[]
+  /** The guest tried to continue (marks unfinished follow-ups). */
+  attempted?: boolean
+  onOpenFollowUp?: (group: FollowUpGroup) => void
 }
 
 /** Maps a template question to its control (architecture §4.4). */
-export function QuestionRenderer({ question, showError }: QuestionRendererProps) {
+export function QuestionRenderer({
+  question,
+  showError,
+  flat = false,
+  followUps = [],
+  attempted = false,
+  onOpenFollowUp,
+}: QuestionRendererProps) {
   const { answers, setAnswer } = useAssessment()
 
   if (question.type === 'registrationSummary') return <RegistrationSummary />
@@ -98,18 +114,34 @@ export function QuestionRenderer({ question, showError }: QuestionRendererProps)
             invalid={showError}
           />
         )
-      case 'multiChoice':
+      case 'multiChoice': {
+        const selected = isStringList(value) ? value : []
         return (
-          <CheckPills
-            name={question.id}
-            options={question.options}
-            value={isStringList(value) ? value : []}
-            onChange={(next) => setAnswer(question.id, next.length ? next : null)}
-            labelledBy={ids.label}
-            describedBy={describedBy}
-            invalid={showError}
-          />
+          <>
+            <CheckPills
+              name={question.id}
+              options={question.options}
+              value={selected}
+              onChange={(next) => {
+                setAnswer(question.id, next.length ? next : null)
+                const added = next.find((option) => !selected.includes(option))
+                const group = added ? followUps.find((item) => item.option === added) : undefined
+                if (group) onOpenFollowUp?.(group)
+              }}
+              labelledBy={ids.label}
+              describedBy={describedBy}
+              invalid={showError}
+            />
+            {onOpenFollowUp && (
+              <FollowUpList
+                groups={followUps.filter((group) => selected.includes(group.option))}
+                attempted={attempted}
+                onOpen={onOpenFollowUp}
+              />
+            )}
+          </>
         )
+      }
       case 'longText':
         return (
           <LongTextInput
@@ -183,6 +215,7 @@ export function QuestionRenderer({ question, showError }: QuestionRendererProps)
       why={question.why}
       required={question.required}
       error={error}
+      flat={flat}
     >
       {control}
     </QuestionCard>

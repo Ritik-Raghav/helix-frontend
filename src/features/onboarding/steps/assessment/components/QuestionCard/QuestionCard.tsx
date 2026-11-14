@@ -15,16 +15,19 @@ interface QuestionCardProps {
   required: boolean
   /** Shown when the guest tried to continue without answering. */
   error?: string
+  /** Inside a window: no card frame, separated by a hairline. */
+  flat?: boolean
   children: ReactNode
 }
 
 /** One question per card (PRD G06-B): label, required/optional tag, hint, "Why we ask this". */
-export function QuestionCard({ questionId, label, hint, why, required, error, children }: QuestionCardProps) {
+export function QuestionCard({ questionId, label, hint, why, required, error, flat = false, children }: QuestionCardProps) {
   const [whyOpen, setWhyOpen] = useState(false)
   const ids = questionIds(questionId)
+  const Frame = flat ? 'section' : Card
 
   return (
-    <Card id={ids.card} className={styles.card} data-invalid={error ? true : undefined}>
+    <Frame id={ids.card} className={flat ? styles.flat : styles.card} data-invalid={error ? true : undefined}>
       <div className={styles.header}>
         <h3 id={ids.label} className={styles.label}>
           {label}
@@ -75,6 +78,6 @@ export function QuestionCard({ questionId, label, hint, why, required, error, ch
           </Collapse>
         </div>
       )}
-    </Card>
+    </Frame>
   )
 }

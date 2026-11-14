@@ -10,14 +10,14 @@
 .main {
   flex: 1;
   width: 100%;
-  max-width: 47rem;
+  max-width: 58rem;
   margin: 0 auto;
-  padding: var(--space-10) var(--space-5) var(--space-12);
+  padding: var(--space-8) var(--space-5) var(--space-12);
 }
 
 .footer {
   width: 100%;
-  max-width: 47rem;
+  max-width: 58rem;
   margin: 0 auto;
   padding-left: var(--space-5);
   padding-right: var(--space-5);
@@ -26,7 +26,7 @@
 
 @media (min-width: 640px) {
   .main {
-    padding: var(--space-12) var(--space-10) var(--space-16);
+    padding: var(--space-10) var(--space-10) var(--space-12);
   }
 
   .footer {
@@ -35,9 +35,9 @@
   }
 }
 
-/* Steps with side-by-side choices (e.g. Route) opt into a wider column by
-   rendering `data-width="wide"` on their root. */
+/* Steps with side-by-side content (Route, Consent, Assessment, Diagnostics) opt into a wider
+   column by rendering `data-width="wide"` on their root, so guests scroll less. */
 .layout:has([data-width='wide']) .main,
 .layout:has([data-width='wide']) .footer {
-  max-width: 62rem;
+  max-width: 84rem;
 }

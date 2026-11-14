@@ -83,7 +83,7 @@
 
 /* ---------- Sizes ---------- */
 .md {
-  min-height: 3.25rem;
+  min-height: 3rem;
   padding: 0 var(--space-6);
   font-size: var(--text-sm);
 }
