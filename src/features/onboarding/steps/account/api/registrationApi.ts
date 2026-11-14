@@ -1,3 +1,4 @@
+import { clearCachedMe } from '@/features/app/session/meCache'
 import { apiClient } from '@/lib/api/client'
 import type { AuthUser } from '@/features/auth/model/types'
 import type {
@@ -10,6 +11,7 @@ import type {
 
 /** POST /api/auth/sign-up: creates an unverified account and sends both codes. */
 export async function signUp(body: SignUpRequest): Promise<SignUpResponse> {
+  clearCachedMe()
   const { data } = await apiClient.post<SignUpResponse>('/auth/sign-up', body)
   return data
 }

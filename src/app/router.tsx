@@ -1,8 +1,13 @@
-import { createBrowserRouter, Navigate } from 'react-router-dom'
+import { createBrowserRouter, Navigate, type RouteObject } from 'react-router-dom'
 import { ROUTES } from '@/config/routes'
+import { RouteErrorPage } from '@/pages/RouteErrorPage/RouteErrorPage'
+
+/** Every top-level route shows the HELIXA error page (and recovers from a stale build) instead of the default. */
+const withErrorPage = (routes: RouteObject[]): RouteObject[] =>
+  routes.map((route) => ({ errorElement: <RouteErrorPage />, ...route }))
 
 // Each page is loaded on demand so every screen ships as its own chunk.
-export const router = createBrowserRouter([
+export const router = createBrowserRouter(withErrorPage([
   { path: ROUTES.root, element: <Navigate to={ROUTES.signIn} replace /> },
   {
     path: ROUTES.signIn,
@@ -256,7 +261,7 @@ export const router = createBrowserRouter([
       Component: (await import('@/pages/NotFoundPage/NotFoundPage')).NotFoundPage,
     }),
   },
-])
+]))
 
 type LazyRoute = { path?: string; lazy?: (() => Promise<unknown>) | object; children?: LazyRoute[] }
 
