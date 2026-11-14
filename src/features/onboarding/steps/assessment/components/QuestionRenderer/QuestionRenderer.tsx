@@ -4,9 +4,9 @@ import { controlClassName } from '@/components/ui/Field/fieldControl'
 import { cx } from '@/lib/cx'
 import { useAssessment } from '../../hooks/useAssessment'
 import { isStringList } from '../../model/evaluate'
-import type { FollowUpGroup } from '../../model/followUps'
+import { groupToOpen, isGroupShown, type FollowUpGroup } from '../../model/followUps'
 import { questionIds } from '../../model/questionIds'
-import type { Question, RepeatItem } from '../../model/types'
+import type { AnswerValue, Question, RepeatItem } from '../../model/types'
 import { BlockHeading } from '../BlockHeading/BlockHeading'
 import { DocumentUploader } from '../DocumentUploader/DocumentUploader'
 import { FollowUpList } from '../FollowUpList/FollowUpList'
@@ -38,7 +38,7 @@ interface QuestionRendererProps {
   showError: boolean
   /** Inside a window (follow-up questions): no card frame. */
   flat?: boolean
-  /** Multiple choice only: follow-up questions per option, answered in a window. */
+  /** Follow-up questions that depend on this answer, answered in a window. */
   followUps?: readonly FollowUpGroup[]
   /** The guest tried to continue (marks unfinished follow-ups). */
   attempted?: boolean
@@ -70,6 +70,14 @@ export function QuestionRenderer({
   }
 
   const value = answers[question.id] ?? null
+
+  /** Saves the answer and opens the window for follow-ups that this answer just brought in. */
+  const answer = (next: AnswerValue) => {
+    setAnswer(question.id, next)
+    if (!onOpenFollowUp || !followUps.length) return
+    const group = groupToOpen(followUps, answers, { ...answers, [question.id]: next })
+    if (group) onOpenFollowUp(group)
+  }
   const describedBy = [question.hint && ids.hint, showError && ids.error].filter(Boolean).join(' ') || undefined
   const error = showError ? (ERROR_TEXT[question.type] ?? 'Please choose an answer.') : undefined
 
@@ -80,7 +88,7 @@ export function QuestionRenderer({
           <input
             className={cx(controlClassName, styles.text)}
             value={typeof value === 'string' ? value : ''}
-            onChange={(event) => setAnswer(question.id, event.target.value)}
+            onChange={(event) => answer(event.target.value)}
             maxLength={question.maxLength}
             placeholder={question.placeholder}
             autoComplete={question.autoComplete ?? 'off'}
@@ -96,7 +104,7 @@ export function QuestionRenderer({
               name={question.id}
               options={question.options}
               value={typeof value === 'string' ? value : null}
-              onChange={(next) => setAnswer(question.id, next)}
+              onChange={(next) => answer(next)}
               labelledBy={ids.label}
               describedBy={describedBy}
               invalid={showError}
@@ -108,45 +116,29 @@ export function QuestionRenderer({
             name={question.id}
             options={question.options}
             value={typeof value === 'string' ? value : null}
-            onChange={(next) => setAnswer(question.id, next)}
+            onChange={(next) => answer(next)}
             labelledBy={ids.label}
             describedBy={describedBy}
             invalid={showError}
           />
         )
-      case 'multiChoice': {
-        const selected = isStringList(value) ? value : []
+      case 'multiChoice':
         return (
-          <>
-            <CheckPills
-              name={question.id}
-              options={question.options}
-              value={selected}
-              onChange={(next) => {
-                setAnswer(question.id, next.length ? next : null)
-                const added = next.find((option) => !selected.includes(option))
-                const group = added ? followUps.find((item) => item.option === added) : undefined
-                if (group) onOpenFollowUp?.(group)
-              }}
-              labelledBy={ids.label}
-              describedBy={describedBy}
-              invalid={showError}
-            />
-            {onOpenFollowUp && (
-              <FollowUpList
-                groups={followUps.filter((group) => selected.includes(group.option))}
-                attempted={attempted}
-                onOpen={onOpenFollowUp}
-              />
-            )}
-          </>
+          <CheckPills
+            name={question.id}
+            options={question.options}
+            value={isStringList(value) ? value : []}
+            onChange={(next) => answer(next.length ? next : null)}
+            labelledBy={ids.label}
+            describedBy={describedBy}
+            invalid={showError}
+          />
         )
-      }
       case 'longText':
         return (
           <LongTextInput
             value={typeof value === 'string' ? value : ''}
-            onChange={(next) => setAnswer(question.id, next)}
+            onChange={(next) => answer(next)}
             maxLength={question.maxLength}
             placeholder={question.placeholder}
             labelledBy={ids.label}
@@ -163,7 +155,7 @@ export function QuestionRenderer({
             maxItems={question.maxItems}
             fields={question.fields}
             value={Array.isArray(value) ? (value as RepeatItem[]) : []}
-            onChange={(next) => setAnswer(question.id, next)}
+            onChange={(next) => answer(next)}
             showErrors={showError}
           />
         )
@@ -173,7 +165,7 @@ export function QuestionRenderer({
             name={question.id}
             options={YES_NO}
             value={typeof value === 'boolean' ? value : null}
-            onChange={(next) => setAnswer(question.id, next)}
+            onChange={(next) => answer(next)}
             labelledBy={ids.label}
             describedBy={describedBy}
             invalid={showError}
@@ -183,7 +175,7 @@ export function QuestionRenderer({
         return (
           <NumberInput
             value={typeof value === 'number' ? value : null}
-            onChange={(next) => setAnswer(question.id, next)}
+            onChange={(next) => answer(next)}
             min={question.min}
             max={question.max}
             step={question.step}
@@ -198,7 +190,7 @@ export function QuestionRenderer({
           <MeasurementInput
             measure={question.measure}
             value={typeof value === 'number' ? value : null}
-            onChange={(next) => setAnswer(question.id, next)}
+            onChange={(next) => answer(next)}
             labelledBy={ids.label}
             describedBy={describedBy}
             invalid={showError}
@@ -218,6 +210,13 @@ export function QuestionRenderer({
       flat={flat}
     >
       {control}
+      {onOpenFollowUp && followUps.length > 0 && (
+        <FollowUpList
+          groups={followUps.filter((group) => isGroupShown(group, answers))}
+          attempted={attempted}
+          onOpen={onOpenFollowUp}
+        />
+      )}
     </QuestionCard>
   )
 }

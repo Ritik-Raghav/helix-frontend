@@ -36,8 +36,10 @@ export function FollowUpDialog({ group, onClose }: FollowUpDialogProps) {
       open={Boolean(group)}
       onClose={close}
       eyebrow="A few more details"
-      title={group?.optionLabel ?? ''}
-      description="Your answers save as you go."
+      title={group?.title ?? ''}
+      description={
+        group?.kind === 'answer' ? `You answered “${group.rowLabel}”. Your answers save as you go.` : 'Your answers save as you go.'
+      }
       footer={
         <>
           {missing.length > 0 && (

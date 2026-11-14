@@ -23,9 +23,9 @@ export function FollowUpList({ groups, attempted, onOpen }: FollowUpListProps) {
         const state = complete ? 'done' : attempted && missing.length ? 'error' : 'todo'
         const Icon = state === 'done' ? CircleCheck : state === 'error' ? CircleAlert : PencilLine
         return (
-          <li key={`${group.parentId}:${group.option}`} className={styles.row} data-state={state}>
+          <li key={group.key} className={styles.row} data-state={state}>
             <Icon size={16} strokeWidth={1.8} className={styles.icon} aria-hidden />
-            <span className={styles.label}>{group.optionLabel}</span>
+            <span className={styles.label}>{group.rowLabel}</span>
             <span className={styles.status}>
               {complete
                 ? `${answered} of ${total} answered`
@@ -39,7 +39,7 @@ export function FollowUpList({ groups, attempted, onOpen }: FollowUpListProps) {
               type="button"
               className={styles.edit}
               onClick={() => onOpen(group)}
-              aria-label={`${complete ? 'Edit' : 'Add'} details for ${group.optionLabel}`}
+              aria-label={`${complete ? 'Edit' : 'Add'} details for ${group.rowLabel}`}
             >
               {complete ? 'Edit' : 'Add'}
             </button>
