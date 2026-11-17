@@ -64,6 +64,9 @@ export function VideoVisitPage() {
   const [micOn, setMicOn] = useState(true)
   const [cameraOn, setCameraOn] = useState(true)
   const [attempt, setAttempt] = useState(0)
+  const [network, setNetwork] = useState<'ok' | 'reconnecting' | 'poor'>('ok')
+  // Whether the practitioner's camera is reaching us; also re-renders so the <video> gets the new stream.
+  const [remoteVideo, setRemoteVideo] = useState(false)
   const sessionRef = useRef<VideoSession | null>(null)
   const streamRef = useRef<MediaStream | null>(null)
   const selfRef = useRef<HTMLVideoElement>(null)
@@ -88,10 +91,19 @@ export function VideoVisitPage() {
       const session = createVideoSession(joined.video)
       sessionRef.current = session
       setLive(session.live)
+      let practitionerHere = false
+      let ready = false
       unsubscribe = session.on((event) => {
-        if (event === 'practitioner-joined') setPhase({ kind: 'live' })
-        if (event === 'practitioner-left') setPhase({ kind: 'waiting' })
+        if (event === 'practitioner-joined' || event === 'practitioner-left') {
+          practitionerHere = event === 'practitioner-joined'
+          if (ready) setPhase({ kind: practitionerHere ? 'live' : 'waiting' })
+        }
         if (event === 'disconnected') setPhase({ kind: 'connection' })
+        if (event === 'ended') setPhase({ kind: 'ended' })
+        if (event === 'media-changed') setRemoteVideo(Boolean(session.remoteStream()))
+        if (event === 'reconnecting') setNetwork('reconnecting')
+        if (event === 'reconnected') setNetwork('ok')
+        if (event === 'poor-connection') setNetwork('poor')
       })
 
       try {
@@ -113,12 +125,15 @@ export function VideoVisitPage() {
       } catch (err) {
         if (!cancelled) setMediaProblem(err instanceof MediaAccessError ? err.problem : 'unknown')
       }
-      if (!cancelled) setPhase({ kind: 'waiting' })
+      ready = true
+      if (!cancelled) setPhase({ kind: practitionerHere ? 'live' : 'waiting' })
     }
 
     void start()
     return () => {
       cancelled = true
+      setNetwork('ok')
+      setRemoteVideo(false)
       unsubscribe?.()
       sessionRef.current?.disconnect()
       sessionRef.current = null
@@ -217,7 +232,20 @@ export function VideoVisitPage() {
 
       <motion.section className={styles.stage} variants={fadeUp} aria-label="Video">
         {phase.kind === 'live' ? (
-          <video ref={remoteRef} className={styles.remote} autoPlay playsInline aria-label={`${practitioner}'s video`} />
+          <>
+            <video ref={remoteRef} className={styles.remote} autoPlay playsInline aria-label={`${practitioner}'s video`} />
+            {!remoteVideo && (
+              <div className={styles.overlay}>
+                {consultation?.practitioner?.photoUrl ? (
+                  <PractitionerAvatar photoUrl={consultation.practitioner.photoUrl} size="lg" className={styles.portrait} />
+                ) : (
+                  <HelixaEmblem className={styles.emblem} />
+                )}
+                <p className={styles.overlayTitle}>{practitioner} is here</p>
+                <p className={styles.overlayText}>Their camera is off. You can still hear each other.</p>
+              </div>
+            )}
+          </>
         ) : (
           <div className={styles.overlay}>
             {phase.kind === 'connection' ? (
@@ -266,6 +294,13 @@ export function VideoVisitPage() {
               </>
             )}
           </div>
+        )}
+
+        {network !== 'ok' && phase.kind !== 'ended' && phase.kind !== 'connection' && (
+          <span className={styles.network} role="status">
+            <WifiOff size={14} aria-hidden />
+            {network === 'reconnecting' ? 'Reconnecting…' : 'Weak connection'}
+          </span>
         )}
 
         {phase.kind !== 'ended' && (

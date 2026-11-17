@@ -1,8 +1,19 @@
 import type { VideoCredentials } from '../model/types'
+import { createChimeSession } from './chimeSession'
 
-export type SessionEvent = 'practitioner-joined' | 'practitioner-left' | 'disconnected' | 'reconnecting' | 'reconnected'
+export type SessionEvent =
+  | 'practitioner-joined'
+  | 'practitioner-left'
+  | 'disconnected'
+  | 'reconnecting'
+  | 'reconnected'
+  | 'poor-connection'
+  /** The other side's video started, changed or stopped. */
+  | 'media-changed'
+  /** The practitioner closed the meeting. */
+  | 'ended'
 
-/** What the visit page needs from a video provider. Vonage implements the same contract later. */
+/** What the visit page needs from a video provider: the development stand-in or Amazon Chime SDK. */
 export interface VideoSession {
   readonly provider: VideoCredentials['provider']
   /** True when a real call can happen (false in development mode). */
@@ -43,6 +54,6 @@ function createDevSession(): VideoSession {
 }
 
 export function createVideoSession(credentials: VideoCredentials): VideoSession {
-  if (credentials.provider === 'dev') return createDevSession()
-  throw new Error(`Video provider "${credentials.provider}" is not connected yet.`)
+  if (credentials.provider === 'chime') return createChimeSession(credentials, 'practitioner-')
+  return createDevSession()
 }

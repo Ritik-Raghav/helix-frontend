@@ -84,13 +84,14 @@ export interface AvailableSlots {
   days: SlotDay[]
 }
 
-export interface VideoCredentials {
-  /** "dev" until the Vonage Video account is connected. */
-  provider: 'dev' | 'vonage'
-  roomId: string
-  applicationId: string | null
-  token: string | null
+/** Amazon Chime SDK meeting and attendee, passed as-is to the browser SDK. */
+export interface ChimeJoinInfo {
+  meeting: Record<string, unknown> & { MeetingId: string; MediaRegion: string }
+  attendee: { AttendeeId: string; ExternalUserId: string; JoinToken: string }
 }
+
+/** "dev" keeps the guest in a local waiting room; "chime" joins the real Amazon Chime SDK meeting. */
+export type VideoCredentials = { provider: 'dev'; roomId: string } | ({ provider: 'chime'; roomId: string } & ChimeJoinInfo)
 
 export interface JoinResponse {
   consultation: ConsultationDetail

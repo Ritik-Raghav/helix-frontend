@@ -148,6 +148,24 @@
   color: var(--color-text-on-teal);
 }
 
+/* Network notice over the call: reconnecting or a weak connection. */
+.network {
+  position: absolute;
+  top: var(--space-4);
+  left: var(--space-4);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-teal) 70%, transparent);
+  backdrop-filter: blur(8px);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-text-on-teal);
+}
+
 .controls {
   position: absolute;
   bottom: var(--space-5);
