@@ -100,6 +100,12 @@ export function VideoVisitPage() {
         }
         if (event === 'disconnected') setPhase({ kind: 'connection' })
         if (event === 'ended') setPhase({ kind: 'ended' })
+        if (event === 'elsewhere') {
+          setPhase({
+            kind: 'blocked',
+            message: 'Your visit is now open in another tab or on another device. Close this one, or reload it to continue here.',
+          })
+        }
         if (event === 'media-changed') setRemoteVideo(Boolean(session.remoteStream()))
         if (event === 'reconnecting') setNetwork('reconnecting')
         if (event === 'reconnected') setNetwork('ok')
@@ -108,7 +114,8 @@ export function VideoVisitPage() {
 
       try {
         await session.connect()
-      } catch {
+      } catch (err) {
+        console.warn('[video] could not connect', err)
         if (!cancelled) setPhase({ kind: 'connection' })
         return
       }

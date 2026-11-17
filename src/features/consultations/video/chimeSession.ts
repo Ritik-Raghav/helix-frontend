@@ -26,6 +26,9 @@ export function createChimeSession(join: ChimeJoinInfo, remotePrefix: string): V
     live: true,
 
     async connect() {
+      // The SDK refers to Node's `global`, which browsers don't have.
+      const scope = globalThis as typeof globalThis & { global?: typeof globalThis }
+      scope.global ??= globalThis
       const sdk = await import('amazon-chime-sdk-js')
       const logger = new sdk.ConsoleLogger('helixa-visit', sdk.LogLevel.WARN)
       const devices = new sdk.DefaultDeviceController(logger)
@@ -59,9 +62,14 @@ export function createChimeSession(join: ChimeJoinInfo, remotePrefix: string): V
           },
           audioVideoDidStop(status: MeetingSessionStatus) {
             window.clearTimeout(timer)
-            if (!started) reject(new Error(`The call could not start (${status.statusCode()}).`))
+            const code = status.statusCode()
+            const reason = sdk.MeetingSessionStatusCode[code] ?? String(code)
+            if (!leaving) console.warn(`[video] call stopped: ${reason}`)
+            if (!started) reject(new Error(`The call could not start (${reason}).`))
             if (leaving) return
-            emit(status.statusCode() === sdk.MeetingSessionStatusCode.MeetingEnded ? 'ended' : 'disconnected')
+            if (code === sdk.MeetingSessionStatusCode.MeetingEnded) emit('ended')
+            else if (code === sdk.MeetingSessionStatusCode.AudioJoinedFromAnotherDevice) emit('elsewhere')
+            else emit('disconnected')
           },
           videoTileDidUpdate(tile: VideoTileState) {
             if (tile.localTile || tile.isContent || !isRemote(tile.boundExternalUserId) || tile.tileId === null) return

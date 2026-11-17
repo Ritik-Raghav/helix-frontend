@@ -12,6 +12,8 @@ export type SessionEvent =
   | 'media-changed'
   /** The practitioner closed the meeting. */
   | 'ended'
+  /** The same guest joined from another tab or device, which took over the call. */
+  | 'elsewhere'
 
 /** What the visit page needs from a video provider: the development stand-in or Amazon Chime SDK. */
 export interface VideoSession {
