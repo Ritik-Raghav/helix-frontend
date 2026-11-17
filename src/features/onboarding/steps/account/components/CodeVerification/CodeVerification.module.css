@@ -1,4 +1,5 @@
 .block {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
@@ -10,7 +11,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-2) var(--space-3);
+  gap: var(--space-2) var(--space-4);
 }
 
 .hint {
@@ -19,9 +20,20 @@
   color: var(--color-text-muted);
 }
 
+.row .hint {
+  flex: 1 1 14rem;
+}
+
+.send {
+  flex-shrink: 0;
+}
+
 .panel {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-areas:
+    'text'
+    'otp'
+    'meta';
   gap: var(--space-3);
   padding: var(--space-4);
   border: 1px solid var(--color-border);
@@ -30,8 +42,55 @@
 }
 
 .sentTo {
+  grid-area: text;
   font-size: var(--text-sm);
+  line-height: 1.5;
   color: var(--color-text-secondary);
+}
+
+.destination {
+  font-weight: 600;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.otp {
+  grid-area: otp;
+  width: 100%;
+  max-width: 22rem;
+}
+
+.meta {
+  grid-area: meta;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+}
+
+/* Room to spare: the words and resend on the left, the six boxes on the right. */
+@container (min-width: 34rem) {
+  .panel {
+    grid-template-areas:
+      'text otp'
+      'meta otp';
+    grid-template-columns: minmax(0, 1fr) 19rem;
+    align-items: center;
+    column-gap: var(--space-6);
+    row-gap: var(--space-2);
+    padding: var(--space-4) var(--space-5);
+  }
+
+  .sentTo {
+    align-self: end;
+  }
+
+  .meta {
+    align-self: start;
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 .link {

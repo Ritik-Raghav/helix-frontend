@@ -109,36 +109,43 @@ export function CodeVerification({ channel, target, state, onChange }: CodeVerif
     <div className={styles.block}>
       {state.status === 'idle' ? (
         <div className={styles.row}>
+          <span className={styles.hint}>{copy.hint}</span>
           <Button
             size="sm"
             variant="secondary"
+            className={styles.send}
             iconStart={<Send size={14} aria-hidden />}
             onClick={() => void send()}
             disabled={!target || waiting}
             loading={busy === 'sending'}
             loadingLabel="Sending code"
           >
-            {waiting ? `Send code (${clock(remaining)})` : 'Send verification code'}
+            {waiting ? `Send code (${clock(remaining)})` : 'Send code'}
           </Button>
-          <span className={styles.hint}>{copy.hint}</span>
         </div>
       ) : (
         <div className={styles.panel}>
-          <p className={styles.sentTo}>Enter the code sent to {state.sentTo}</p>
-          <OtpInput
-            label={copy.codeLabel}
-            value={code}
-            onChange={(value) => {
-              setCode(value)
-              setError(null)
-              if (value.length === CODE_LENGTH) void check(value)
-            }}
-            invalid={Boolean(error)}
-            disabled={busy === 'checking'}
-            autoFocus
-          />
-          <div className={styles.row}>
-            <span className={styles.hint}>{busy === 'checking' ? 'Checking…' : copy.expiry}</span>
+          <p className={styles.sentTo}>
+            Enter the code sent to <span className={styles.destination}>{state.sentTo}</span>
+          </p>
+          <div className={styles.otp}>
+            <OtpInput
+              label={copy.codeLabel}
+              value={code}
+              onChange={(value) => {
+                setCode(value)
+                setError(null)
+                if (value.length === CODE_LENGTH) void check(value)
+              }}
+              invalid={Boolean(error)}
+              disabled={busy === 'checking'}
+              autoFocus
+            />
+          </div>
+          <div className={styles.meta}>
+            <span className={styles.hint} aria-live="polite">
+              {busy === 'checking' ? 'Checking…' : copy.expiry}
+            </span>
             <button type="button" className={styles.link} onClick={() => void send()} disabled={remaining > 0 || busy !== null}>
               {remaining > 0 ? `Resend in ${clock(remaining)}` : 'Resend code'}
             </button>

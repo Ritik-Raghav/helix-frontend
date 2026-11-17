@@ -159,7 +159,15 @@ export function AccountDetailsForm({ initialValues, onSubmit }: AccountDetailsFo
               error={errors.fullName?.message}
               {...register('fullName')}
             />
-            <div>
+            <TextField
+              label="Date of birth"
+              type="date"
+              autoComplete="bday"
+              max={latestAllowedBirthDate()}
+              error={errors.dateOfBirth?.message}
+              {...register('dateOfBirth')}
+            />
+            <div className={emailRequired ? styles.full : undefined}>
               <TextField
                 label="Email address"
                 type="email"
@@ -175,7 +183,7 @@ export function AccountDetailsForm({ initialValues, onSubmit }: AccountDetailsFo
                 <CodeVerification channel="email" target={email} state={emailState} onChange={setEmailVerification} />
               )}
             </div>
-            <div>
+            <div className={phoneRequired ? styles.full : undefined}>
               <PhoneField
                 label={phoneRequired ? 'Mobile number' : 'Phone number'}
                 dialCodeOptions={DIAL_CODE_OPTIONS}
@@ -187,14 +195,6 @@ export function AccountDetailsForm({ initialValues, onSubmit }: AccountDetailsFo
                 <CodeVerification channel="phone" target={phone} state={phoneState} onChange={setPhoneVerification} />
               )}
             </div>
-            <TextField
-              label="Date of birth"
-              type="date"
-              autoComplete="bday"
-              max={latestAllowedBirthDate()}
-              error={errors.dateOfBirth?.message}
-              {...register('dateOfBirth')}
-            />
             <Select
               label="Country of residence"
               autoComplete="country"
