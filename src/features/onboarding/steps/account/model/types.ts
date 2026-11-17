@@ -10,6 +10,10 @@ export interface SignUpRequest {
   dateOfBirth: string // YYYY-MM-DD
   countryOfResidence: string // ISO 3166-1 alpha-2
   password: string
+  /** Proof from POST /auth/phone/verify; required when phone verification is on. */
+  phoneVerificationToken?: string
+  /** Proof from POST /auth/email/verify; required when email verification is on. */
+  emailVerificationToken?: string
   eligibility: {
     isAdult: boolean
     isResident: boolean
@@ -17,12 +21,23 @@ export interface SignUpRequest {
   }
 }
 
+/** Why a code couldn't be sent, e.g. the number can't receive texts. */
+export interface VerificationNotice {
+  code: string
+  message: string
+}
+
 export interface VerificationTargets {
-  /** Masked destinations for display, e.g. "el•••@example.com". */
-  email: string
+  /** Masked destinations for display, e.g. "+44 ••• ••• 142". Email is null while only SMS codes are used. */
+  email: string | null
   phone: string
   /** Seconds until a code can be re-sent. */
   resendAvailableIn: number
+  notice?: VerificationNotice | null
+}
+
+export interface VerificationStatus extends VerificationTargets {
+  verified: boolean
 }
 
 export interface OnboardingSnapshot {
@@ -38,8 +53,13 @@ export interface SignUpResponse {
 }
 
 export interface VerifyContactRequest {
-  emailCode: string
   phoneCode: string
+  emailCode?: string
+}
+
+export interface VerifyContactResponse {
+  user: AuthUser
+  onboarding: OnboardingSnapshot
 }
 
 export interface ResendCodeResponse {

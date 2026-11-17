@@ -5,6 +5,7 @@ import { toApiError, type ApiError } from '@/lib/api/errors'
 import { signIn as signInRequest } from '../api/authApi'
 import { landingPathFor } from '../model/landing'
 import type { SignInValues } from '../model/signInSchema'
+import type { OnboardingState } from '../model/types'
 
 function describeSignInError(error: ApiError): string {
   if (error.kind === 'network' || error.kind === 'timeout') {
@@ -32,21 +33,28 @@ export function useSignIn() {
   const location = useLocation()
   const [error, setError] = useState<string | null>(null)
 
+  const goIn = useCallback(
+    (onboarding: OnboardingState) => {
+      const landing = landingPathFor(onboarding)
+      // Only honour a deep link once registration is complete.
+      const redirectTo =
+        landing === ROUTES.dashboard ? ((location.state as LocationState | null)?.from ?? landing) : landing
+      navigate(redirectTo, { replace: true })
+    },
+    [location.state, navigate],
+  )
+
   const signIn = useCallback(
     async (values: SignInValues) => {
       setError(null)
       try {
         const { onboarding } = await signInRequest(values)
-        const landing = landingPathFor(onboarding)
-        // Only honour a deep link once registration is complete.
-        const redirectTo =
-          landing === ROUTES.dashboard ? ((location.state as LocationState | null)?.from ?? landing) : landing
-        navigate(redirectTo, { replace: true })
+        goIn(onboarding)
       } catch (err) {
         setError(describeSignInError(toApiError(err)))
       }
     },
-    [location.state, navigate],
+    [goIn],
   )
 
   const clearError = useCallback(() => setError(null), [])

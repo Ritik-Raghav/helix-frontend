@@ -12,14 +12,14 @@ const PHASE_COPY = {
     description: 'We use these details to provide care that meets the rules where you live.',
   },
   verify: {
-    title: 'Verify your email and phone',
-    description: "Enter the six-digit codes we've sent to confirm it's you.",
+    title: 'Verify your phone',
+    description: "Enter the six-digit code we've sent by text message to confirm it's you.",
   },
 } as const
 
 /** G03: Create account and verify (onboarding step 1). */
 export function AccountStep() {
-  const { phase, details, targets, submitDetails, verify, resend, editDetails } = useAccountRegistration()
+  const { phase, details, targets, submitDetails, verify, resend, changePhone } = useAccountRegistration()
   const copy = PHASE_COPY[phase]
 
   return (
@@ -38,7 +38,7 @@ export function AccountStep() {
           <StepIntro stepId="account" title={copy.title} description={copy.description} />
 
           {phase === 'verify' && targets ? (
-            <ContactVerification targets={targets} onVerify={verify} onResend={resend} onEditDetails={editDetails} />
+            <ContactVerification targets={targets} onVerify={verify} onResend={resend} onChangePhone={changePhone} />
           ) : (
             <AccountDetailsForm initialValues={details} onSubmit={submitDetails} />
           )}

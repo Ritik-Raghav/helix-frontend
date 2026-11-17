@@ -1,0 +1,124 @@
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-width: min(36rem, 86%);
+  list-style: none;
+}
+
+.mine {
+  align-items: flex-end;
+  align-self: flex-end;
+}
+
+.theirs {
+  align-items: flex-start;
+  align-self: flex-start;
+}
+
+.sender {
+  margin: var(--space-2) 0 0 var(--space-1);
+  font-size: var(--text-2xs);
+  font-weight: 700;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--color-teal);
+}
+
+.senderTitle {
+  font-weight: 600;
+  color: var(--color-gold);
+}
+
+.bubble {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  overflow-wrap: anywhere;
+}
+
+.mine .bubble {
+  border-bottom-right-radius: var(--radius-sm);
+  background: var(--color-teal);
+  color: var(--color-text-on-teal);
+}
+
+.theirs .bubble {
+  border: 1px solid var(--color-border);
+  border-bottom-left-radius: var(--radius-sm);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  color: var(--color-text);
+}
+
+.item[data-status='sending'] .bubble {
+  opacity: 0.72;
+}
+
+.item[data-status='failed'] .bubble {
+  background: var(--color-rose-bg);
+  color: var(--color-text);
+  outline: 1px solid var(--color-rose-border);
+}
+
+.body {
+  font-size: var(--text-md);
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.meta {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  margin: 0 var(--space-1);
+  font-size: var(--text-2xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+
+.meta svg {
+  flex-shrink: 0;
+}
+
+.read,
+.delivered {
+  display: inline-flex;
+  gap: 0.2rem;
+  align-items: center;
+}
+
+.read {
+  color: var(--color-teal);
+}
+
+.failed {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: flex-end;
+  color: var(--color-rose-ink);
+}
+
+.action {
+  min-height: 2rem;
+  padding: 0 var(--space-1);
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  color: var(--color-teal);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}

@@ -1,6 +1,13 @@
+/* Clears the top bar and, below 1180px, the sticky section pills. */
 .anchor {
   height: 100%;
-  scroll-margin-top: calc(4.5rem + var(--space-6));
+  scroll-margin-top: calc(4.5rem + 3.75rem + var(--space-4));
+}
+
+@media (min-width: 1180px) {
+  .anchor {
+    scroll-margin-top: calc(4.5rem + var(--space-6));
+  }
 }
 
 .card {

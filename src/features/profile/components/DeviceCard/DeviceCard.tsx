@@ -5,7 +5,7 @@ import { Alert } from '@/components/ui/Alert/Alert'
 import { Button, ButtonLink } from '@/components/ui/Button/Button'
 import { Chip, type ChipTone } from '@/components/ui/Chip/Chip'
 import { Skeleton } from '@/components/ui/Skeleton/Skeleton'
-import { ringTrackingPath, ROUTES } from '@/config/routes'
+import { composeMessage, ringTrackingPath, ROUTES } from '@/config/routes'
 import type { RemoteState } from '@/hooks/useRemote'
 import { useNow } from '@/features/consultations/hooks/useNow'
 import { disconnectRing } from '@/features/ring/api/ringApi'
@@ -123,7 +123,12 @@ export function DeviceCard({ ring, onChanged, onRetry }: DeviceCardProps) {
               </Button>
             )}
             {ring.data.state !== 'no_order' && (
-              <ButtonLink to={ROUTES.support} size="sm" variant="ghost" iconStart={<LifeBuoy size={15} aria-hidden />}>
+              <ButtonLink
+                to={composeMessage('GENERAL', 'Ring replacement or return')}
+                size="sm"
+                variant="ghost"
+                iconStart={<LifeBuoy size={15} aria-hidden />}
+              >
                 Replace or return
               </ButtonLink>
             )}

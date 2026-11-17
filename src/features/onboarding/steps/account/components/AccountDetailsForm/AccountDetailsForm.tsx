@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { motion } from 'motion/react'
@@ -22,8 +22,12 @@ import {
   type AccountFormInput,
   type AccountFormValues,
 } from '../../model/accountSchema'
-import { COUNTRY_OPTIONS, DEFAULT_COUNTRY, DIAL_CODE_OPTIONS } from '../../model/countries'
+import { getSignUpOptions } from '../../api/registrationApi'
+import { COUNTRY_OPTIONS, DEFAULT_COUNTRY, DIAL_CODE_OPTIONS, findCountry } from '../../model/countries'
+import type { ContactProofs } from '../../hooks/useAccountRegistration'
 import type { SignUpFailure } from '../../model/errorMessages'
+import { completeEmail, IDLE_VERIFICATION, stateFor, type CodeVerificationState } from '../../model/verification'
+import { CodeVerification } from '../CodeVerification/CodeVerification'
 import styles from './AccountDetailsForm.module.css'
 
 const EMPTY_VALUES: AccountFormInput = {
@@ -49,7 +53,19 @@ const ELIGIBILITY = [
 interface AccountDetailsFormProps {
   /** Previously submitted details, when the guest returns to edit them. */
   initialValues?: AccountFormValues | null
-  onSubmit: (values: AccountFormValues) => Promise<SignUpFailure | null>
+  onSubmit: (values: AccountFormValues, proofs: ContactProofs) => Promise<SignUpFailure | null>
+}
+
+/** "+44" + "07700 900142" → "+447700900142"; null while too short to be a number. */
+function toE164(phoneCountry: string, phoneNumber: string) {
+  const digits = phoneNumber.replace(/[^\d]/g, '').replace(/^0+/, '')
+  const dialCode = findCountry(phoneCountry)?.dialCode
+  return dialCode && digits.length >= 6 ? `${dialCode}${digits}` : null
+}
+
+function blockedText(phone: boolean, email: boolean) {
+  if (phone && email) return 'Verify your mobile number and email to continue.'
+  return phone ? 'Verify your mobile number to continue.' : 'Verify your email address to continue.'
 }
 
 export function AccountDetailsForm({ initialValues, onSubmit }: AccountDetailsFormProps) {
@@ -66,13 +82,59 @@ export function AccountDetailsForm({ initialValues, onSubmit }: AccountDetailsFo
     mode: 'onTouched',
   })
 
-  const [password, confirmPassword] = useWatch({ control, name: ['password', 'confirmPassword'] })
+  const [password, confirmPassword, phoneCountry, phoneNumber, emailValue] = useWatch({
+    control,
+    name: ['password', 'confirmPassword', 'phoneCountry', 'phoneNumber', 'email'],
+  })
   const passwordsMatch = Boolean(confirmPassword) && password === confirmPassword
+
+  // The server says whether the mobile number and the email must be verified here before the account is created.
+  const [phoneRequired, setPhoneRequired] = useState(false)
+  const [emailRequired, setEmailRequired] = useState(false)
+  useEffect(() => {
+    let active = true
+    getSignUpOptions()
+      .then((options) => {
+        if (!active) return
+        setPhoneRequired(options.phoneVerification)
+        setEmailRequired(options.emailVerification)
+      })
+      .catch(() => undefined)
+    return () => {
+      active = false
+    }
+  }, [])
+
+  const phone = toE164(phoneCountry, phoneNumber)
+  const email = completeEmail(emailValue)
+  const [phoneVerification, setPhoneVerification] = useState<CodeVerificationState>(IDLE_VERIFICATION)
+  const [emailVerification, setEmailVerification] = useState<CodeVerificationState>(IDLE_VERIFICATION)
+  const phoneState = stateFor(phoneVerification, phone)
+  const emailState = stateFor(emailVerification, email)
+  const phoneMissing = phoneRequired && phoneState.status !== 'verified'
+  const emailMissing = emailRequired && emailState.status !== 'verified'
+  const blocked = phoneMissing || emailMissing
 
   const submit = handleSubmit(async (values) => {
     setFormError(null)
-    const failure = await onSubmit(values)
+    if (emailMissing) {
+      setError('email', { message: 'Please verify your email address to continue.' }, { shouldFocus: true })
+      return
+    }
+    if (phoneMissing) {
+      setError('phoneNumber', { message: 'Please verify your mobile number to continue.' }, { shouldFocus: true })
+      return
+    }
+    const failure = await onSubmit(values, {
+      phone: phoneState.status === 'verified' ? phoneState.token : undefined,
+      email: emailState.status === 'verified' ? emailState.token : undefined,
+    })
     if (!failure) return
+    if (failure.field === 'phoneNumber') {
+      setPhoneVerification(IDLE_VERIFICATION)
+      setPhoneRequired(true)
+    }
+    if (failure.field === 'email' && emailRequired) setEmailVerification(IDLE_VERIFICATION)
     if (failure.field) setError(failure.field, { message: failure.message }, { shouldFocus: true })
     else setFormError(failure.message)
   })
@@ -97,24 +159,34 @@ export function AccountDetailsForm({ initialValues, onSubmit }: AccountDetailsFo
               error={errors.fullName?.message}
               {...register('fullName')}
             />
-            <TextField
-              label="Email address"
-              type="email"
-              inputMode="email"
-              autoComplete="email"
-              autoCapitalize="none"
-              spellCheck={false}
-              placeholder="you@example.com"
-              error={errors.email?.message}
-              {...register('email')}
-            />
-            <PhoneField
-              label="Phone number"
-              dialCodeOptions={DIAL_CODE_OPTIONS}
-              dialCodeProps={register('phoneCountry')}
-              numberProps={{ placeholder: '7700 900142', ...register('phoneNumber') }}
-              error={errors.phoneCountry?.message ?? errors.phoneNumber?.message}
-            />
+            <div>
+              <TextField
+                label="Email address"
+                type="email"
+                inputMode="email"
+                autoComplete="email"
+                autoCapitalize="none"
+                spellCheck={false}
+                placeholder="you@example.com"
+                error={errors.email?.message}
+                {...register('email')}
+              />
+              {emailRequired && (
+                <CodeVerification channel="email" target={email} state={emailState} onChange={setEmailVerification} />
+              )}
+            </div>
+            <div>
+              <PhoneField
+                label={phoneRequired ? 'Mobile number' : 'Phone number'}
+                dialCodeOptions={DIAL_CODE_OPTIONS}
+                dialCodeProps={register('phoneCountry')}
+                numberProps={{ placeholder: '7700 900142', ...register('phoneNumber') }}
+                error={errors.phoneCountry?.message ?? errors.phoneNumber?.message}
+              />
+              {phoneRequired && (
+                <CodeVerification channel="phone" target={phone} state={phoneState} onChange={setPhoneVerification} />
+              )}
+            </div>
             <TextField
               label="Date of birth"
               type="date"
@@ -176,9 +248,14 @@ export function AccountDetailsForm({ initialValues, onSubmit }: AccountDetailsFo
           </Collapse>
 
           <Reveal>
-            <StepActions>
+            <StepActions
+              start={
+                blocked ? <p className={styles.blockedNote}>{blockedText(phoneMissing, emailMissing)}</p> : undefined
+              }
+            >
               <Button
                 type="submit"
+                disabled={blocked}
                 loading={isSubmitting}
                 loadingLabel="Creating your account"
                 iconEnd={<ArrowRight size={16} aria-hidden />}

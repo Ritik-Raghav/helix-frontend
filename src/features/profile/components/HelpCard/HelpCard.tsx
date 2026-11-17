@@ -1,6 +1,6 @@
-import { LifeBuoy, LogOut, PhoneCall } from 'lucide-react'
+import { LifeBuoy, LogOut, MessageSquareText, PhoneCall } from 'lucide-react'
 import { Button, ButtonLink } from '@/components/ui/Button/Button'
-import { ROUTES } from '@/config/routes'
+import { composeMessage } from '@/config/routes'
 import { ProfileSection } from '../ProfileSection/ProfileSection'
 import shared from '../shared/settings.module.css'
 import styles from './HelpCard.module.css'
@@ -16,11 +16,11 @@ export function HelpCard({ onSignOut }: HelpCardProps) {
       id="help"
       icon={LifeBuoy}
       title="Help"
-      description="Questions about your account, orders or care? The Concierge Desk is here to help."
+      description="Questions about your account, orders or care? Write to the Concierge Desk from Messages; replies usually arrive within one working day."
     >
       <div className={shared.actions}>
-        <ButtonLink to={ROUTES.support} variant="secondary" size="sm" iconStart={<LifeBuoy size={15} aria-hidden />}>
-          Contact the Concierge Desk
+        <ButtonLink to={composeMessage('GENERAL')} variant="secondary" size="sm" iconStart={<MessageSquareText size={15} aria-hidden />}>
+          Message the Concierge Desk
         </ButtonLink>
       </div>
 

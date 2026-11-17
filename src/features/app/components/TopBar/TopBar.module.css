@@ -48,6 +48,7 @@
 }
 
 .iconButton {
+  position: relative;
   display: grid;
   place-items: center;
   width: 2.75rem;
@@ -59,6 +60,26 @@
 
 .iconButton:hover {
   background: var(--color-surface);
+}
+
+.count {
+  position: absolute;
+  top: 0.3rem;
+  right: 0.2rem;
+  display: grid;
+  place-items: center;
+  min-width: 1.125rem;
+  height: 1.125rem;
+  padding: 0 0.25rem;
+  border: 2px solid var(--color-ivory);
+  border-radius: var(--radius-pill);
+  background: var(--color-gold);
+  font-size: 0.625rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-surface);
+  box-sizing: content-box;
 }
 
 @media (min-width: 640px) {

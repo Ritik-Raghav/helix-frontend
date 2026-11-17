@@ -64,3 +64,8 @@
     grid-column: 1 / -1;
   }
 }
+
+.blockedNote {
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}

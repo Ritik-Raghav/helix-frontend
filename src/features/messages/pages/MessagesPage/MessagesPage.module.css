@@ -1,0 +1,216 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.title {
+  font-size: clamp(2.25rem, 7vw, 3.25rem);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--color-teal);
+}
+
+.lead {
+  max-width: 38rem;
+  font-size: var(--text-md);
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--color-text-secondary);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ---------- Two panes: conversations and the open conversation ---------- */
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.listPane {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.detailPane {
+  display: none;
+  min-width: 0;
+  min-height: 0;
+}
+
+.listNotice {
+  margin-top: auto;
+  padding: var(--space-4) var(--space-5) var(--space-5);
+  border-top: 1px solid var(--color-border-soft);
+}
+
+.skeletons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+/* Phones and tablets: an open conversation takes the whole panel, sized to the screen. */
+.page[data-open] {
+  gap: 0;
+}
+
+.page[data-open] .header {
+  display: none;
+}
+
+.page[data-open] .listPane {
+  display: none;
+}
+
+.page[data-open] .detailPane {
+  display: block;
+}
+
+.page[data-open] .panel {
+  height: calc(100svh - 4.5rem - 4.75rem - var(--space-8) - var(--space-5) - env(safe-area-inset-bottom));
+  min-height: 26rem;
+  margin: calc(var(--space-3) * -1) calc(var(--space-2) * -1) 0;
+}
+
+.choose {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: 100%;
+  padding: var(--space-10);
+  background:
+    radial-gradient(ellipse 80% 40% at 50% 0%, rgba(255, 255, 255, 0.6), transparent 70%),
+    var(--color-ivory);
+  text-align: center;
+  color: var(--color-gold);
+}
+
+.chooseTitle {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: var(--color-teal);
+}
+
+.chooseText {
+  margin-bottom: var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: 300;
+  color: var(--color-text-secondary);
+}
+
+.error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-12) var(--space-6);
+  text-align: center;
+}
+
+.emptyIcon {
+  color: var(--color-gold);
+}
+
+.emptyTitle {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  color: var(--color-teal);
+}
+
+.emptyText {
+  max-width: 32rem;
+  margin-bottom: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--color-text-secondary);
+}
+
+.emptyNotice {
+  max-width: 32rem;
+  margin-top: var(--space-4);
+  text-align: left;
+}
+
+@media (min-width: 640px) {
+  .page[data-open] .panel {
+    height: calc(100svh - 4.5rem - 4.75rem - var(--space-10) - var(--space-8) - env(safe-area-inset-bottom));
+    margin: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .page,
+  .page[data-open] {
+    gap: var(--space-6);
+  }
+
+  .page[data-open] .header {
+    display: flex;
+  }
+
+  .header {
+    flex-direction: row;
+    gap: var(--space-8);
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .toolbar {
+    flex-shrink: 0;
+    justify-content: flex-end;
+  }
+
+  .panel,
+  .page[data-open] .panel {
+    grid-template-columns: 20rem minmax(0, 1fr);
+    height: clamp(32rem, calc(100svh - 15rem), 60rem);
+    margin: 0;
+  }
+
+  .listPane,
+  .page[data-open] .listPane {
+    display: flex;
+    border-right: 1px solid var(--color-border);
+  }
+
+  .detailPane {
+    display: block;
+  }
+}

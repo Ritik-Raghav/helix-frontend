@@ -20,8 +20,16 @@ import { ProfileNav } from '../../components/ProfileNav/ProfileNav'
 import { RouteCard } from '../../components/RouteCard/RouteCard'
 import { SecurityPanel } from '../../components/SecurityPanel/SecurityPanel'
 import { SharingList } from '../../components/SharingList/SharingList'
-import { formatDay } from '../../model/format'
+import { formatDay, ROUTE_TEXT } from '../../model/format'
 import styles from './ProfilePage.module.css'
+
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((part) => part[0]!.toUpperCase())
+    .filter((_, index, all) => index === 0 || index === all.length - 1)
+    .join('')
 
 /** G47 Profile, consent, privacy, devices and support. */
 export function ProfilePage() {
@@ -35,11 +43,28 @@ export function ProfilePage() {
       <title>Profile · HELIXA</title>
       <Reveal>
         <header className={styles.header}>
-          <h1 className={styles.title}>Profile</h1>
-          <p className={styles.lead}>
-            Your details, privacy choices and account settings.
-            {profile.state.status === 'ready' && ` Member since ${formatDay(profile.state.data.details.memberSince)}.`}
-          </p>
+          <div className={styles.intro}>
+            <h1 className={styles.title}>Profile</h1>
+            <p className={styles.lead}>Your details, privacy choices and account settings.</p>
+          </div>
+          {profile.state.status === 'ready' && (
+            <div className={styles.identity}>
+              <span className={styles.monogram} aria-hidden>
+                {initials(profile.state.data.details.fullName)}
+              </span>
+              <div className={styles.who}>
+                <p className={styles.name}>{profile.state.data.details.fullName}</p>
+                <p className={styles.meta}>
+                  {[
+                    profile.state.data.route.current ? ROUTE_TEXT[profile.state.data.route.current].label : null,
+                    `Member since ${formatDay(profile.state.data.details.memberSince)}`,
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')}
+                </p>
+              </div>
+            </div>
+          )}
         </header>
       </Reveal>
 

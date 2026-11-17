@@ -1,12 +1,12 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { toApiError } from '@/lib/api/errors'
 import { getNextStep } from '../../../config/steps'
 import { useOnboardingProgress } from '../../../progress/useOnboardingProgress'
-import { resendCode, signUp, verifyContact } from '../api/registrationApi'
+import { changePendingPhone, getVerificationStatus, resendCode, signUp, verifyContact } from '../api/registrationApi'
 import type { AccountFormValues } from '../model/accountSchema'
 import { findCountry } from '../model/countries'
-import { describeSignUpError, describeVerifyError, type SignUpFailure } from '../model/errorMessages'
+import { describePhoneChangeError, describeSignUpError, describeVerifyError, type SignUpFailure } from '../model/errorMessages'
 import type { ContactChannel, SignUpRequest, VerificationTargets } from '../model/types'
 
 export type RegistrationPhase = 'details' | 'verify'
@@ -14,7 +14,12 @@ export type RegistrationPhase = 'details' | 'verify'
 /** Progress shown on the stepper connector for each phase of the account step. */
 const PHASE_PROGRESS: Record<RegistrationPhase, number> = { details: 0, verify: 0.5 }
 
-function toSignUpRequest(values: AccountFormValues): SignUpRequest {
+export interface ContactProofs {
+  phone?: string
+  email?: string
+}
+
+function toSignUpRequest(values: AccountFormValues, proofs: ContactProofs): SignUpRequest {
   const dialCode = findCountry(values.phoneCountry)?.dialCode ?? ''
   return {
     fullName: values.fullName,
@@ -23,6 +28,8 @@ function toSignUpRequest(values: AccountFormValues): SignUpRequest {
     dateOfBirth: values.dateOfBirth,
     countryOfResidence: values.country,
     password: values.password,
+    ...(proofs.phone ? { phoneVerificationToken: proofs.phone } : {}),
+    ...(proofs.email ? { emailVerificationToken: proofs.email } : {}),
     eligibility: {
       isAdult: values.isAdult,
       isResident: values.isResident,
@@ -32,9 +39,10 @@ function toSignUpRequest(values: AccountFormValues): SignUpRequest {
 }
 
 /**
- * Drives step 1: details → sign-up → (email + SMS verification) → next step.
+ * Drives step 1: details → sign-up → (SMS code) → next step.
  * The server decides whether verification is needed: `verification: null`
- * means the account is ready and the guest moves straight on.
+ * means the account is ready and the guest moves straight on. An account still
+ * waiting for its code (the guest left and signed in again) resumes at the code.
  */
 export function useAccountRegistration() {
   const navigate = useNavigate()
@@ -52,6 +60,21 @@ export function useAccountRegistration() {
     [setStepProgress],
   )
 
+  // Resume an account that was created but never verified.
+  useEffect(() => {
+    let active = true
+    getVerificationStatus()
+      .then((status) => {
+        if (!active || status.verified) return
+        setTargets(status)
+        setPhase('verify')
+      })
+      .catch(() => undefined)
+    return () => {
+      active = false
+    }
+  }, [setPhase])
+
   const completeStep = useCallback(() => {
     markComplete('account')
     setStepProgress('account', 1)
@@ -60,9 +83,9 @@ export function useAccountRegistration() {
   }, [markComplete, navigate, setStepProgress])
 
   const submitDetails = useCallback(
-    async (values: AccountFormValues): Promise<SignUpFailure | null> => {
+    async (values: AccountFormValues, proofs: ContactProofs = {}): Promise<SignUpFailure | null> => {
       try {
-        const { verification, user, onboarding } = await signUp(toSignUpRequest(values))
+        const { verification, user, onboarding } = await signUp(toSignUpRequest(values, proofs))
         setDetails(values)
         if (!verification) {
           applyServerProgress({ user, onboarding })
@@ -80,24 +103,32 @@ export function useAccountRegistration() {
   )
 
   const verify = useCallback(
-    async (emailCode: string, phoneCode: string): Promise<string | null> => {
+    async (phoneCode: string, emailCode?: string): Promise<string | null> => {
       try {
-        await verifyContact({ emailCode, phoneCode })
+        applyServerProgress(await verifyContact({ phoneCode, ...(emailCode ? { emailCode } : {}) }))
         completeStep()
         return null
       } catch (err) {
         return describeVerifyError(toApiError(err))
       }
     },
-    [completeStep],
+    [applyServerProgress, completeStep],
   )
+
+  const changePhone = useCallback(async (phone: string): Promise<string | null> => {
+    try {
+      const { verification } = await changePendingPhone(phone)
+      setTargets(verification)
+      return null
+    } catch (err) {
+      return describePhoneChangeError(toApiError(err))
+    }
+  }, [])
 
   const resend = useCallback(async (channel: ContactChannel): Promise<number> => {
     const { resendAvailableIn } = await resendCode(channel)
     return resendAvailableIn
   }, [])
 
-  const editDetails = useCallback(() => setPhase('details'), [setPhase])
-
-  return { phase, details, targets, submitDetails, verify, resend, editDetails }
+  return { phase, details, targets, submitDetails, verify, resend, changePhone }
 }

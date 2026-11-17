@@ -1,0 +1,36 @@
+.disc {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-neutral-bg);
+  color: var(--color-teal);
+}
+
+.disc[data-tone='sage'] {
+  border-color: var(--color-sage-border);
+  background: var(--color-sage-bg);
+  color: var(--color-sage-ink);
+}
+
+.disc[data-tone='rose'] {
+  border-color: var(--color-rose-border);
+  background: var(--color-rose-bg);
+  color: var(--color-rose-ink);
+}
+
+.sm {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.md {
+  width: 3rem;
+  height: 3rem;
+}
+
+.disc svg {
+  width: 44%;
+  height: 44%;
+}

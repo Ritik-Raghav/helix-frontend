@@ -54,6 +54,10 @@ export interface ContactChange {
   phone?: string
   timezone?: string
   currentPassword?: string
+  /** Proof from POST /auth/phone/verify for the new number, when phone verification is on. */
+  phoneVerificationToken?: string
+  /** Proof from POST /auth/email/verify for the new address, when email verification is on. */
+  emailVerificationToken?: string
 }
 
 export interface ContactResult {

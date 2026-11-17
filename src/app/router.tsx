@@ -16,6 +16,31 @@ export const router = createBrowserRouter(withErrorPage([
     }),
   },
   {
+    path: ROUTES.forgotPassword,
+    lazy: async () => ({
+      Component: (await import('@/features/auth/pages/ForgotPasswordPage/ForgotPasswordPage')).ForgotPasswordPage,
+    }),
+  },
+  {
+    path: ROUTES.privacy,
+    lazy: async () => ({
+      Component: (await import('@/features/legal/pages/LegalPage/LegalPage')).PrivacyPage,
+    }),
+  },
+  {
+    path: ROUTES.terms,
+    lazy: async () => ({
+      Component: (await import('@/features/legal/pages/LegalPage/LegalPage')).TermsPage,
+    }),
+  },
+  {
+    // Public: reachable signed in or out (sign-in page, footer, sidebar).
+    path: ROUTES.support,
+    lazy: async () => ({
+      Component: (await import('@/features/support/pages/SupportPage/SupportPage')).SupportPage,
+    }),
+  },
+  {
     // Persistent layout so the stepper animates between steps.
     path: ROUTES.onboarding.root,
     lazy: async () => ({
@@ -247,12 +272,12 @@ export const router = createBrowserRouter(withErrorPage([
           Component: (await import('@/features/profile/pages/ProfilePage/ProfilePage')).ProfilePage,
         }),
       },
-      ...[ROUTES.messages].map((path) => ({
-        path,
+      {
+        path: ROUTES.messageThread,
         lazy: async () => ({
-          Component: (await import('@/features/app/pages/SectionPlaceholder')).SectionPlaceholder,
+          Component: (await import('@/features/messages/pages/MessagesPage/MessagesPage')).MessagesPage,
         }),
-      })),
+      },
     ],
   },
   {

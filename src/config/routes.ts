@@ -21,6 +21,9 @@ export const ROUTES = {
   ring: '/ring',
   ringMetric: '/ring/:metric',
   messages: '/messages',
+  /** One page for the list, a conversation (`:threadId`) and the Notifications tab (`/messages/notifications`). */
+  messageThread: '/messages/:threadId?',
+  notifications: '/messages/notifications',
   profile: '/profile',
   privacy: '/privacy',
   terms: '/terms',
@@ -72,3 +75,7 @@ export const programmePath = (slug: 'cellular-advantage' | 'sacred-vitality') =>
 
 /** G21 metric detail, e.g. /ring/resting-heart-rate */
 export const ringMetricPath = (metric: string) => `/ring/${metric.toLowerCase().replace(/_/g, '-')}`
+
+/** A new secure message to `topic` (e.g. "GENERAL" for the Concierge Desk), optionally with a subject. */
+export const composeMessage = (topic: string, subject?: string) =>
+  `/messages?${new URLSearchParams({ compose: topic, ...(subject ? { subject } : {}) })}`

@@ -52,6 +52,7 @@ function AddressCard({ kind, address, onSaved }: AddressCardProps) {
   const copy = KINDS[kind]
   const [editing, setEditing] = useState(false)
   const [busyRemove, setBusyRemove] = useState(false)
+  const [confirmingRemove, setConfirmingRemove] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const form = useForm<AddressFormValues>({
     resolver: zodResolver(schema),
@@ -79,6 +80,7 @@ function AddressCard({ kind, address, onSaved }: AddressCardProps) {
     setError(null)
     try {
       onSaved(await removeAddress(kind))
+      setConfirmingRemove(false)
     } catch (err) {
       setError(messageFor(err, "We couldn't remove the address. Please try again."))
     } finally {
@@ -96,40 +98,69 @@ function AddressCard({ kind, address, onSaved }: AddressCardProps) {
         </h3>
       </header>
 
-      {!editing &&
-        (address ? (
-          <>
+      <Collapse show={!editing}>
+        {address ? (
+          <div className={styles.view}>
             <address className={styles.address}>
               {[address.line1, address.line2, address.city, address.region, address.postcode, countryName(address.countryCode)]
                 .filter(Boolean)
-                .map((line) => (
-                  <span key={line}>{line}</span>
+                .map((line, index) => (
+                  <span key={index}>{line}</span>
                 ))}
             </address>
-            {address.accessNotes && <p className={shared.fine}>{address.accessNotes}</p>}
-            <div className={shared.actions}>
-              <Button variant="ghost" size="sm" iconStart={<Pencil size={14} aria-hidden />} onClick={() => setEditing(true)}>
-                Edit
-              </Button>
-              <Button variant="ghost" size="sm" loading={busyRemove} onClick={() => void remove()}>
-                Remove
-              </Button>
-            </div>
-          </>
+            {address.accessNotes && <p className={styles.notes}>{address.accessNotes}</p>}
+            <Collapse show={!confirmingRemove}>
+              <div className={shared.actions}>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  iconStart={<Pencil size={14} aria-hidden />}
+                  onClick={() => {
+                    setError(null)
+                    setEditing(true)
+                  }}
+                >
+                  Edit
+                </Button>
+                <Button variant="ghost" size="sm" onClick={() => setConfirmingRemove(true)}>
+                  Remove
+                </Button>
+              </div>
+            </Collapse>
+            <Collapse show={confirmingRemove}>
+              <div className={styles.confirm} role="group" aria-label={`Remove your ${kind} address?`}>
+                <p className={shared.text}>
+                  Remove your {kind} address? Orders already on their way keep it; new ones will ask for an address.
+                </p>
+                <div className={shared.actions}>
+                  <Button variant="secondary" size="sm" loading={busyRemove} onClick={() => void remove()}>
+                    Yes, remove
+                  </Button>
+                  <Button variant="ghost" size="sm" disabled={busyRemove} onClick={() => setConfirmingRemove(false)}>
+                    Keep it
+                  </Button>
+                </div>
+              </div>
+            </Collapse>
+          </div>
         ) : (
-          <>
+          <div className={styles.view}>
             <p className={shared.text}>{copy.empty}</p>
             <Button
               variant="secondary"
               size="sm"
               className={styles.add}
               iconStart={<Plus size={15} aria-hidden />}
-              onClick={() => setEditing(true)}
+              onClick={() => {
+                setError(null)
+                setEditing(true)
+              }}
             >
               Add {kind} address
             </Button>
-          </>
-        ))}
+          </div>
+        )}
+      </Collapse>
 
       <Collapse show={editing}>
         <form className={shared.form} onSubmit={(event) => void submit(event)} noValidate>

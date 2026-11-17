@@ -7,6 +7,7 @@ import { Skeleton } from '@/components/ui/Skeleton/Skeleton'
 import { useRemote } from '@/hooks/useRemote'
 import { endOtherSessions, endSession, getSessions } from '../../api/profileApi'
 import { messageFor } from '../../model/errors'
+import { useFlash } from '../../hooks/useFlash'
 import type { SignedInSession } from '../../model/types'
 import { PasswordForm } from '../PasswordForm/PasswordForm'
 import { ProfileSection } from '../ProfileSection/ProfileSection'
@@ -19,7 +20,7 @@ export function SecurityPanel() {
   const { state, replace, retry } = useRemote(getSessions, 'sessions', "We couldn't load your signed-in devices.")
   const [changing, setChanging] = useState(false)
   const [busyId, setBusyId] = useState<string | null>(null)
-  const [notice, setNotice] = useState<string | null>(null)
+  const [notice, setNotice] = useFlash()
   const [error, setError] = useState<string | null>(null)
 
   const run = async (id: string, action: () => Promise<SignedInSession[]>, done: string) => {
@@ -40,7 +41,7 @@ export function SecurityPanel() {
 
   return (
     <ProfileSection id="security" icon={LockKeyhole} title="Security" description="Keep your account safe and see where you're signed in.">
-      {!changing ? (
+      <Collapse show={!changing}>
         <Button
           variant="secondary"
           size="sm"
@@ -53,7 +54,8 @@ export function SecurityPanel() {
         >
           Change password
         </Button>
-      ) : (
+      </Collapse>
+      <Collapse show={changing}>
         <PasswordForm
           onClose={() => setChanging(false)}
           onChanged={(sessions) => {
@@ -62,7 +64,7 @@ export function SecurityPanel() {
             setNotice('Your password has been changed. Other devices have been signed out.')
           }}
         />
-      )}
+      </Collapse>
 
       <div className={styles.devices}>
         <div className={styles.devicesHead}>
