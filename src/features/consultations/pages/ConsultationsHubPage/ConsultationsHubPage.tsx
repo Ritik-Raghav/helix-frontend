@@ -12,6 +12,7 @@ import { ProgrammeTrackCard } from '../../components/ProgrammeTrackCard/Programm
 import { useConsultationsHub } from '../../hooks/useConsultationsHub'
 import { useNow } from '../../hooks/useNow'
 import { usePractitioners } from '../../hooks/usePractitioners'
+import { bookableTeam, followUpChoice } from '../../model/practitionerChoice'
 import type { ConsultationsHub } from '../../model/types'
 import styles from './ConsultationsHubPage.module.css'
 
@@ -23,7 +24,7 @@ function Practitioners({ state }: { state: ReturnType<typeof usePractitioners>['
         <h2 id="practitioners-title" className={styles.sectionTitle}>
           Your practitioners
         </h2>
-        <p className={styles.sectionHint}>You are matched with one of them when you choose a time.</p>
+        <p className={styles.sectionHint}>Choose one when you book, or take the first available time.</p>
       </motion.div>
       <div className={styles.practitioners}>
         {state.data.map((practitioner) => (
@@ -42,6 +43,12 @@ function Hub({ data, directory }: { data: ConsultationsHub; directory: Directory
   // If the profiles failed to load, assume a programme is bookable; the booking page shows its own empty state.
   const bookable = (programme: string) =>
     directory.status !== 'ready' || directory.data.some((p) => p.programme === programme && p.bookable)
+  const choosable = (programme: string) =>
+    directory.status === 'ready' && bookableTeam(directory.data, programme).length > 1
+  const followUp = (track: ConsultationsHub['tracks'][number]) =>
+    directory.status === 'ready' && !track.active
+      ? followUpChoice(bookableTeam(directory.data, track.programme), track.previous?.practitioner)
+      : null
 
   return (
     <>
@@ -61,7 +68,14 @@ function Hub({ data, directory }: { data: ConsultationsHub; directory: Directory
 
       <motion.section className={styles.tracks} variants={stagger(0.1)} aria-label="Your programmes">
         {data.tracks.map((track) => (
-          <ProgrammeTrackCard key={track.programme} track={track} now={now} bookable={bookable(track.programme)} />
+          <ProgrammeTrackCard
+            key={track.programme}
+            track={track}
+            now={now}
+            bookable={bookable(track.programme)}
+            choosable={choosable(track.programme)}
+            followUp={followUp(track)}
+          />
         ))}
       </motion.section>
 

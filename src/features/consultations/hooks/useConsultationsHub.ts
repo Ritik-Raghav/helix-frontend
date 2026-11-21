@@ -1,4 +1,9 @@
 import { getConsultationsHub } from '../api/consultationsApi'
-import { useRemote } from '@/hooks/useRemote'
+import { forgetRemote, useRemote } from '@/hooks/useRemote'
 
-export const useConsultationsHub = () => useRemote(getConsultationsHub, 'hub', "We couldn't load your consultations.")
+const KEY = 'hub'
+
+export const useConsultationsHub = () => useRemote(getConsultationsHub, KEY, "We couldn't load your consultations.")
+
+/** After booking, moving or cancelling: the remembered hub is out of date. */
+export const forgetConsultationsHub = () => forgetRemote(KEY)

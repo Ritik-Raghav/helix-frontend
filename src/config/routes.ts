@@ -55,7 +55,11 @@ export const reportPath = (reportId: string) => `/results/${encodeURIComponent(r
 export const consultationPath = (consultationId: string) => `/consultations/${encodeURIComponent(consultationId)}`
 
 /** Choose a time for a new consultation in one programme. */
-export const consultationBookPath = (programme: 'cellular-advantage' | 'sacred-vitality') => `/consultations/book/${programme}`
+export const consultationBookPath = (
+  programme: 'cellular-advantage' | 'sacred-vitality',
+  /** Preselect who to see: a practitioner's id, or "another" for anyone but last time's. */
+  practitioner?: string,
+) => `/consultations/book/${programme}${practitioner ? `?practitioner=${encodeURIComponent(practitioner)}` : ''}`
 
 /** Choose a new time for an existing consultation. */
 export const consultationReschedulePath = (consultationId: string) =>

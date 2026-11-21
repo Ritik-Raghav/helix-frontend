@@ -6,6 +6,8 @@ interface ProgrammeInfo {
   slug: ProgrammeSlug
   title: string
   practitionerType: string
+  /** The practitioner type inside a sentence: "doctor", "Ayurvedic practitioner". */
+  practitionerNoun: string
   /** Programme colour (DESIGN-SYSTEM §3): sage for Cellular Advantage™, rose for Sacred Vitality™. */
   tone: Extract<ChipTone, 'sage' | 'rose'>
   focus: string
@@ -17,6 +19,7 @@ export const PROGRAMMES: Record<ProgrammeCode, ProgrammeInfo> = {
     slug: 'cellular-advantage',
     title: 'Cellular Advantage™',
     practitionerType: 'Medical Doctor',
+    practitionerNoun: 'doctor',
     tone: 'sage',
     focus: 'Your results, risks and medical plan with a HELIXA doctor.',
   },
@@ -25,6 +28,7 @@ export const PROGRAMMES: Record<ProgrammeCode, ProgrammeInfo> = {
     slug: 'sacred-vitality',
     title: 'Sacred Vitality™',
     practitionerType: 'Ayurvedic Practitioner',
+    practitionerNoun: 'Ayurvedic practitioner',
     tone: 'rose',
     focus: 'Your constitution, routines and nutrition with a HELIXA Ayurvedic practitioner.',
   },

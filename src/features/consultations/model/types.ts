@@ -16,6 +16,20 @@ export type ConsultationStatus =
   | 'CANCELLED'
   | 'PRACTITIONER_DELAYED'
 
+/** A practitioner as shown on a consultation. `photoUrl` is an API path (see `photoSrc`). */
+export interface PractitionerRef {
+  id: string
+  name: string
+  title: string | null
+  photoUrl: string | null
+}
+
+/**
+ * Who the guest would like to see: `auto` (whoever is free, the last practitioner where possible),
+ * `another` (anyone except the practitioner of their last completed consultation) or a practitioner's id.
+ */
+export type PractitionerChoice = 'auto' | 'another' | (string & {})
+
 export interface ConsultationSummary {
   id: string
   programme: ProgrammeCode
@@ -28,8 +42,7 @@ export interface ConsultationSummary {
   startsAt: string
   endsAt: string
   durationMinutes: number
-  /** `photoUrl` is an API path (see `photoSrc`). */
-  practitioner: { id: string; name: string; title: string | null; photoUrl: string | null } | null
+  practitioner: PractitionerRef | null
   join: { opensAt: string; closesAt: string; available: boolean }
   change: { deadline: string; canReschedule: boolean; canCancel: boolean; reschedulesLeft: number }
   phoneFallbackRequestedAt: string | null
@@ -57,6 +70,8 @@ export interface ConsultationTrack {
   practitionerType: string
   initialCompleted: boolean
   active: ConsultationSummary | null
+  /** The latest completed consultation in this programme, for "see them again or someone new". */
+  previous: { consultationId: string; startsAt: string; practitioner: PractitionerRef | null } | null
 }
 
 export interface ConsultationsHub {
@@ -79,6 +94,7 @@ export interface SlotDay {
 
 export interface AvailableSlots {
   programme: ProgrammeCode
+  practitioner: PractitionerChoice
   timezone: string
   durationMinutes: number
   days: SlotDay[]

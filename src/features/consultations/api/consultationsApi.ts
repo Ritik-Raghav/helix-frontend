@@ -6,6 +6,7 @@ import type {
   ConsultationsHub,
   JoinResponse,
   PhoneFallbackResponse,
+  PractitionerChoice,
   PractitionerProfile,
   ProgrammeCode,
 } from '../model/types'
@@ -18,12 +19,15 @@ export async function getConsultationsHub(): Promise<ConsultationsHub> {
   return data
 }
 
-/** GET /api/consultations/slots: free times for a programme (or for moving one consultation). */
+/** GET /api/consultations/slots: free times for a programme (or for moving one consultation), with whoever was chosen. */
 export async function getAvailableSlots(
   query: { programme: ProgrammeCode } | { consultationId: string },
+  practitioner: PractitionerChoice,
   timezone: string,
 ): Promise<AvailableSlots> {
-  const { data } = await apiClient.get<AvailableSlots>('/consultations/slots', { params: { ...query, timezone } })
+  const { data } = await apiClient.get<AvailableSlots>('/consultations/slots', {
+    params: { ...query, practitioner, timezone },
+  })
   return data
 }
 
@@ -31,6 +35,7 @@ export async function getAvailableSlots(
 export async function bookConsultation(body: {
   programme: ProgrammeCode
   startsAt: string
+  practitioner: PractitionerChoice
   purpose?: string
 }): Promise<ConsultationDetail> {
   const { data } = await apiClient.post<ConsultationDetail>('/consultations', body)
@@ -44,8 +49,11 @@ export async function getConsultation(consultationId: string): Promise<Consultat
 }
 
 /** POST /api/consultations/:id/reschedule */
-export async function rescheduleConsultation(consultationId: string, startsAt: string): Promise<ConsultationDetail> {
-  const { data } = await apiClient.post<ConsultationDetail>(`${byId(consultationId)}/reschedule`, { startsAt })
+export async function rescheduleConsultation(
+  consultationId: string,
+  body: { startsAt: string; practitioner: PractitionerChoice },
+): Promise<ConsultationDetail> {
+  const { data } = await apiClient.post<ConsultationDetail>(`${byId(consultationId)}/reschedule`, body)
   return data
 }
 

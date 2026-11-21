@@ -15,6 +15,16 @@ export function clearRemoteCache() {
   rememberedFor = null
 }
 
+/** Drop one key's remembered data after a change, so the next visit doesn't briefly show the old state. */
+export function forgetRemote(key: string) {
+  remembered.delete(key)
+}
+
+/** Store a fresh copy the app already has (e.g. from a save), so the next page shows it at once. */
+export function rememberRemote<T>(key: string, data: T) {
+  remembered.set(key, data)
+}
+
 /** Call with the signed-in guest's id: a different guest starts with an empty cache. */
 export function setRemoteCacheOwner(userId: string) {
   if (rememberedFor !== userId) remembered.clear()

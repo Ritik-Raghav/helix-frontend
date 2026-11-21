@@ -147,3 +147,21 @@
     padding: var(--space-10);
   }
 }
+
+.again {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.name {
+  font-weight: 500;
+  color: var(--color-teal);
+}
+
+.againText {
+  font-size: var(--text-sm);
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--color-text-secondary);
+}

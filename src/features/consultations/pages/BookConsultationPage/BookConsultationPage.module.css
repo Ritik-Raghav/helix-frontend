@@ -205,3 +205,44 @@
     top: 6rem;
   }
 }
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.choiceCard,
+.pickerCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.cardHead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.cardTitle {
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.24;
+  color: var(--color-teal);
+}
+
+.cardHint {
+  max-width: 36rem;
+  font-size: var(--text-sm);
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.withNames {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}

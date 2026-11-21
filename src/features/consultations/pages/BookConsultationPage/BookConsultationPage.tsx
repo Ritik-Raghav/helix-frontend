@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { motion } from 'motion/react'
-import { Navigate, useNavigate, useParams } from 'react-router-dom'
+import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, CalendarX2, RotateCcw } from 'lucide-react'
 import { Collapse } from '@/components/motion/Collapse'
 import { Reveal } from '@/components/motion/Reveal'
@@ -15,13 +15,22 @@ import { toApiError } from '@/lib/api/errors'
 import { fadeUp, stagger } from '@/lib/motion'
 import { bookConsultation, rescheduleConsultation } from '../../api/consultationsApi'
 import { PractitionerAvatar } from '../../components/PractitionerAvatar/PractitionerAvatar'
+import { PractitionerChoice } from '../../components/PractitionerChoice/PractitionerChoice'
 import { SlotPicker } from '../../components/SlotPicker/SlotPicker'
-import { useConsultation } from '../../hooks/useConsultation'
+import { rememberConsultation, useConsultation } from '../../hooks/useConsultation'
+import { forgetConsultationsHub, useConsultationsHub } from '../../hooks/useConsultationsHub'
 import { usePractitioners } from '../../hooks/usePractitioners'
 import { useSlots } from '../../hooks/useSlots'
 import { formatLongDay, formatTime, formatWhen, zoneLabel } from '../../model/format'
+import { bookableTeam, choiceSetup, type ChoiceOption, type ChoiceSetup } from '../../model/practitionerChoice'
 import { programmeFromSlug, PROGRAMMES } from '../../model/programmes'
-import type { ConsultationDetail, ProgrammeCode } from '../../model/types'
+import type {
+  ConsultationDetail,
+  PractitionerChoice as Choice,
+  PractitionerProfile,
+  PractitionerRef,
+  ProgrammeCode,
+} from '../../model/types'
 import styles from './BookConsultationPage.module.css'
 
 const PURPOSE_MAX = 1000
@@ -29,24 +38,62 @@ const PURPOSE_MAX = 1000
 const joinNames = (names: string[]) =>
   names.length <= 1 ? (names[0] ?? '') : `${names.slice(0, -1).join(', ')} or ${names.at(-1)}`
 
-/** Who the guest may meet: the programme's published, bookable practitioners. */
-function WhoYouMeet({ programme }: { programme: ProgrammeCode }) {
-  const { state } = usePractitioners()
-  const team = state.status === 'ready' ? state.data.filter((p) => p.programme === programme && p.bookable) : []
-  if (team.length === 0) return <>{PROGRAMMES[programme].practitionerType}</>
+interface WithWhomProps {
+  option: ChoiceOption | undefined
+  /** Who "first available" or "someone new" may turn out to be. */
+  pool: PractitionerProfile[]
+  /** Shown when there is nothing to choose from (e.g. a reschedule keeps its practitioner). */
+  fallback: PractitionerRef | null
+  programme: ProgrammeCode
+}
+
+/** The summary's "With" line for the selected option. */
+function WithWhom({ option, pool, fallback, programme }: WithWhomProps) {
+  const person = option?.kind === 'person' ? option.practitioner : option ? null : fallback
+  if (person) {
+    return (
+      <span className={styles.team}>
+        <PractitionerAvatar photoUrl={person.photoUrl} size="sm" />
+        {person.name}
+      </span>
+    )
+  }
+  if (pool.length === 0) return <>{PROGRAMMES[programme].practitionerType}</>
   return (
     <span className={styles.team}>
       <span className={styles.avatars}>
-        {team.slice(0, 3).map((practitioner) => (
+        {pool.slice(0, 3).map((practitioner) => (
           <PractitionerAvatar key={practitioner.id} photoUrl={practitioner.photoUrl} size="sm" />
         ))}
       </span>
-      {joinNames(team.map((practitioner) => practitioner.name))}
+      <span>
+        {option?.kind === 'another' ? 'Someone new' : 'First available'}
+        <span className={styles.withNames}>{joinNames(pool.map((practitioner) => practitioner.name))}</span>
+      </span>
     </span>
   )
 }
 
+function choiceHint(mode: Mode, setup: ChoiceSetup, noun: string) {
+  const { pinned, unavailable } = setup
+  if (mode.kind === 'reschedule') {
+    return pinned ? `Keep ${pinned.name}, or move to someone else.` : 'Choose who you would like to see.'
+  }
+  if (pinned) return `You saw ${pinned.name} last time. See them again, or choose someone new.`
+  const choose = `Choose a ${noun}, or take the first available time with any of them.`
+  return unavailable ? `${unavailable.name}, whom you saw last time, isn't taking bookings at the moment. ${choose}` : choose
+}
+
 type Mode = { kind: 'book'; programme: ProgrammeCode } | { kind: 'reschedule'; consultation: ConsultationDetail }
+
+interface BookingProps {
+  mode: Mode
+  /** Bookable practitioners of the programme (empty if the directory couldn't load). */
+  team: PractitionerProfile[]
+  /** Book: last time's practitioner. Reschedule: the one it's booked with. */
+  anchor: PractitionerRef | null
+  requested: string | null
+}
 
 function failureMessage(err: unknown) {
   const error = toApiError(err)
@@ -55,18 +102,30 @@ function failureMessage(err: unknown) {
   return "We couldn't confirm that time. Please try again."
 }
 
-function Booking({ mode }: { mode: Mode }) {
+function Booking({ mode, team, anchor, requested }: BookingProps) {
   const navigate = useNavigate()
   const programmeCode = mode.kind === 'book' ? mode.programme : mode.consultation.programme
   const programme = PROGRAMMES[programmeCode]
-  const { state, retry } = useSlots(mode.kind === 'book' ? { programme: programmeCode } : { consultationId: mode.consultation.id })
+  const setup = useMemo(
+    () => choiceSetup({ mode: mode.kind, team, anchor, requested }),
+    [mode.kind, team, anchor, requested],
+  )
+  const [picked, setPicked] = useState<Choice>(setup.initial)
+  // Fresh directory data can drop an option; fall back to the default rather than ask for an unknown one.
+  const selected = setup.options.find((option) => option.value === picked)
+  const practitioner: Choice = selected ? picked : setup.initial
+  const selectedOption = selected ?? setup.options.find((option) => option.value === setup.initial)
+  const { state, retry } = useSlots(
+    mode.kind === 'book' ? { programme: programmeCode } : { consultationId: mode.consultation.id },
+    practitioner,
+  )
   const [choice, setChoice] = useState<string | null>(null)
   const [zone] = useState(() => zoneLabel(new Date().toISOString()))
   const [purpose, setPurpose] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  // A slot taken by someone else disappears when the times reload, and with it the choice.
+  // A slot taken by someone else (or not offered by the newly chosen practitioner) disappears, and with it the choice.
   const startsAt =
     state.status === 'ready' && state.data.days.some((day) => day.slots.some((slot) => slot.startsAt === choice))
       ? choice
@@ -79,18 +138,26 @@ function Booking({ mode }: { mode: Mode }) {
     try {
       const consultation =
         mode.kind === 'book'
-          ? await bookConsultation({ programme: programmeCode, startsAt, purpose: purpose.trim() || undefined })
-          : await rescheduleConsultation(mode.consultation.id, startsAt)
+          ? await bookConsultation({ programme: programmeCode, startsAt, practitioner, purpose: purpose.trim() || undefined })
+          : await rescheduleConsultation(mode.consultation.id, { startsAt, practitioner })
+      forgetConsultationsHub()
+      rememberConsultation(consultation)
       navigate(consultationPath(consultation.id), { state: { notice: mode.kind === 'book' ? 'booked' : 'rescheduled' } })
     } catch (err) {
       setError(failureMessage(err))
       const code = toApiError(err).code
-      if (code === 'SLOT_TAKEN' || code === 'SLOT_UNAVAILABLE') retry()
+      if (code === 'SLOT_TAKEN' || code === 'SLOT_UNAVAILABLE' || code === 'PRACTITIONER_UNAVAILABLE') retry()
       setSubmitting(false)
     }
   }
 
   const backTo = mode.kind === 'book' ? ROUTES.consultations : consultationPath(mode.consultation.id)
+  const choosing = setup.options.length > 1
+  const chosenName = selectedOption?.kind === 'person' ? selectedOption.practitioner.name : null
+  const changePractitioner = (value: Choice) => {
+    setPicked(value)
+    setError(null)
+  }
 
   return (
     <motion.div className={styles.page} variants={stagger(0.1, 0.05)} initial="hidden" animate="visible">
@@ -109,7 +176,7 @@ function Booking({ mode }: { mode: Mode }) {
           </Chip>
         </motion.div>
         <motion.h1 className={styles.title} variants={fadeUp}>
-          {mode.kind === 'book' ? 'Choose a time' : 'Choose a new time'}
+          {mode.kind === 'book' ? 'Book a consultation' : 'Choose a new time'}
         </motion.h1>
         <motion.p className={styles.lead} variants={fadeUp}>
           {mode.kind === 'book'
@@ -120,8 +187,38 @@ function Booking({ mode }: { mode: Mode }) {
         </motion.p>
       </motion.header>
 
+      {!choosing && setup.unavailable && (
+        <Reveal>
+          <Alert tone="info">
+            {setup.unavailable.name}, whom you saw last time, isn't taking bookings at the moment.
+          </Alert>
+        </Reveal>
+      )}
+
       <div className={styles.layout}>
-        <Card accent className={styles.pickerCard} aria-label="Available times">
+        <div className={styles.main}>
+        {choosing && (
+          <Card accent className={styles.choiceCard} aria-labelledby="choice-title">
+            <div className={styles.cardHead}>
+              <h2 id="choice-title" className={styles.cardTitle}>
+                Who would you like to see?
+              </h2>
+              <p className={styles.cardHint}>{choiceHint(mode, setup, programme.practitionerNoun)}</p>
+            </div>
+            <PractitionerChoice
+              options={setup.options}
+              value={practitioner}
+              onChange={changePractitioner}
+              practitionerNoun={programme.practitionerNoun}
+              labelledBy="choice-title"
+              disabled={submitting}
+            />
+          </Card>
+        )}
+        <Card accent={!choosing} className={styles.pickerCard} aria-labelledby="times-title">
+          <h2 id="times-title" className={choosing ? styles.cardTitle : 'sr-only'}>
+            {chosenName ? `Times with ${chosenName}` : 'Available times'}
+          </h2>
           {state.status === 'loading' && (
             <div className={styles.loading} aria-busy="true" aria-label="Loading available times">
               <div className={styles.skeletonStrip}>
@@ -136,7 +233,9 @@ function Booking({ mode }: { mode: Mode }) {
           {state.status === 'error' && (
             <div className={styles.error}>
               <Alert tone="error">{state.message}</Alert>
-              {state.code !== 'CHANGE_CUTOFF_PASSED' && state.code !== 'NOT_CHANGEABLE' && (
+              {state.code !== 'CHANGE_CUTOFF_PASSED' &&
+                state.code !== 'NOT_CHANGEABLE' &&
+                state.code !== 'PRACTITIONER_UNAVAILABLE' && (
                 <Button variant="secondary" size="sm" onClick={retry} iconStart={<RotateCcw size={15} aria-hidden />}>
                   Try again
                 </Button>
@@ -149,14 +248,18 @@ function Booking({ mode }: { mode: Mode }) {
             ) : (
               <div className={styles.empty}>
                 <CalendarX2 size={22} strokeWidth={1.4} className={styles.emptyIcon} aria-hidden />
-                <p className={styles.emptyTitle}>No times available just now</p>
+                <p className={styles.emptyTitle}>
+                  {chosenName ? `No free times with ${chosenName} just now` : 'No times available just now'}
+                </p>
                 <p className={styles.emptyText}>
-                  New times open every day. Please check again soon, or contact the Concierge Desk and we will arrange one
-                  for you.
+                  {choosing
+                    ? 'New times open every day. You could choose someone else above, check again soon, or contact the Concierge Desk and we will arrange one for you.'
+                    : 'New times open every day. Please check again soon, or contact the Concierge Desk and we will arrange one for you.'}
                 </p>
               </div>
             ))}
         </Card>
+        </div>
 
         <aside className={styles.aside}>
           <Card className={styles.summary} aria-labelledby="summary-title">
@@ -167,14 +270,12 @@ function Booking({ mode }: { mode: Mode }) {
               <div>
                 <dt>With</dt>
                 <dd>
-                  {mode.kind === 'reschedule' && mode.consultation.practitioner ? (
-                    <span className={styles.team}>
-                      <PractitionerAvatar photoUrl={mode.consultation.practitioner.photoUrl} size="sm" />
-                      {mode.consultation.practitioner.name}
-                    </span>
-                  ) : (
-                    <WhoYouMeet programme={programmeCode} />
-                  )}
+                  <WithWhom
+                    option={selectedOption}
+                    pool={selectedOption?.kind === 'another' ? team.filter((p) => p.id !== setup.pinned?.id) : team}
+                    fallback={mode.kind === 'reschedule' ? anchor : null}
+                    programme={programmeCode}
+                  />
                 </dd>
               </div>
               <div>
@@ -236,12 +337,62 @@ function Booking({ mode }: { mode: Mode }) {
   )
 }
 
-/** Book a consultation in one programme: /consultations/book/:programme */
+function PageSkeleton({ label }: { label: string }) {
+  return (
+    <div className={styles.page} aria-busy="true" aria-label={label}>
+      <Skeleton width="10rem" height="2.75rem" radius="pill" />
+      <Skeleton width="20rem" height="3rem" />
+      <Skeleton height="24rem" radius="lg" />
+    </div>
+  )
+}
+
+/** The programme's bookable team, once the directory has loaded (or failed: then nobody is offered by name). */
+function useTeam(programme: ProgrammeCode | null) {
+  const directory = usePractitioners().state
+  const data = directory.status === 'ready' ? directory.data : null
+  const team = useMemo(() => (data && programme ? bookableTeam(data, programme) : []), [data, programme])
+  return { team, loading: directory.status === 'loading' }
+}
+
+function NewBooking({ programme }: { programme: ProgrammeCode }) {
+  const [params] = useSearchParams()
+  const { team, loading } = useTeam(programme)
+  const hub = useConsultationsHub().state
+  const previous =
+    hub.status === 'ready' ? (hub.data.tracks.find((track) => track.programme === programme)?.previous?.practitioner ?? null) : null
+
+  // Wait for both, so the first list of times is already for the right practitioner.
+  if (loading || hub.status === 'loading') return <PageSkeleton label="Loading available times" />
+  return (
+    <Booking
+      mode={{ kind: 'book', programme }}
+      team={team}
+      anchor={previous}
+      requested={params.get('practitioner')}
+    />
+  )
+}
+
+/** Book a consultation in one programme: /consultations/book/:programme[?practitioner=<id>|another] */
 export function BookConsultationPage() {
   const { programme } = useParams()
   const info = programmeFromSlug(programme)
   if (!info) return <Navigate to={ROUTES.consultations} replace />
-  return <Booking key={info.code} mode={{ kind: 'book', programme: info.code }} />
+  return <NewBooking key={info.code} programme={info.code} />
+}
+
+function MoveBooking({ consultation }: { consultation: ConsultationDetail }) {
+  const { team, loading } = useTeam(consultation.programme)
+  if (loading) return <PageSkeleton label="Loading available times" />
+  return (
+    <Booking
+      mode={{ kind: 'reschedule', consultation }}
+      team={team}
+      anchor={consultation.practitioner}
+      requested={null}
+    />
+  )
 }
 
 /** Move an existing consultation: /consultations/:consultationId/reschedule */
@@ -249,15 +400,7 @@ export function RescheduleConsultationPage() {
   const { consultationId = '' } = useParams()
   const { state, retry } = useConsultation(consultationId)
 
-  if (state.status === 'loading') {
-    return (
-      <div className={styles.page} aria-busy="true" aria-label="Loading consultation">
-        <Skeleton width="10rem" height="2.75rem" radius="pill" />
-        <Skeleton width="20rem" height="3rem" />
-        <Skeleton height="24rem" radius="lg" />
-      </div>
-    )
-  }
+  if (state.status === 'loading') return <PageSkeleton label="Loading consultation" />
   if (state.status === 'error') {
     return (
       <Reveal className={styles.error}>
@@ -269,5 +412,5 @@ export function RescheduleConsultationPage() {
     )
   }
   if (!state.data.change.canReschedule) return <Navigate to={consultationPath(state.data.id)} replace />
-  return <Booking mode={{ kind: 'reschedule', consultation: state.data }} />
+  return <MoveBooking consultation={state.data} />
 }

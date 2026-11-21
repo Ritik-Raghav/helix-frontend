@@ -11,6 +11,7 @@ import {
 import { cx } from '@/lib/cx'
 import { fadeUp } from '@/lib/motion'
 import { countdown, formatLongDay, formatTime, zoneLabel } from '../../model/format'
+import type { FollowUpChoice } from '../../model/practitionerChoice'
 import { PROGRAMMES } from '../../model/programmes'
 import { isJoinOpen, statusChip, statusText } from '../../model/statusCopy'
 import { PractitionerAvatar } from '../PractitionerAvatar/PractitionerAvatar'
@@ -22,10 +23,14 @@ interface ProgrammeTrackCardProps {
   now: number
   /** False when no practitioner for this programme is taking bookings. */
   bookable: boolean
+  /** True when more than one practitioner takes bookings, so the guest can choose. */
+  choosable: boolean
+  /** After a completed consultation: book with the same practitioner again, or someone new. */
+  followUp: FollowUpChoice | null
 }
 
 /** G27: one programme's consultation, side by side with the other programme. */
-export function ProgrammeTrackCard({ track, now, bookable }: ProgrammeTrackCardProps) {
+export function ProgrammeTrackCard({ track, now, bookable, choosable, followUp }: ProgrammeTrackCardProps) {
   const programme = PROGRAMMES[track.programme]
   const Icon = track.programme === 'CELLULAR_ADVANTAGE' ? Stethoscope : Leaf
   const consultation = track.active
@@ -114,6 +119,30 @@ export function ProgrammeTrackCard({ track, now, bookable }: ProgrammeTrackCardP
             )}
           </div>
         </>
+      ) : followUp ? (
+        <>
+          <div className={styles.again}>
+            <PractitionerAvatar photoUrl={followUp.again.photoUrl} size="md" />
+            <p className={styles.againText}>
+              You saw <strong className={styles.name}>{followUp.again.name}</strong> last time.{' '}
+              {followUp.others ? 'See them again, or choose someone new.' : 'Book a follow-up whenever you would like to talk again.'}
+            </p>
+          </div>
+          <div className={styles.actions}>
+            <ButtonLink
+              to={consultationBookPath(programme.slug, followUp.again.id)}
+              size="sm"
+              iconEnd={<ArrowRight size={15} aria-hidden />}
+            >
+              Book with {followUp.again.name}
+            </ButtonLink>
+            {followUp.others && (
+              <ButtonLink to={consultationBookPath(programme.slug, 'another')} variant="ghost" size="sm">
+                Someone new
+              </ButtonLink>
+            )}
+          </div>
+        </>
       ) : (
         <>
           <p className={styles.text}>
@@ -121,7 +150,9 @@ export function ProgrammeTrackCard({ track, now, bookable }: ProgrammeTrackCardP
               ? `${programme.focus} Times will open here soon; the Concierge Desk can help in the meantime.`
               : track.initialCompleted
                 ? 'Book a follow-up whenever you would like to talk again.'
-                : `${programme.focus} 45 minutes by secure video.`}
+                : `${programme.focus} 45 minutes by secure video.${
+                    choosable ? ` Choose your ${programme.practitionerNoun}, or the first available.` : ''
+                  }`}
           </p>
           {bookable && (
             <div className={styles.actions}>

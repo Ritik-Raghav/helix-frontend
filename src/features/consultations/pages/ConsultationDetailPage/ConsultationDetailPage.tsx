@@ -16,10 +16,12 @@ import { CancelConsultation } from '../../components/CancelConsultation/CancelCo
 import { JoinPanel } from '../../components/JoinPanel/JoinPanel'
 import { PractitionerAvatar } from '../../components/PractitionerAvatar/PractitionerAvatar'
 import { PractitionerCard } from '../../components/PractitionerCard/PractitionerCard'
-import { useConsultation } from '../../hooks/useConsultation'
+import { rememberConsultation, useConsultation } from '../../hooks/useConsultation'
+import { forgetConsultationsHub, useConsultationsHub } from '../../hooks/useConsultationsHub'
 import { useNow } from '../../hooks/useNow'
 import { usePractitioners } from '../../hooks/usePractitioners'
 import { formatLongDay, formatTime, formatWhen, zoneLabel } from '../../model/format'
+import { bookableTeam, followUpChoice } from '../../model/practitionerChoice'
 import { PROGRAMMES } from '../../model/programmes'
 import { isActive, isJoinOpen, statusChip, statusText } from '../../model/statusCopy'
 import type { ConsultationDetail } from '../../model/types'
@@ -35,6 +37,13 @@ function Detail({ initial }: { initial: ConsultationDetail }) {
   const navigate = useNavigate()
   const now = useNow(1000)
   const [consultation, setConsultation] = useState(initial)
+  // A remembered copy is shown first; adopt the fresh one when it arrives, unless the guest has changed it here since.
+  const [loaded, setLoaded] = useState(initial)
+  const [changedHere, setChangedHere] = useState(false)
+  if (loaded !== initial) {
+    setLoaded(initial)
+    if (!changedHere) setConsultation(initial)
+  }
   const [notice, setNotice] = useState<string | null>(() => {
     const key = (location.state as { notice?: string } | null)?.notice
     return key ? (NOTICES[key] ?? null) : null
@@ -50,8 +59,22 @@ function Detail({ initial }: { initial: ConsultationDetail }) {
   const directory = usePractitioners().state
   const profile =
     directory.status === 'ready' ? directory.data.find((p) => p.id === consultation.practitioner?.id) : undefined
+  const hub = useConsultationsHub().state
+  const track = hub.status === 'ready' ? hub.data.tracks.find((t) => t.programme === consultation.programme) : undefined
+  // Offered on the programme's latest completed consultation while nothing else is booked.
+  const followUp =
+    consultation.status === 'COMPLETED' &&
+    directory.status === 'ready' &&
+    track &&
+    !track.active &&
+    track.previous?.consultationId === consultation.id
+      ? followUpChoice(bookableTeam(directory.data, consultation.programme), track.previous.practitioner)
+      : null
 
   const onCancelled = (updated: ConsultationDetail) => {
+    forgetConsultationsHub()
+    rememberConsultation(updated)
+    setChangedHere(true)
     setConsultation(updated)
     setNotice('Your consultation is cancelled. A confirmation is on its way to your email.')
   }
@@ -179,6 +202,32 @@ function Detail({ initial }: { initial: ConsultationDetail }) {
               <p className={styles.muted}>Consultation notes are shared with you here once your practitioner has approved them.</p>
             </Card>
           ) : null}
+
+          {followUp && (
+            <Card accent className={styles.card} aria-labelledby="follow-up-title">
+              <h2 id="follow-up-title" className={styles.cardTitle}>
+                Book a follow-up
+              </h2>
+              <p className={styles.muted}>
+                {followUp.others
+                  ? `Continue with ${followUp.again.name}, or choose someone new for your next consultation.`
+                  : `Book your next consultation with ${followUp.again.name} whenever you would like to talk again.`}
+              </p>
+              <div className={styles.followUpActions}>
+                <ButtonLink
+                  to={consultationBookPath(programme.slug, followUp.again.id)}
+                  iconEnd={<ArrowRight size={16} aria-hidden />}
+                >
+                  Book with {followUp.again.name}
+                </ButtonLink>
+                {followUp.others && (
+                  <ButtonLink to={consultationBookPath(programme.slug, 'another')} variant="secondary">
+                    Someone new
+                  </ButtonLink>
+                )}
+              </div>
+            </Card>
+          )}
 
           {profile && (profile.bio || profile.specialties.length > 0) && (
             <motion.div className={styles.about} variants={stagger(0.06)}>

@@ -262,3 +262,9 @@
     top: 6rem;
   }
 }
+
+.followUpActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
