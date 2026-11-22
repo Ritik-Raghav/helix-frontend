@@ -1,4 +1,4 @@
-import { COUNTRIES, findCountry } from '@/features/onboarding/steps/account/model/countries'
+import { countryOfPhone, findCountry } from '@/features/onboarding/steps/account/model/countries'
 import type { GuestRoute } from '@/features/auth/model/types'
 import type { RequestStatus } from './types'
 
@@ -43,9 +43,7 @@ export const isOpenRequest = (status: RequestStatus | undefined) =>
 
 /** Splits "+447911123456" into the dialling-code country and the national number. */
 export function splitPhone(e164: string): { country: string; number: string } {
-  const match = [...COUNTRIES]
-    .sort((a, b) => b.dialCode.length - a.dialCode.length)
-    .find((country) => e164.startsWith(country.dialCode))
+  const match = countryOfPhone(e164)
   return match ? { country: match.code, number: e164.slice(match.dialCode.length) } : { country: 'GB', number: e164 }
 }
 
