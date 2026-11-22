@@ -27,6 +27,8 @@ export const ROUTES = {
   profile: '/profile',
   privacy: '/privacy',
   terms: '/terms',
+  /** Where PayPal sends the phone's browser after an app payment (approved or cancelled). */
+  paymentReturn: '/payment-return',
   support: '/support',
 
   onboarding: {

@@ -34,6 +34,12 @@ export const router = createBrowserRouter(withErrorPage([
     }),
   },
   {
+    path: ROUTES.paymentReturn,
+    lazy: async () => ({
+      Component: (await import('@/features/payment-return/pages/PaymentReturnPage/PaymentReturnPage')).PaymentReturnPage,
+    }),
+  },
+  {
     // Public: reachable signed in or out (sign-in page, footer, sidebar).
     path: ROUTES.support,
     lazy: async () => ({
@@ -123,13 +129,12 @@ export const router = createBrowserRouter(withErrorPage([
             }),
           },
           {
-            path: '*',
+            path: 'summary',
             lazy: async () => ({
-              Component: (
-                await import('@/features/onboarding/steps/diagnostics/pages/DiagnosticsPlaceholder/DiagnosticsPlaceholder')
-              ).DiagnosticsPlaceholder,
+              Component: (await import('@/features/onboarding/steps/diagnostics/pages/SummaryPage/SummaryPage')).SummaryPage,
             }),
           },
+          { path: '*', element: <Navigate to={ROUTES.onboarding.diagnosticsBloodTest} replace /> },
         ],
       },
       {

@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useState } from 'react'
 import { toApiError, type ApiError } from '@/lib/api/errors'
 import { useOnboardingProgress } from '../../../progress/useOnboardingProgress'
-import { completeCheckout, getCheckout, type Checkout } from '../api/checkoutApi'
+import { completeCheckout, getCheckout, type Checkout, type CheckoutResult } from '../api/checkoutApi'
 
 type State = { status: 'loading' } | { status: 'error'; message: string } | { status: 'ready'; data: Checkout }
 
 const MESSAGE_FROM_SERVER = new Set([
+  'PAYMENT_REQUIRED',
   'ONBOARDING_INCOMPLETE',
   'DIAGNOSTICS_INCOMPLETE',
   'LAB_ORDER_REJECTED',
@@ -21,7 +22,7 @@ function describeError(error: ApiError): string {
   return 'Something went wrong while placing your orders. Please try again.'
 }
 
-/** G11 (payment not connected yet): load the order summary, then place both orders. */
+/** G11: load the order summary and payment, then place both orders (after PayPal confirms the payment, when it's on). */
 export function useCheckout() {
   const { applyServerProgress, setStepProgress } = useOnboardingProgress()
   const [state, setState] = useState<State>({ status: 'loading' })
@@ -34,7 +35,11 @@ export function useCheckout() {
     getCheckout()
       .then((data) => active && setState({ status: 'ready', data }))
       .catch((err: unknown) => {
-        if (active) setState({ status: 'error', message: describeError(toApiError(err)) })
+        if (active)
+          setState({
+            status: 'error',
+            message: describeError(toApiError(err)),
+          })
       })
     return () => {
       active = false
@@ -46,20 +51,26 @@ export function useCheckout() {
     setAttempt((n) => n + 1)
   }, [])
 
+  const apply = useCallback(
+    ({ checkout, ...progress }: CheckoutResult) => {
+      applyServerProgress(progress)
+      setStepProgress('payment', 1)
+      setState({ status: 'ready', data: checkout })
+    },
+    [applyServerProgress, setStepProgress],
+  )
+
   const submit = useCallback(async () => {
     setSubmitting(true)
     setSubmitError(null)
     try {
-      const { checkout, ...progress } = await completeCheckout()
-      applyServerProgress(progress)
-      setStepProgress('payment', 1)
-      setState({ status: 'ready', data: checkout })
+      apply(await completeCheckout())
     } catch (err) {
       setSubmitError(describeError(toApiError(err)))
     } finally {
       setSubmitting(false)
     }
-  }, [applyServerProgress, setStepProgress])
+  }, [apply])
 
-  return { state, retry, submit, submitting, submitError }
+  return { state, retry, submit, apply, submitting, submitError }
 }
